@@ -36,7 +36,7 @@ Exercises 1 and 2 take about 30 minutes; Exercises 3 and 4 are optional.
 <details class="lab-setup" markdown="1">
 <summary>Using your own tenant? View setup requirements</summary>
 
-First arrange Copilot Studio access, permission to create agents and workflows, an Office 365 Users connection for your account, and a readable **Travel Policies** SharePoint folder with populated **Location** metadata (`France`, `Europe`, `USA`, `Global`). Follow the [classic prerequisites](https://microsoft.github.io/mcs-labs/labs/mcs-hooks/#prerequisites) separately from the event path.
+Download [travel-policies.zip](https://microsoft.github.io/mcs-labs/labs/hooks-knowledge-travel-policy/materials/travel-policies.zip) and upload the five documents to a **Travel Policies** folder in a SharePoint document library. Add a **Location** choice column and set it: TEP-100 → `USA`, TEP-210 → `Global`, TEP-215 → `Canada`, TEP-310 → `France`, TEP-315 → `Europe`.
 
 </details>
 
