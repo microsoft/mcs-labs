@@ -56,7 +56,7 @@ By the end, you will be able to:
 <details class="lab-setup" markdown="1">
 <summary>Using your own tenant? View setup requirements</summary>
 
-- A Microsoft 365 account with Microsoft Copilot that can create agents in Agent Builder and add skills to them. To check, open [Microsoft Copilot](https://m365.cloud.microsoft), select **Plugins**, open the **Chat** tab, select **New agent**, and look for a **Skills** section on the **Configure** tab.
+- A Microsoft 365 account with Microsoft Copilot that can create agents in Agent Builder and add skills to them. Look for **Skills** on the agent's **Configure** tab in [Microsoft Copilot](https://m365.cloud.microsoft).
 - For the optional pro-code exercise:
   - Visual Studio Code and a Microsoft 365 Agents Toolkit release that supports declarative agent skills.
   - A SharePoint or OneDrive location you can use for the hotel PDF.
@@ -111,7 +111,7 @@ The report is evidence, not a place to store agent instructions. The skill descr
 ### Step 2: Create Contoso Operations agent
 
 1. Open [Microsoft Copilot](https://m365.cloud.microsoft) and sign in with your lab account.
-2. In the left pane, select **Plugins**, open the **Chat** tab, and then select **New agent**.
+2. Select **Plugins → Chat → Add → New agent**. If **New agent** is already visible on the **Chat** tab, select it directly.
 
    ![The Plugins page in Microsoft Copilot, with the Chat tab selected and New agent on the right](images/agents-skills-new-agent.png)
 
@@ -143,7 +143,7 @@ The report is evidence, not a place to store agent instructions. The skill descr
 ### Step 3: Add the skill
 
 1. Download the [ready-to-upload starter ZIP](https://microsoft.github.io/mcs-labs/labs/mcs-copilot-harness-latest/materials/hotel-operations-briefing.zip), or use your compatible Lab 2 package. Don't extract it.
-2. Under **Skills**, select **Add**.
+2. Under **Skills**, select **More add options → Upload**, or **Add** if it opens **Upload skill** directly.
 3. In **Upload skill**, select **Drop your file or click to browse**, choose the ZIP, and then select **Upload**.
 
    ![The Upload skill dialog, with its drop area, file requirements, and Upload button](images/upload-skill-dialog.png)

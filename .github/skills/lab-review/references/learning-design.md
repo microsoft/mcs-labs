@@ -90,7 +90,8 @@ Apply these when creating, converting, updating or reviewing either lab format:
 - Name the actual file or artifact and the relevant step. When a supplied starter or
   earlier work can be used, state the alternatives together and explain only necessary
   compatibility requirements. Do not invent file names or add restrictions the
-  exercise does not require.
+  exercise does not require. When a shared lab uses sample data that resembles the
+  learner's own event or workspace, name the source to compare the result against.
 - Start each step with a verb: **Select**, **Open**, **Paste**, **Confirm**.
 - Group short actions that complete one task, such as creating and naming an agent
   or attaching a file and sending its prompt. Do not make each click a separate step.

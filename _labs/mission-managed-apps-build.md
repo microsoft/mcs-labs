@@ -30,7 +30,7 @@ mission_lab:
     Arrange access to **Copilot Studio Apps**, image upload, preview, and reading the public agenda. You need your own OneDrive for Business with permission to read, create and update files, and permission to use or create a OneDrive for Business connection in the environment. No prepared CSV, SharePoint list, database or VS Code setup is required.
   prerequisites:
     - "Sign in to [Copilot Studio](https://copilotstudio.microsoft.com/) with your assigned training account, and select the assigned environment."
-    - "Open the [live agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/). Download/upload the reference and create or verify your own connection and CSV during the exercises; those exercise artifacts are not pre-created."
+    - "Use the [public bootcamp agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/) for the app's lab names and times, even if your event follows a different timetable. You'll add the reference image and set up OneDrive storage during the exercises."
     - "Keep the app in preview."
   pacing: "Build, Prepare, Prove and Protect take about 30 minutes; Repair is optional."
   missions:
@@ -379,7 +379,7 @@ Arrange Copilot Studio Apps access, image upload, preview and permission to read
 
 You still download/upload the reference and create or verify your own connection and CSV in the exercises. Those lab-specific artifacts are not assumed to be pre-created.
 
-**Attendee readiness:** sign in to [Copilot Studio](https://copilotstudio.microsoft.com/) with your assigned training account and select the assigned environment. Open the [live agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/). Keep the app in preview.
+**Attendee readiness:** sign in to [Copilot Studio](https://copilotstudio.microsoft.com/) with your assigned training account and select the assigned environment. Use the [public bootcamp agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/) for the app's lab names and times, even if your event follows a different timetable. Keep the app in preview.
 
 ## Build
 

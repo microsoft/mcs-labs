@@ -26,7 +26,7 @@ Complete the [classic lab's prerequisite setup](https://microsoft.github.io/mcs-
 </details>
 
 - Sign in to [Microsoft Copilot](https://copilot.cloud.microsoft) with your provided **lab account**.
-- Open the [published bootcamp agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/) for comparison.
+- Open the [published bootcamp agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/). Use its lab names and times for the tracker, even if your event follows a different timetable.
 - Do not change tenant settings during the lab.
 
 The Build, Style, Label, Navigate and Publish exercises take about 30 minutes; Extend is optional.

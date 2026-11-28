@@ -29,7 +29,7 @@ mission_lab:
     Complete the [classic lab's prerequisite setup](https://microsoft.github.io/mcs-labs/labs/mcs-copilot-code/#prerequisites) separately before starting. Copilot Code is a Frontier preview in the browser; this exercise needs no local development toolchain.
   prerequisites:
     - "Sign in to [Microsoft Copilot](https://copilot.cloud.microsoft) with your provided **lab account**."
-    - "Open the [published bootcamp agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/) for comparison."
+    - "Open the [published bootcamp agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/). Use its lab names and times for the tracker, even if your event follows a different timetable."
     - "Do not change tenant settings during the lab."
   pacing: "The Build, Style, Label, Navigate and Publish exercises take about 30 minutes; Extend is optional."
   missions:
@@ -421,7 +421,7 @@ Complete the [classic lab's prerequisite setup](https://microsoft.github.io/mcs-
 </details>
 
 - Sign in to [Microsoft Copilot](https://copilot.cloud.microsoft) with your provided **lab account**.
-- Open the [published bootcamp agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/) for comparison.
+- Open the [published bootcamp agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/). Use its lab names and times for the tracker, even if your event follows a different timetable.
 - Do not change tenant settings during the lab.
 
 The Build, Style, Label, Navigate and Publish exercises take about 30 minutes; Extend is optional.

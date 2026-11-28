@@ -251,7 +251,7 @@ mission_lab:
             caption: "Manage all lists the saved skill under its folder name, weekly-deal-review. Open SKILL.md in OneDrive to inspect the instructions."
           notice: "A **skill is reusable instructions and a procedure**, not a newly trained model. Find it in **Plugins → Cowork**, sometimes displayed as **weekly-deal-review**. A new task discovers the saved skill; this task already has the conversation context."
         - title: "Set the time and review the schedule"
-          instruction: "Send the scheduling prompt. Review the proposed changes, then confirm **Monday, 8:30 a.m., the intended time zone, your own email as the recipient, and customer emails as drafts**. Complete **Next → Review permissions → Approve** when offered. Leave only one Monday review schedule."
+          instruction: "Send the scheduling prompt. Check the time zone, your own email as the recipient, and that customer emails stay in drafts. Complete **Next → Review permissions → Approve** when offered. Reopen the existing Monday schedule in **Automations** and check that it now shows **8:30 a.m.**"
           prompt_label: Same Cowork task
           prompt: "Run Weekly Deal Review every Monday at 8:30 a.m. and email me the slides. Keep the customer emails as drafts for me to review."
           help: |
@@ -662,7 +662,7 @@ If the skill page says it could not verify `SKILL.md` in OneDrive, reload once, 
 Run Weekly Deal Review every Monday at 8:30 a.m. and email me the slides. Keep the customer emails as drafts for me to review.
 ```
 
-Review the schedule card or **Automations**. Check **Monday, 8:30 a.m., the intended time zone, your own email recipient, and customer emails kept as drafts**. Compare **Next run** with the recurrence; if they disagree, flag it with your facilitator before relying on delivery. For an update, complete **Next → Review permissions → Approve** when offered, with email permission limited to your account. A new schedule uses **Schedule**; some tenants show **Save** or **Activate** instead. Keep only one Monday review schedule.
+Check the proposed time zone, your own email as the recipient, and that customer emails stay in drafts. For an update, complete **Next → Review permissions → Approve** when offered. A new schedule uses **Schedule**; some tenants show **Save** or **Activate** instead. Reopen the existing Monday schedule in **Automations** and check that it now shows **8:30 a.m.** Compare **Next run** with the recurrence before relying on delivery. Don't create a second schedule.
 
 When offered, **Run once now**, **Activate and run now**, or a preview lets you test without waiting for Monday. Leave it off if you only want the scheduled run. Any test email goes only to your training account. Check **Automations → Runs** afterwards; setup is not proof of future execution.
 

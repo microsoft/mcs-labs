@@ -440,6 +440,8 @@ mission_lab:
       stuck:
         - problem: "Analyst is missing or cannot see the report."
           solution: "Check the assigned account and wait for the upload to finish. Ask the facilitator about missing agent access; an attachment in Researcher is not automatically an attachment in Analyst."
+        - problem: "Analyst asks for the numbers again instead of drawing the chart or choosing investments."
+          solution: "Copy the ten rows from the ranked table you checked, including the column headings, and paste them into the same Analyst chat."
   finish:
     title: "Keep the evidence, not just the answer"
     message: "Your core result is a cited market summary, policy decision checklist and checked store table. Optional exercises add an editable pre-read, a research briefing and a financial model."
@@ -952,6 +954,8 @@ Extract report data → Apply explicit assumptions → Check computed results.
 </details>
 
 **Stuck?** If Analyst is missing or cannot see the report, check the assigned account and wait for the upload to finish. Ask the facilitator about missing agent access; an attachment in Researcher is not automatically an attachment in Analyst.
+
+If Analyst asks for the numbers again instead of drawing the chart or choosing investments, copy the ten rows from the ranked table you checked, including the column headings, and paste them into the same Analyst chat.
 
 ## Take it with you
 

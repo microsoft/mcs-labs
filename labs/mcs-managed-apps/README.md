@@ -78,7 +78,7 @@ OneDrive and CSV are this exercise's implementation choices. The transferable le
 - [OneDrive for Business connector reference](https://learn.microsoft.com/connectors/onedriveforbusiness/) - connector actions and connection requirements.
 - [Manage connections in Power Apps](https://learn.microsoft.com/power-apps/maker/canvas-apps/add-manage-connections) - creating and deleting connections.
 - [What is Microsoft Copilot Managed Runtime (preview)](https://learn.microsoft.com/microsoft-365/copilot-managed-runtime/) - where these apps run and how they're governed.
-- [Live published bootcamp agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/) - source of truth for the app's schedule data.
+- [Public bootcamp agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/) - use its lab names and times for the app, even if your event follows a different timetable.
 
 Use your facilitator's environment-specific guidance for feature access and connector availability.
 
