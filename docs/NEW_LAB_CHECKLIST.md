@@ -242,11 +242,14 @@ All four use the [shared learning-design rules](../.github/skills/lab-review/ref
 Keep these rules, the creation templates and the review rubric aligned when a lesson
 changes authoring guidance; updating only `lab-update` leaves other entry points behind.
 Template parity and scaffolding contracts are checked by `scripts/lab-skills.test.js`.
-For every lab or module correction, apply the shared writing rules and capture any
-missing reusable lesson in the skills in the same change. Strengthen existing guidance
-rather than duplicating it. Use **exercise** in learner copy, write clear and direct
-instructions without AI filler, and keep internal format names and IDs unchanged.
-Read-only reviews and run-throughs propose guidance updates in their handoff.
+For every lab or module correction, apply the shared writing rules and record any
+reusable lesson in the handoff. Keep the paired lab README and site copy in the content
+PR. If skill guidance needs to change, put it and any affected templates, review checks
+and skill-specific tests in a separate PR based on `main`. Do not stack the two PRs;
+either must be able to merge first. Strengthen existing guidance rather than duplicating
+it. Use **exercise** in learner copy, write clear and direct instructions without AI
+filler, and keep internal format names and IDs unchanged. Read-only reviews and
+run-throughs propose guidance updates in their handoff.
 
 All four rely on `scripts/lab-audit.js`:
 

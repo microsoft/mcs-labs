@@ -114,6 +114,7 @@ npm install  # Reads package.json, installs exact compatible versions
 1. Every published lab has two copies: `labs/<slug>/README.md` and `_labs/<slug>.md` (`_labs/mission-<slug>.md` for a guided lab). Change both in the same PR (the Lab Doc Sync check enforces this)
 2. Run `npm run audit:labs -- <slug>` (or `-- --changed`) before opening a PR. CI does not run it
 3. To create, review, run through or update a lab with an agent, use the skills in `.github/skills/` (`lab-create`, `lab-review`, `lab-runthrough`, `lab-update`). See `docs/NEW_LAB_CHECKLIST.md`
+4. Record reusable lessons in the correction handoff. Put changes to skills, templates and skill-specific tests in a separate PR based on `main`, not in the lab PR. Either PR must be able to merge first.
 
 ### Styling Changes
 1. Modify `.github/styles/html.css` for HTML appearance
