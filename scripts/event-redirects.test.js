@@ -118,6 +118,7 @@ function runNavigation({ type = 'module', slug, query = `event=${legacyId}`, bas
   for (const id of ['event-rail', 'event-rail-event', 'event-rail-event-name', 'event-rail-position',
     'event-rail-prev', 'event-rail-next', 'event-rail-expand', 'event-rail-exit',
     'event-rail-agenda', 'event-rail-agenda-list']) nodes[id] = element();
+  if (type === 'lab') nodes['event-lab-note'] = element();
   nodes['mcs-events-manifest'] = { textContent: JSON.stringify(events) };
   nodes['mcs-lab-context'] = { textContent: JSON.stringify({ type, slug, title: slug }) };
   if (aliasText !== null) nodes['mcs-event-aliases'] = { textContent: aliasText };
@@ -423,8 +424,30 @@ test('an explicitly absent companion is hidden only inside the event', () => {
   assert.equal(result.location.searchParams.has('event'), false);
 });
 
+test('a split module shows both blocks in the timetable but never links back to itself as Next', () => {
+  const query = 'event=architecture-bootcamp';
+  const { nodes } = runNavigation({ slug: 'harnesses-and-component-models-latest', query });
+  assert.equal(nodes['event-rail-position'].textContent, 'Module 5 of 16');
+  assert.match(nodes['event-rail-prev'].getAttribute('aria-label'), /Copilot Chat harness/);
+  assert.match(nodes['event-rail-next'].getAttribute('aria-label'), /instructions and skills/);
+  const next = runNavigation({ slug: 'instructions-and-skills', query });
+  assert.equal(next.nodes['event-rail-position'].textContent, 'Module 6 of 16');
+  assert.match(next.nodes['event-rail-prev'].getAttribute('aria-label'), /Part 2$/);
+});
+
+test('Workflows shows the session boundary only in the public delivery context', () => {
+  const args = { type: 'lab', slug: 'workflows-autonomous' };
+  const { nodes } = runNavigation({ ...args, query: 'event=architecture-bootcamp' });
+  assert.equal(nodes['event-rail-position'].textContent, 'Lab 9 of 10');
+  assert.equal(nodes['event-lab-note'].hidden, false);
+  assert.match(nodes['event-lab-note'].textContent, /first two exercises.*45-minute core lab afterward/);
+  nodes['event-rail-exit'].listeners.click();
+  assert.equal(nodes['event-lab-note'].hidden, true);
+  assert.equal(runNavigation({ ...args, query: '' }).nodes['event-lab-note'].hidden, true);
+});
+
 test('Exit restores the standalone companion without leaving a modern-event URL behind', () => {
-  const result = runNavigation({ slug: 'standard-harness', query: 'event=architecture-bootcamp' });
+  const result = runNavigation({ slug: 'copilot-harness-latest', query: 'event=architecture-bootcamp' });
   assert.equal(result.storage.get(storageKey), 'architecture-bootcamp');
   result.nodes['event-rail-exit'].listeners.click();
   const section = result.document.querySelector('.mod-lab');
@@ -436,7 +459,7 @@ test('Exit restores the standalone companion without leaving a modern-event URL 
 
 test('both listed Bootcamp editions retain their own saved context', () => {
   for (const eventId of ['architecture-bootcamp', currentId]) {
-    const result = runNavigation({ slug: 'standard-harness', query: '', sticky: eventId });
+    const result = runNavigation({ slug: 'copilot-harness-latest', query: '', sticky: eventId });
     assert.equal(result.document.documentElement.dataset.eventContext, eventId);
     assert.equal(result.storage.get(storageKey), eventId);
     assert.equal(result.nodes['event-rail'].hidden, false);
@@ -460,8 +483,8 @@ test('invalid companion metadata fails closed instead of linking a different edi
     { title: 'Bad link', url: 'javascript:alert(1)' }, { url: '/labs/example/' }]) {
     const events = eventFixtures('/mcs-labs');
     const event = events.find(item => item.event_id === 'architecture-bootcamp');
-    event.schedule.find(item => item.slug === 'standard-harness').companion_lab = companion;
-    const result = runNavigation({ slug: 'standard-harness', query: 'event=architecture-bootcamp', events });
+    event.schedule.find(item => item.slug === 'copilot-harness-latest').companion_lab = companion;
+    const result = runNavigation({ slug: 'copilot-harness-latest', query: 'event=architecture-bootcamp', events });
     assert.equal(result.document.querySelector('.mod-lab').hidden, true);
     assert.equal(result.errors.length, 1);
   }

@@ -11,9 +11,10 @@ Apply the shared learner-facing rules in
 `../lab-review/references/learning-design.md`, including when the update comes directly
 from a user rather than a review report.
 For every lab or module correction, follow [learn from corrections](../lab-review/references/learning-design.md#learn-from-corrections):
-apply the writing rules, capture missing reusable guidance and align affected
-templates, review checks and tests in the same change. Use **exercise**, not
-**exercise**, in learner-facing text; keep the internal format names unchanged.
+apply the writing rules to both copies and capture any reusable lesson in the handoff.
+Put changes to skill guidance, templates, review checks and skill-specific tests in a
+separate PR based on `main`, not the lab branch. Use **exercise** in learner-facing
+text; keep the internal format names unchanged.
 
 ## 1. Start from evidence
 
@@ -122,9 +123,9 @@ script changes.
   `node --test scripts/prompt-wrap.test.js`.
   Preserve sample emails, expressions and expected-output fences too, including unlabelled
   ones and repeated occurrences. Expected output belongs in `instruction`, not `prompt`.
-- **Durations.** `duration`, the Lab Details row, use-case or exercise minutes, and every
-  agenda slot listing the lab (`agenda-usage`) must agree. Agenda changes affect an event,
-  so name the event in the PR.
+- **Durations.** Match `duration`, the Lab Details row and core exercise minutes. Check
+  every agenda slot (`agenda-usage`); for an intentionally shorter slot, apply the
+  shared pacing rule rather than shortening the lab. Name the affected event in the PR.
 - **Dates.** Do not add update dates; the site derives them from Git.
 - **Event URLs.** For an explicitly requested route rename, update links in both
   lab copies and every prompt occurrence, and preserve old routes and event IDs.

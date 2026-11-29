@@ -76,6 +76,9 @@ test('corrections feed shared writing practices back into every skill workflow',
   }
   const instructions = fs.readFileSync(path.join(root, '.github', 'copilot-instructions.md'), 'utf8');
   assert.match(instructions, /Learn from every lab or module correction/);
+  for (const text of [guidance, instructions, read('lab-create', 'SKILL.md'), read('lab-update', 'SKILL.md')]) {
+    assert.match(text, /separate PR\s+based on `main`/);
+  }
   const rubric = read('lab-review', 'references', 'review-rubric.md');
   assert.match(rubric, /no AI filler/);
   assert.match(rubric, /Each correction has been checked for a reusable lesson/);
