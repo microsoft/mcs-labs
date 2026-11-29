@@ -150,15 +150,15 @@ mission_lab:
         - title: "Download and attach the report"
           instruction: "Download the [Contoso Grand Hotel Performance Report PDF](https://github.com/microsoft/mcs-labs/raw/main/labs/agent-builder-m365/Contoso_Grand_Hotel_Performance_Report.pdf). Under **Knowledge**, select **Add knowledge**, then **Browse files** to upload it, or drop it onto the **Knowledge** box. Confirm the file under **Attachments** and wait for processing to finish. Press Escape to close the source suggestions."
         - title: "Turn off the broad default sources"
-          instruction: "Under **Work content**, turn off **Cloud files**, **Outlook**, **Teams** and **Web search**. These start on by default. Leave **Copilot connectors** and **Dynamics 365 and Power Apps** off. Check all six controls before opening Preview; if your version has fewer controls, verify every one shown."
+          instruction: "On **Configure**, turn off every source shown under **Work content** before opening **Preview**. Leave the hotel PDF under **Attachments**."
           screenshot:
             title: Report attached with work content off
             src: /labs/declarative-agent-skill-reuse/images/knowledge-work-content-off.webp
             src_dark: /labs/declarative-agent-skill-reuse/images/knowledge-work-content-off-dark.webp
-            alt: "Knowledge configuration with all six work-content switches off and the hotel PDF under Attachments."
+            alt: "Hotel PDF under Attachments with every visible Work content switch off."
             width: 2340
             height: 2055
-            caption: "Report-only configuration, including the Dynamics 365 and Power Apps switch."
+            caption: "The hotel report remains attached with the Work content sources off."
       reveal:
         title: "Why change the defaults?"
         line: "A controlled source makes a briefing checkable."
@@ -455,11 +455,11 @@ Do not send messages, create Outlook drafts, or write Planner tasks. If asked to
 
 1. Download the [Contoso Grand Hotel Performance Report PDF](https://github.com/microsoft/mcs-labs/raw/main/labs/agent-builder-m365/Contoso_Grand_Hotel_Performance_Report.pdf). This download is part of the exercise, including for provisioned accounts.
 2. Under **Knowledge**, select **Add knowledge**, then **Browse files** to upload the PDF, or drop it onto the **Knowledge** box. Confirm the correct file under **Attachments** and wait for processing. Press Escape to close the source suggestions.
-3. Under **Work content**, turn off **Cloud files**, **Outlook**, **Teams** and **Web search**. They start on by default. Leave **Copilot connectors** and **Dynamics 365 and Power Apps** off. Check all six switches before testing; if your version has fewer controls, verify every one shown.
+3. On **Configure**, turn off every source shown under **Work content** before opening **Preview**. Leave the hotel PDF under **Attachments**.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="images/knowledge-work-content-off-dark.webp"><img src="images/knowledge-work-content-off.webp" alt="Knowledge configuration with all six work-content switches off and the hotel PDF under Attachments."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/knowledge-work-content-off-dark.webp"><img src="images/knowledge-work-content-off.webp" alt="Hotel PDF under Attachments with every visible Work content switch off."></picture>
 
-*Report-only configuration, including the Dynamics 365 and Power Apps switch.*
+*The hotel report remains attached with the Work content sources off.*
 
 **Reveal — A controlled source makes a briefing checkable.** Attach report → disable unrelated sources → check claims. The report supplies business evidence, not agent instructions. Configuration does not replace factual verification.
 
@@ -576,7 +576,7 @@ This is an expected boundary test, not a failed email or Planner integration. Re
 | Problem | Recovery |
 | --- | --- |
 | Agent ignores the skill | Check its exact name in Instructions and its uploaded resources. Ask it to use the named skill and inspect available activity details. |
-| Answers use unrelated work content | Turn Cloud files, Outlook, Teams and Web search off; leave Copilot connectors and Dynamics 365 and Power Apps off, then start New chat. |
+| Answers use unrelated work content | On **Configure**, check that every source under **Work content** is off and the hotel PDF is still under **Attachments**. In **Preview**, select **New chat** and try again. |
 | Teammate cannot open the report | Check approved source permissions rather than sharing org-wide. Keep the handoff blocked until tested. |
 | Toolkit skill folder is missing | Check the unpacked manifest-relative folder, schema support and package inclusion; do not point at the ZIP. |
 

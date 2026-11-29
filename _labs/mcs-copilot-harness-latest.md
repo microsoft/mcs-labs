@@ -164,7 +164,7 @@ Configure the report once as agent knowledge so teammates can request briefings 
 1. Download the [Contoso Grand Hotel Performance Report PDF](https://github.com/microsoft/mcs-labs/raw/main/labs/agent-builder-m365/Contoso_Grand_Hotel_Performance_Report.pdf), also used in Labs 1 and 2.
 2. Under **Knowledge**, select **Add knowledge**, and then browse to the PDF and upload it. You can also drop the file onto the **Knowledge** box.
 3. Confirm the correct file appears under **Attachments**. Wait until the file finishes processing before asking the agent questions about it.
-4. Under **Work content**, turn off **Cloud files**, **Outlook**, **Teams**, and **Web search**. They're on by default, and they would let the agent use mail, chats, files, and web results that aren't part of this exercise. Leave **Copilot connectors** off.
+4. On **Configure**, turn off every source shown under **Work content**. Leave the hotel PDF under **Attachments** so the briefing uses the report rather than unrelated work content.
 
    ![The Knowledge section with Cloud files, Outlook, Teams, Copilot connectors, and Web search turned off, and the hotel PDF under Attachments](images/knowledge-work-content-off.png)
 
@@ -280,7 +280,7 @@ The toolkit uses an unpacked folder, not the Agent Builder ZIP. Each agent has i
 | --- | --- |
 | Package rejected | Check that `SKILL.md` is at the ZIP root and has a YAML name and description. Alternatively, download the starter and upload that ZIP without extracting it. |
 | Report still preparing or answer is generic | Wait for readiness, verify file identity and access, then rerun the source-check question. |
-| Agent uses email, chats, other files, or web results | Under **Work content**, turn off **Cloud files**, **Outlook**, **Teams**, and **Web search**, select **Update**, and then start a new chat with the agent and try again. |
+| Agent uses email, chats, other files, or web results | On **Configure**, check that every source under **Work content** is off and the hotel PDF is still under **Attachments**. Select **Update**, then start a new chat with the agent and try again. |
 | Agent cannot find the report in Attachments | Reference the report from SharePoint as an agent knowledge source instead. A copy is available in the training tenant's [Documents/Finance folder](https://copilotstudiotraining.sharepoint.com/Shared%20Documents/Forms/AllItems.aspx?id=%2FShared%20Documents%2FFinance&viewid=80e5d223%2Dbb2c%2D4c6a%2D8f86%2D6854957a257d&FolderCTID=0x012000A34AA7909A3DA3458CA7D0078E5DB6F7). Select the report file, not just the folder, and confirm your lab account can open it. Then prompt the agent again. |
 | Agent does not follow the skill | Confirm the skill is in the agent and that the agent instructions refer to its exact name. Ask the agent to use the skill by name and check any available activity details to see whether it was used. |
 | Toolkit cannot resolve the skill folder | Check manifest-relative paths, directory contents, schema v1.9 support, and package inclusion. Do not point the manifest at the ZIP. |
