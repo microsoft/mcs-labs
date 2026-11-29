@@ -23,7 +23,9 @@ recommendations and hand reusable lessons to `lab-update`. Do not edit skill gui
 or learner files during this read-only run-through.
 
 - **Training or demo tenants only.** Never use a customer or production tenant, or your own
-  work account, unless the owner explicitly says so.
+  work account, unless the owner explicitly says so. Before automating any event tenant,
+  [check the event terms and organizer's scope](references/training-accounts.md#before-automating-an-event-tenant),
+  even if you already have an account.
 - **Credentials.** Either the person signs in themselves in the launched window, or you
   use a throwaway account the event tenant provisions (`references/training-accounts.md`).
   Keep its credentials in a JSON file outside the repository and pass them through
