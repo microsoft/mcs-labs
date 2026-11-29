@@ -144,8 +144,6 @@ Apply these when creating, converting, updating or reviewing either lab format:
   fences. Keep expected output out of `prompt`; compare occurrence order and duplicates
   across exercise front matter, site body and README, not only a set of prompt strings.
 - State time honestly. Budgets are for the median learner, including waiting for AI output.
-  If a delivery schedules only part of a shared lab, name the in-session exercises and
-  the rest to finish afterward on the agenda; keep the shared core and its order intact.
 - Alt text describes the state that matters ("Dataverse connected to zavasalesdemo"), not
   the image type ("screenshot of settings").
 - Put product facts in sources the learner can open, and recheck them when the product ships.
