@@ -11,7 +11,6 @@ const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const event = matter(read('_events/private-december.md'));
 const agenda = yaml.load(read('_data/agendas/private-december.yml'));
-const original = yaml.load(read('_data/agendas/architecture-bootcamp.yml'));
 
 test('private delivery slots match the three-day timetable without gaps or overlaps', () => {
   const expected = [
@@ -43,9 +42,8 @@ test('private delivery slots match the three-day timetable without gaps or overl
 
 test('private lab labels are consecutive while guided identities and companion links stay intact', () => {
   const labs = agenda.schedule.filter(row => row.type === 'lab');
-  const expectedLabs = original.schedule.filter(row => row.type === 'lab' && row.label !== 'Lab 5');
-  assert.deepEqual(labs.map(({ slug, label }) => ({ slug, label })),
-    expectedLabs.map(({ slug }, index) => ({ slug, label: `Lab ${index + 1}` })));
+  assert.deepEqual(labs.map(row => row.label), labs.map((_, index) => `Lab ${index + 1}`));
+  assert.ok(!labs.some(row => row.slug === 'standard-harness-components'));
   assert.deepEqual(event.data.labs, labs.map(({ slug, label }) => ({ slug, label })));
   assert.equal(labs.length, 10);
   for (const lab of labs) {
@@ -65,18 +63,19 @@ test('private lab labels are consecutive while guided identities and companion l
   assert.equal(parts.reduce((sum, row) => sum + row.duration, 0), 60);
   const workflows = labs.find(row => row.slug === 'workflows-autonomous');
   assert.equal(workflows.duration, 30);
-  assert.equal(original.schedule.find(row => row.slug === workflows.slug).duration, 45);
+  assert.equal(matter(fs.readFileSync(labSourcePath(root, workflows.slug), 'utf8')).data.duration, 45);
 });
 
 test('private module labels close the omitted module gap without changing curriculum links', () => {
   const modules = agenda.schedule.filter(row => row.type === 'module');
-  const source = original.schedule.filter(row => row.type === 'module' && row.label !== 'Module 5');
-  assert.deepEqual([...new Set(modules.map(row => row.slug))], source.map(row => row.slug));
-  for (const [index, row] of source.entries()) {
-    const delivered = modules.filter(module => module.slug === row.slug);
+  const slugs = [...new Set(modules.map(row => row.slug))];
+  assert.equal(slugs.length, 16);
+  assert.ok(!slugs.includes('standard-harness'));
+  for (const [index, slug] of slugs.entries()) {
+    const delivered = modules.filter(module => module.slug === slug);
     const expected = index + 1;
     assert.deepEqual(delivered.map(module => module.label),
-      delivered.length === 2
+      slug === 'harnesses-and-component-models-latest'
         ? [`Module ${expected} (Part 1)`, `Module ${expected} (Part 2)`]
         : [`Module ${expected}`]);
   }

@@ -52,7 +52,7 @@
 
 ## Copilot & Agents Bootcamp
 
-The advertised [Copilot & Agents Bootcamp](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/) contains 17 modules and 11 guided exercise labs. Its [agenda](./_data/agendas/architecture-bootcamp.yml) is the source of truth for the three-day schedule.
+The [Copilot & Agents Bootcamp](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/) pairs 16 modules with 10 guided labs over three days. Module 5 is taught in two parts. Follow the [agenda](./_data/agendas/architecture-bootcamp.yml) for the running order and start times.
 
 | Lab | Title | Slot |
 | --- | ----- | ---- |
@@ -60,23 +60,20 @@ The advertised [Copilot & Agents Bootcamp](https://microsoft.github.io/mcs-labs/
 | 2 | [Cowork: from insights to action](./labs/cowork-zava-sales) | 30 min |
 | 3 | [Copilot Code: build a simple web app](./labs/copilot-code-web-app) | 30 min |
 | 4 | [Reuse a Cowork skill in a declarative agent](./labs/declarative-agent-skill-reuse) | 30 min |
-| 5 | [Standard harness — Component Model](./labs/standard-harness-components) | 30 min |
-| 6 | [Instructions and Skills Authoring](./labs/instructions-skills-authoring) | 30 min |
-| 7 | [Hooks and Knowledge: Travel Policy Agent](./labs/hooks-knowledge-travel-policy) | 30 min |
-| 8 | [Customer Conversation Harness](./labs/customer-assist-agent) | 30 min |
-| 9 | [Apps on Microsoft Copilot Managed Runtime](./labs/managed-apps-build) | 30 min |
-| 10 | [Workflows](./labs/workflows-autonomous) | 30 min |
-| 11 | [Agent integration](./labs/agent-integration-team) | 30 min |
+| 5 | [Instructions and Skills Authoring](./labs/instructions-skills-authoring) | 30 min |
+| 6 | [Hooks and Knowledge: Travel Policy Agent](./labs/hooks-knowledge-travel-policy) | 30 min |
+| 7 | [Customer Conversation Harness](./labs/customer-assist-agent) | 30 min |
+| 8 | [Apps on Microsoft Copilot Managed Runtime](./labs/managed-apps-build) | 30 min |
+| 9 | [Workflows](./labs/workflows-autonomous) | 30 min |
+| 10 | [Agent integration](./labs/agent-integration-team) | 30 min |
 
-Slots are agenda allocations, not a promise that all retained reference exercises fit.
-All 11 labs use guided exercises, including the shared Zava Sales lab. Model and
-connector latency varies by run. See each lab's pacing and optional extensions,
-and the [curriculum notes](./_data/agendas/README.md#architecture-bootcamp).
+In Lab 9, complete the first two Workflows exercises during the session and finish
+the rest of the 45-minute core lab afterward. The [Standard harness module](./_modules/standard-harness.md)
+and [guided lab](./labs/standard-harness-components) remain available for independent study.
 
 The [classic-format edition](https://microsoft.github.io/mcs-labs/events/architecture-bootcamp-classic/)
-and its labs remain available at their existing URLs. The classic event is unlisted
-and excluded from search and the sitemap, not access-controlled or deleted.
-Its module schedule and lab slots are unchanged. Module companion cards follow
+and its labs remain available at their existing URLs. The classic event is listed
+as **ARCHIVED** and retains its own timetable. Module companion cards follow
 the active event, so modern attendees open modern labs and classic attendees
 retain their original exercises. External short links such as `aka.ms/MCSBootcamp`
 are managed separately; this repository change does not retarget them.
@@ -84,14 +81,13 @@ Both editions distinguish proctor-led events with pre-provisioned user accounts
 (skip tenant setup) from self-paced setup. Lab-specific blockers and optional,
 unverified exercises are called out rather than presented as completed validation.
 
-Module 17, [Copilot Agent Kit](./_modules/copilot-agent-kit.md), runs on Day 3
-from 15:00 to 15:30, followed by General Q&A until 16:00. It introduces capabilities
+Module 16, [Copilot Agent Kit](./_modules/copilot-agent-kit.md), runs on Day 3
+from 15:45 to 16:15, followed by General Q&A until 16:30. It introduces capabilities
 for developing, governing, and testing agents, validating AI-generated content,
 optimizing prompts, and tracking KPIs. See the [kit repository](https://github.com/microsoft/Power-CAT-Copilot-Studio-Kit).
 
-Active [presentation decks](./presentations/bootcamp-latest) follow module numbers M01-M16,
-with Module 17 using the existing `Copilot Studio Kit.pptx` filename;
-unused decks remain in the same folder and empty placeholders contain no slides.
+The [presentation decks](./presentations/bootcamp-latest) retain their classic filenames.
+Use the slides link on each agenda row rather than matching a filename to a module number.
 
 Legacy versioned Bootcamp event URLs and event-context links retain their classic
 destinations. Old presentation download URLs are not
