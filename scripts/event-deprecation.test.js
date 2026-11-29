@@ -28,7 +28,7 @@ test('the classic Architecture Bootcamp is discoverable with an event-specific A
   assert.notEqual(current.unlisted, true);
   assert.notEqual(current.search, false);
   assert.notEqual(current.sitemap, false);
-  assert.equal(current.labs.length, 11);
+  assert.equal(current.labs.length, 10);
   assert.notDeepEqual(classic.labs, current.labs);
   assert.ok(current.order < classic.order, 'The guided curriculum remains the first listed edition');
   assert.match(classic.description, /use Copilot & Agents Bootcamp for the guided exercise edition/);

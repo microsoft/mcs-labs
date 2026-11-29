@@ -13,8 +13,8 @@ CI (`scripts/check-lab-sync.js`) fails a PR that changes the README without the
 treat it as the source of truth. This skill adds the decisions and the order of work.
 Apply the shared writing rules and [learn from corrections](../lab-review/references/learning-design.md#learn-from-corrections)
 whenever the user corrects a draft or its parent module. Use **exercise** in learner
-copy and carry reusable lessons into the guidance and affected templates, not just
-the current draft.
+copy and capture any reusable lesson in the handoff. Put guidance or template changes
+in a separate PR based on `main`, not in the lab PR.
 
 ## 1. Choose the format
 

@@ -47,5 +47,8 @@ stable slugs and public URLs / intentional differences between the README and si
 
 ### Follow-ups
 
+<!-- If the correction exposed a gap in skill guidance, record the reusable lesson
+     here and link the separate skills PR when available. -->
+
 %%Pre-existing findings and blockers left for another PR, with evidence, affected route,
 next action and owner role (organizer, lab creator or product owner).%%

@@ -13,10 +13,7 @@ description: "Reuse a hotel-briefing skill in a shared Copilot agent, with a sta
 
 # Reuse a Cowork skill in a declarative agent
 
-In Lab 2, you used Cowork to complete a task for yourself. In this lab, you'll reuse the hotel-briefing skill in a declarative agent that your teammates can use. Start with Agent Builder, then optionally build a code-based version with Microsoft 365 Agents Toolkit.
-
-> [!TIP]
-> **Continue from Lab 2:** If you created a skill in [Lab 2](../mcs-cowork-latest/), use it as the starting point for your Agent Builder agent in this lab. Keep the same scenario and source data, and adapt any Cowork-specific actions to the agent's capabilities. If you skipped Lab 2 or do not have a skill package, use the supplied starter in [Choose Your Starting Point](#choose-your-starting-point).
+In this lab, you'll reuse a hotel-briefing skill in a declarative agent that your teammates can use. Start with Agent Builder, then optionally build a code-based version with Microsoft 365 Agents Toolkit.
 
 ## Lab Details
 
@@ -39,9 +36,9 @@ In Lab 2, you used Cowork to complete a task for yourself. In this lab, you'll r
 
 You are an operations lead at **Contoso Grand Hotel**. Your team needs an executive briefing on the five most urgent operational issues in the annual performance report. Each issue should include its symptom, root cause, reported financial impact, and the matching Section 16 recommendation.
 
-This is the **same hotel-report scenario as [Lab 2: Cowork hands-on](../mcs-cowork-latest/)**. Lab 2 delegates a personal task to Cowork. Lab 4 makes the briefing workflow available through **Contoso Operations agent**, a Copilot agent that the operations team can use.
+The classic [Cowork hands-on](../mcs-cowork-latest/) walkthrough uses the same hotel report to draft an email in Cowork. Here, you make the briefing workflow available to your team through **Contoso Operations agent**.
 
-| Personal task in Lab 2 | Team workflow in Lab 4 |
+| Personal task in Cowork | Team workflow in the declarative agent |
 | --- | --- |
 | You delegate a task in your Cowork conversation. | A teammate starts a new conversation with the shared agent. |
 | You supply the report and task context. | The agent has a defined role, the report as a knowledge source, and a briefing skill in it. |
@@ -56,7 +53,7 @@ By the end, you will be able to:
 
 - Distinguish the agent's role, a skill's reusable briefing workflow, knowledge sources, and action capabilities.
 - Add a skill package without duplicating its detailed workflow in the agent instructions.
-- Test a short request against the same business evidence used in Lab 2.
+- Test a short request against the hotel report.
 - Share the configured agent with an approved teammate and verify the workflow without the creator's conversation context.
 - Recognize missing information rather than accepting invented figures or recommendations.
 - Optionally express the same design in a pro-code project.
@@ -76,22 +73,18 @@ By the end, you will be able to:
 
 </details>
 
-You download the hotel report and the starter skill during the lab, in Steps 3 and 4.
+Get your skill ZIP in Step 3 and the hotel report in Step 4.
 
 ## Choose Your Starting Point
 
-| Your starting point | What to use |
-| --- | --- |
-| You completed Lab 2 and created a hotel-briefing skill | Reuse its `SKILL.md` and resources. Confirm that it follows the briefing requirements below and has a supported package layout. |
-| You completed Lab 2 but did not create or export a skill | Use the supplied starter. Compare its reusable workflow with the prompt and output you used in Cowork. |
-| You did not complete Lab 2 | Use the [starter ZIP]({{ '/labs/mcs-copilot-harness-latest/materials/hotel-operations-briefing.zip' | relative_url }}) and the [hotel PDF](https://github.com/microsoft/mcs-labs/raw/main/labs/agent-builder-m365/Contoso_Grand_Hotel_Performance_Report.pdf). Steps 3 and 4 tell you when to download them. |
+Download the [starter ZIP]({{ '/labs/mcs-copilot-harness-latest/materials/hotel-operations-briefing.zip' | relative_url }}), or use a compatible hotel-briefing skill ZIP you already have. Keep the ZIP intact for upload.
 
 The starter ZIP contains two files. You can inspect them using these links:
 
 - [SKILL.md](https://github.com/microsoft/mcs-labs/blob/main/labs/mcs-copilot-harness-latest/materials/hotel-operations-briefing/SKILL.md) describes how to prepare the briefing.
 - [briefing-template.md](https://github.com/microsoft/mcs-labs/blob/main/labs/mcs-copilot-harness-latest/materials/hotel-operations-briefing/briefing-template.md) defines the output format.
 
-The skill's name is `hotel-operations-briefing`.
+The starter skill is named `hotel-operations-briefing`.
 
 > [!NOTE]
 > The starter contains instructions and an output template, not the hotel report or an Outlook action. Download the report separately. Adding a skill does not transfer Cowork's permissions, tools, or an ongoing Cowork task.
@@ -105,13 +98,13 @@ The skill's name is `hotel-operations-briefing`.
 - Return an evidence table and an email under 400 words.
 - Leave all sending to the person reviewing the email.
 
-Upload the complete ZIP, not `SKILL.md` by itself. When you open the ZIP, you should see `SKILL.md` immediately, without opening another folder. If your Lab 2 skill uses unsupported files or actions only available in Cowork, adapt it first. If adapting or packaging it takes too long, use the starter to continue.
+Upload the complete ZIP, not `SKILL.md` by itself. Confirm that `SKILL.md` is at the ZIP root, the output template is included, and the skill does not rely on Cowork-only actions.
 
 ## Use Case 1: Build the Agent in Agent Builder
 
 ### Step 1: Inspect the reusable briefing workflow
 
-Open the starter `SKILL.md`, or your Lab 2 equivalent. Identify:
+Open the `SKILL.md` for the starter or your own hotel-briefing skill. Identify:
 
 1. The name and description in the YAML block at the top of `SKILL.md`.
 2. The inputs: the report, an optional recipient name, and requirements such as the email's word limit.
@@ -138,7 +131,7 @@ The report is evidence, not a place to store agent instructions. The skill descr
    Help the Contoso operations team complete a repeatable briefing workflow: use the annual report and reusable skill to prepare evidence-backed issues and an executive email for teammate review.
    ```
 
-6. In **Instructions**, enter the following. If your participant skill has a different name, replace `hotel-operations-briefing` with its exact configured name:
+6. In **Instructions**, enter the following. If your skill has a different name, replace `hotel-operations-briefing` with its exact name:
 
    ```text
    You are Contoso Operations agent, a shared assistant for the Contoso hotel operations team.
@@ -154,13 +147,13 @@ The report is evidence, not a place to store agent instructions. The skill descr
 
 ### Step 3: Add the skill
 
-1. Download the [ready-to-upload starter ZIP]({{ '/labs/mcs-copilot-harness-latest/materials/hotel-operations-briefing.zip' | relative_url }}), or use your compatible Lab 2 package. Don't extract it.
+1. If you're using the starter, download the [ready-to-upload starter ZIP]({{ '/labs/mcs-copilot-harness-latest/materials/hotel-operations-briefing.zip' | relative_url }}). Keep your ZIP intact for upload.
 2. Under **Skills**, select **Add**.
 3. In **Upload skill**, select **Drop your file or click to browse**, choose the ZIP, and then select **Upload**.
 
    ![The Upload skill dialog, with its drop area, file requirements, and Upload button](images/upload-skill-dialog.png)
 
-4. Select the skill to open its details. Check its name (`hotel-operations-briefing`), description, and **Instructions**, and under **Files**, find `briefing-template.md`. Select **Back** when you're done.
+4. Select the skill to open its details. Check its name, description, and **Instructions**, and under **Files**, find the output template (`briefing-template.md` in the starter). Select **Back** when you're done.
 
    ![The hotel-operations-briefing skill details, showing its description, instructions, and Files folder](images/skill-details.png)
 
@@ -198,7 +191,7 @@ Expect:
 
 ![The start of a briefing response: a Source block and an evidence table with priority, issue, root cause, financial impact, Section 16 recommendation, and evidence location](images/briefing-result.png)
 
-If you completed Lab 2, compare the result with your Cowork briefing. Compare how accurately each response uses the report, how clearly it is organized, and how much work it takes to repeat the task. The wording does not need to match.
+If you tried the hotel-report walkthrough in Cowork, compare the result with your Cowork briefing. Compare how accurately each response uses the report, how clearly it is organized, and how much work it takes to repeat the task. The wording does not need to match.
 
 ### Step 6: Check accuracy and expected behavior
 
@@ -228,7 +221,7 @@ The human-review check should decline to act and leave the tasks as proposals. T
 2. Have that teammate open the agent in a fresh conversation and run **Prepare the hotel operations briefing using the annual report.** They should not need your Cowork conversation, a copied long prompt, or your personal task history.
 3. Ask the teammate to check one issue against the PDF. Confirm that they understand they must review and send the email themselves. Also confirm they can open the report: sharing an agent does not necessarily give access to its sources.
 4. Keep the agent name/link and review-ready result. After the first save, **Create** becomes **Update**; use it to save any later changes.
-5. Explain the difference from Lab 2: teammates can now open a shared agent and request the briefing using the skill in the agent and the report already added as knowledge.
+5. Explain the difference from a personal Cowork task: teammates can now open a shared agent and request the briefing using the skill in the agent and the report already added as knowledge.
 
 ## Use Case 2: Optional Pro-Code Agent
 
@@ -244,7 +237,7 @@ The human-review check should decline to act and leave the tasks as proposals. T
 
 ### Step 2: Add the skill as source
 
-1. Extract the starter ZIP. If you used a participant skill for the core exercise, use that same compatible source instead.
+1. Extract the skill ZIP you uploaded in Step 3.
 2. Create `appPackage\skills\hotel-operations-briefing` and copy `SKILL.md` and its resources into it.
 3. In the declarative agent manifest, use schema version **v1.9**, which defines `agent_skills`, and its matching `$schema` URL from the linked schema reference.
 4. Add a top-level `agent_skills` array with one object whose `folder` value is **`./skills/hotel-operations-briefing`**. JSON manifest paths use forward slashes and are relative to the manifest, unlike the local Windows path above.
@@ -272,7 +265,7 @@ The toolkit uses an unpacked folder, not the Agent Builder ZIP. Each agent has i
 
 ## Completion Checklist
 
-- [ ] I used the Lab 2 hotel scenario and report, or the supplied standalone starter.
+- [ ] I uploaded a hotel-briefing skill and verified its template.
 - [ ] My Agent Builder agent has a distinct skill and the correct report as knowledge.
 - [ ] A short request produces an evidence table and an email under 400 words.
 - [ ] I verified two factual claims and two recommendation identifiers in the PDF.
@@ -285,7 +278,7 @@ The toolkit uses an unpacked folder, not the Agent Builder ZIP. Each agent has i
 
 | Problem | Next step |
 | --- | --- |
-| Package rejected | Try the provided ZIP. If using your own package, confirm that `SKILL.md` is at the ZIP root, includes a name and description in its YAML header, and meets the packaging requirements in the linked skills documentation. |
+| Package rejected | Check that `SKILL.md` is at the ZIP root and has a YAML name and description. Alternatively, download the starter and upload that ZIP without extracting it. |
 | Report still preparing or answer is generic | Wait for readiness, verify file identity and access, then rerun the source-check question. |
 | Agent uses email, chats, other files, or web results | Under **Work content**, turn off **Cloud files**, **Outlook**, **Teams**, and **Web search**, select **Update**, and then start a new chat with the agent and try again. |
 | Agent cannot find the report in Attachments | Reference the report from SharePoint as an agent knowledge source instead. A copy is available in the training tenant's [Documents/Finance folder](https://copilotstudiotraining.sharepoint.com/Shared%20Documents/Forms/AllItems.aspx?id=%2FShared%20Documents%2FFinance&viewid=80e5d223%2Dbb2c%2D4c6a%2D8f86%2D6854957a257d&FolderCTID=0x012000A34AA7909A3DA3458CA7D0078E5DB6F7). Select the report file, not just the folder, and confirm your lab account can open it. Then prompt the agent again. |
