@@ -302,6 +302,7 @@ layout: single
 {%- assign module_count = 0 -%}
 {%- assign levels_list = "" -%}
 {%- assign lab_slugs = "," -%}
+{%- assign module_slugs = "," -%}
 {%- for item in schedule -%}
   {%- if has_agenda -%}
     {%- if item.type == "lab" -%}
@@ -321,7 +322,12 @@ layout: single
     {%- elsif item.type == "module" -%}
       {%- assign mod = site.modules | where: "slug", item.slug | first -%}
       {%- if mod -%}
-        {%- assign module_count = module_count | plus: 1 -%}
+        {%- comment -%}A split module is one page, but each teaching block contributes its scheduled minutes.{%- endcomment -%}
+        {%- capture mod_key -%},{{ item.slug }},{%- endcapture -%}
+        {%- unless module_slugs contains mod_key -%}
+          {%- assign module_count = module_count | plus: 1 -%}
+          {%- assign module_slugs = module_slugs | append: item.slug | append: "," -%}
+        {%- endunless -%}
         {%- assign mod_dur = item.duration | default: mod.duration -%}
         {%- assign total_duration = total_duration | plus: mod_dur -%}
         {%- comment -%}
@@ -407,7 +413,7 @@ layout: single
           <div class="ws-agenda-title">
             <a href="{{ lab.url | relative_url }}?event={{ page.event_id }}">{% if item.label %}{{ item.label }}: {% endif %}{{ display_title }}</a>
           </div>
-          <p class="ws-agenda-desc">{{ lab.description | strip_html | truncate: 140 }}</p>
+          <p class="ws-agenda-desc">{{ item.description | default: lab.description | strip_html | truncate: 140 }}</p>
         </div>
         <div class="ws-agenda-meta">
           <span class="ws-agenda-pill ws-pill-level-{{ lab.difficulty }}">Level {{ lab.difficulty }}</span>

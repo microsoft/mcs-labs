@@ -90,7 +90,8 @@ Apply these when creating, converting, updating or reviewing either lab format:
 - Name the actual file or artifact and the relevant step. When a supplied starter or
   earlier work can be used, state the alternatives together and explain only necessary
   compatibility requirements. Do not invent file names or add restrictions the
-  exercise does not require.
+  exercise does not require. When a shared lab uses sample data that resembles the
+  learner's own event or workspace, name the source to compare the result against.
 - Start each step with a verb: **Select**, **Open**, **Paste**, **Confirm**.
 - Group short actions that complete one task, such as creating and naming an agent
   or attaching a file and sending its prompt. Do not make each click a separate step.
@@ -144,6 +145,8 @@ Apply these when creating, converting, updating or reviewing either lab format:
   fences. Keep expected output out of `prompt`; compare occurrence order and duplicates
   across exercise front matter, site body and README, not only a set of prompt strings.
 - State time honestly. Budgets are for the median learner, including waiting for AI output.
+  If a delivery schedules only part of a shared lab, name the in-session exercises and
+  the rest to finish afterward on the agenda; keep the shared core and its order intact.
 - Alt text describes the state that matters ("Dataverse connected to zavasalesdemo"), not
   the image type ("screenshot of settings").
 - Put product facts in sources the learner can open, and recheck them when the product ships.
@@ -158,15 +161,16 @@ Apply these when creating, converting, updating or reviewing either lab format:
 
 For every lab or module correction:
 
-1. Apply these best practices to the affected learner-facing text and all maintained
-   copies, including rendered front matter and readable Markdown.
-2. Identify the reusable lesson behind the correction. If an existing rule covers it,
-   apply that rule; clarify it when the correction exposes a gap. Otherwise add a short,
-   actionable rule here. Do not append a correction diary, duplicate a rule or turn
-   one scenario's requirement into a universal restriction.
-3. Keep affected skill instructions, creation templates, review-rubric checks and
-   contract tests aligned in the same change. Preserve supplied prompts, product labels,
-   URLs, internal IDs and behavior unless the correction explicitly changes them.
-4. Validate the affected contracts and mention any guidance changes in the handoff.
-   Read-only reviews and run-throughs propose the reusable rule for `lab-update` rather
-   than editing repository files themselves.
+1. Apply these best practices to all maintained learner-facing copies. Keep the paired
+   README and site copy, including rendered front matter and readable Markdown, together
+   in the content PR. Preserve supplied prompts, product labels, URLs, internal IDs
+   and behavior unless the correction explicitly changes them.
+2. Record any reusable lesson in the correction handoff. If an existing rule covers
+   it, apply that rule; no skill change is needed.
+   Read-only reviews and run-throughs propose updates for `lab-update` rather than
+   editing repository files themselves.
+3. If the correction exposes a gap, update the guidance in a separate PR based on `main`,
+   not the content branch. Strengthen an existing rule or add a short, actionable one;
+   do not turn one scenario's requirement into a universal restriction. Include affected
+   skill instructions, creation templates, review checks and skill-specific contract
+   tests in that PR. Validate each PR independently so either can merge first.

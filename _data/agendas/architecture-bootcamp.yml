@@ -1,43 +1,40 @@
 event_id: architecture-bootcamp
 
-# Architecture Bootcamp — guided missions — 3-day agenda.
-#
-# Same schedule, modules and slot durations as bootcamp-latest.yml. Every lab row
-# points at a guided missions-format lab (lab_format: missions) that rebuilds the
-# matching classic lab as a net-new page; cowork-zava-sales is shared with the
-# classic event because it already uses the missions format.
-#
-# Conventions: see bootcamp-latest.yml. Module rows keep `lab: false` so hero
-# stats count the explicit lab rows and their slot durations. `companion_lab`
-# selects the module page's lab card without adding another agenda item.
+# Public Copilot & Agents Bootcamp. The Copilot Code and Managed Apps labs
+# read the rendered agenda for lab numbers, titles, start times and lunch.
+# Explicit lab slots control timing; companion_lab links to the guided edition.
 schedule:
-  # --- Day 1 — Personal productivity and the Copilot / Standard harnesses ---
   - type: day
-    title: "Day 1 — Framing, On-ramp, Harnesses & Deep Dives"
+    title: "Day 1 — Personal productivity and the Copilot Chat harness"
 
   - type: break
     title: "Welcome"
     time: "09:00"
-    duration: 15
+    duration: 30
 
   - type: session
     title: "Introduction to Hands-On Labs"
     description: "Lab environment, tenant setup, and how the hands-on flow works across the three days."
     label: "Intro"
-    time: "09:15"
+    time: "09:30"
+    duration: 30
+
+  - type: session
+    title: "Introduction"
+    time: "10:00"
+    duration: 15
+
+  - type: break
+    title: "Coffee break / Q&A"
+    time: "10:15"
     duration: 15
 
   - type: module
     slug: agents-workflows-making-them-real-latest
     label: "Module 1"
     title: "Microsoft Copilot agent ecosystem"
-    time: "09:30"
+    time: "10:30"
     duration: 45
-
-  - type: break
-    title: "Coffee break / Q&A"
-    time: "10:15"
-    duration: 15
 
   - type: module
     slug: m365-copilot-latest
@@ -46,14 +43,14 @@ schedule:
     companion_lab: copilot-chat-workiq
     title: "Microsoft Copilot Chat and Work IQ"
     description: "Explore Copilot Chat in Microsoft Copilot: public-web grounding, work-context retrieval with Work IQ, response modes, model selection, Researcher, and Analyst."
-    time: "10:30"
+    time: "11:15"
     duration: 30
 
   - type: lab
     slug: copilot-chat-workiq
     label: "Lab 1"
     title: "Microsoft Copilot Chat and Work IQ"
-    time: "11:00"
+    time: "11:45"
     duration: 15
 
   - type: module
@@ -62,27 +59,32 @@ schedule:
     lab: false
     companion_lab: cowork-zava-sales
     title: "Cowork: skills, plugins, and code"
-    time: "11:15"
+    time: "12:00"
     duration: 30
+
+  - type: break
+    title: "Lunch break"
+    time: "12:30"
+    duration: 60
 
   - type: lab
     slug: cowork-zava-sales
     label: "Lab 2"
     title: "Cowork: from insights to action"
-    time: "11:45"
+    time: "13:30"
     duration: 30
-
-  - type: break
-    title: "Lunch break"
-    time: "12:15"
-    duration: 60
 
   - type: lab
     slug: copilot-code-web-app
     label: "Lab 3"
     title: "Copilot Code: build a simple web app"
-    time: "13:15"
+    time: "14:00"
     duration: 30
+
+  - type: break
+    title: "Coffee break / Q&A"
+    time: "14:30"
+    duration: 15
 
   - type: module
     slug: copilot-harness-latest
@@ -90,45 +92,23 @@ schedule:
     lab: false
     companion_lab: declarative-agent-skill-reuse
     title: "Copilot Chat harness: declarative agents"
-    time: "13:45"
+    time: "14:45"
     duration: 30
 
   - type: lab
     slug: declarative-agent-skill-reuse
     label: "Lab 4"
     title: "Reuse a Cowork skill in a declarative agent"
-    time: "14:15"
+    time: "15:15"
     duration: 30
 
-  - type: break
-    title: "Coffee break / Q&A"
-    time: "14:45"
+  - type: session
+    title: "General Q&A"
+    time: "15:45"
     duration: 15
 
-  - type: module
-    slug: standard-harness
-    label: "Module 5"
-    lab: false
-    companion_lab: standard-harness-components
-    title: "Standard harness: component model"
-    time: "15:00"
-    duration: 30
-
-  - type: lab
-    slug: standard-harness-components
-    label: "Lab 5"
-    title: "Standard harness — Component Model"
-    time: "15:30"
-    duration: 30
-
-  - type: break
-    title: "General Q&A"
-    time: "16:00"
-    duration: 60
-
-  # --- Day 2 — Copilot Studio deep dives and customer-facing experiences ---
   - type: day
-    title: "Day 2 — Knowledge & Tools and the Dedicated Harnesses"
+    title: "Day 2 — Copilot Studio agents and managed apps"
 
   - type: break
     title: "Re-Welcome / Re-cap"
@@ -137,12 +117,21 @@ schedule:
 
   - type: module
     slug: harnesses-and-component-models-latest
-    label: "Module 6"
+    label: "Module 5 (Part 1)"
     lab: false
     companion_lab: false
-    title: "Microsoft Copilot Studio: harnesses, orchestration, and component models"
+    title: "Microsoft Copilot Studio: harnesses, orchestration, and component models — Part 1"
     time: "09:15"
-    duration: 60
+    duration: 30
+
+  - type: module
+    slug: harnesses-and-component-models-latest
+    label: "Module 5 (Part 2)"
+    lab: false
+    companion_lab: false
+    title: "Microsoft Copilot Studio: harnesses, orchestration, and component models — Part 2"
+    time: "09:45"
+    duration: 30
 
   - type: break
     title: "Coffee break / Q&A"
@@ -151,7 +140,7 @@ schedule:
 
   - type: module
     slug: instructions-and-skills
-    label: "Module 7"
+    label: "Module 6"
     lab: false
     companion_lab: instructions-skills-authoring
     title: "Deep dive: instructions and skills"
@@ -160,7 +149,7 @@ schedule:
 
   - type: lab
     slug: instructions-skills-authoring
-    label: "Lab 6"
+    label: "Lab 5"
     title: "Instructions and Skills Authoring"
     time: "11:30"
     duration: 30
@@ -172,7 +161,7 @@ schedule:
 
   - type: module
     slug: knowledge-and-tools-deep-dive
-    label: "Module 8"
+    label: "Module 7"
     lab: false
     companion_lab: hooks-knowledge-travel-policy
     title: "Deep dive: knowledge, tools, and hooks"
@@ -181,7 +170,7 @@ schedule:
 
   - type: lab
     slug: hooks-knowledge-travel-policy
-    label: "Lab 7"
+    label: "Lab 6"
     title: "Hooks and Knowledge: Travel Policy Agent"
     time: "13:45"
     duration: 30
@@ -193,7 +182,7 @@ schedule:
 
   - type: module
     slug: customer-conversation-harness
-    label: "Module 9"
+    label: "Module 8"
     lab: false
     companion_lab: customer-assist-agent
     title: "Customer Conversation harness"
@@ -202,14 +191,14 @@ schedule:
 
   - type: lab
     slug: customer-assist-agent
-    label: "Lab 8"
+    label: "Lab 7"
     title: "Customer Conversation Harness"
     time: "15:00"
     duration: 30
 
   - type: module
     slug: managed-apps
-    label: "Module 10"
+    label: "Module 9"
     lab: false
     companion_lab: managed-apps-build
     title: "Apps on Microsoft Copilot Managed Runtime"
@@ -218,49 +207,49 @@ schedule:
 
   - type: lab
     slug: managed-apps-build
-    label: "Lab 9"
+    label: "Lab 8"
     title: "Apps on Microsoft Copilot Managed Runtime"
     time: "16:00"
     duration: 30
 
   - type: break
-    title: "Social / Networking"
+    title: "Social event"
     time: "16:30"
     duration: 90
 
-  # --- Day 3 — Workflows & operations -------------------------------------
   - type: day
-    title: "Day 3 — Workflows & Operations"
+    title: "Day 3 — Workflows, agent integration and operations"
 
   - type: break
     title: "Re-Welcome / Re-cap"
     time: "09:00"
-    duration: 15
+    duration: 30
 
   - type: module
     slug: workflows-latest
-    label: "Module 11"
+    label: "Module 10"
     lab: false
     companion_lab: workflows-autonomous
     title: "Workflows"
-    time: "09:15"
+    time: "09:30"
     duration: 45
 
   - type: break
     title: "Coffee break / Q&A"
-    time: "10:00"
+    time: "10:15"
     duration: 15
 
   - type: lab
     slug: workflows-autonomous
-    label: "Lab 10"
+    label: "Lab 9"
     title: "Workflows"
-    time: "10:15"
-    duration: 45
+    description: "In this 30-minute session, complete the first two exercises. Finish the rest of the 45-minute core lab afterward."
+    time: "10:30"
+    duration: 30
 
   - type: module
     slug: agent-integration
-    label: "Module 12"
+    label: "Module 11"
     lab: false
     companion_lab: agent-integration-team
     title: "Agent integration"
@@ -269,57 +258,62 @@ schedule:
 
   - type: lab
     slug: agent-integration-team
-    label: "Lab 11"
+    label: "Lab 10"
     title: "Agent integration"
     time: "11:30"
     duration: 30
 
+  - type: session
+    title: "Product Pulse: Updates from the Product Team"
+    time: "12:00"
+    duration: 30
+
   - type: break
     title: "Lunch break"
-    time: "12:00"
+    time: "12:30"
     duration: 60
 
   - type: module
     slug: alm-and-analytics
-    label: "Module 13"
+    label: "Module 12"
     title: "Application lifecycle management, analytics, and evaluations"
-    time: "13:00"
+    time: "13:30"
     duration: 30
 
   - type: module
     slug: coding-agents
-    label: "Module 14"
+    label: "Module 13"
     title: "Coding agents: plugins, migration, and creation"
-    time: "13:30"
+    time: "14:00"
     duration: 30
 
   - type: break
     title: "Coffee break / Q&A"
-    time: "14:00"
+    time: "14:30"
     duration: 15
 
   - type: module
     slug: ai-finops
-    label: "Module 15"
+    label: "Module 14"
     title: "AI FinOps"
-    time: "14:15"
-    duration: 30
-
-  - type: module
-    slug: agent-identity
-    label: "Module 16"
-    title: "Agent Account"
     time: "14:45"
     duration: 30
 
   - type: module
-    slug: copilot-agent-kit
-    label: "Module 17"
-    title: "Copilot Agent Kit"
+    slug: agent-identity
+    label: "Module 15"
+    title: "Agent Account"
     time: "15:15"
+    duration: 30
+
+  - type: module
+    slug: copilot-agent-kit
+    label: "Module 16"
+    title: "Copilot Agent Kit"
+    time: "15:45"
     duration: 30
 
   - type: break
     title: "General Q&A"
-    time: "15:45"
+    time: "16:15"
     duration: 15
