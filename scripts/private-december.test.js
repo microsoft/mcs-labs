@@ -15,8 +15,8 @@ const agenda = yaml.load(read('_data/agendas/private-december.yml'));
 test('private delivery slots match the three-day timetable without gaps or overlaps', () => {
   const expected = [
     '09:00-09:30 09:30-10:00 10:00-10:15 10:15-10:30 10:30-11:15 11:15-11:45 11:45-12:00 12:00-12:30 12:30-13:30 13:30-14:00 14:00-14:30 14:30-14:45 14:45-15:15 15:15-15:45 15:45-16:00',
-    '09:00-09:15 09:15-09:45 09:45-10:15 10:15-10:45 10:45-11:30 11:30-12:00 12:00-13:00 13:00-13:45 13:45-14:15 14:15-14:30 14:30-15:00 15:00-15:30 15:30-16:00 16:00-16:30 16:30-18:00',
-    '09:00-09:30 09:30-10:15 10:15-10:30 10:30-11:00 11:00-11:30 11:30-12:00 12:00-12:30 12:30-13:30 13:30-14:00 14:00-14:30 14:30-14:45 14:45-15:15 15:15-15:45 15:45-16:15 16:15-16:30',
+    '09:00-09:15 09:15-09:45 09:45-10:15 10:15-10:45 10:45-11:30 11:30-12:00 12:00-12:30 12:30-13:30 13:30-14:15 14:15-14:45 14:45-15:00 15:00-15:30 15:30-16:00 16:00-16:30 16:30-17:00 17:00-18:30',
+    '09:00-09:30 09:30-10:15 10:15-10:30 10:30-11:00 11:00-11:30 11:30-12:00 12:00-13:00 13:00-13:30 13:30-14:00 14:00-14:15 14:15-14:45 14:45-15:15 15:15-15:45 15:45-16:00',
   ];
   const minutes = value => value.split(':').reduce((hours, mins) => Number(hours) * 60 + Number(mins));
   const days = [];
@@ -38,6 +38,12 @@ test('private delivery slots match the three-day timetable without gaps or overl
       }
     }
   }
+  const pulseTitle = 'Product Pulse: Updates from the Product Team';
+  const dayTwoLunch = days[1].findIndex(row => row.title === 'Lunch break');
+  assert.equal(days[1][dayTwoLunch - 1]?.title, pulseTitle);
+  assert.equal(days[1][dayTwoLunch]?.time, '12:30');
+  assert.equal(days[2].find(row => row.title === 'Lunch break')?.time, '12:00');
+  assert.equal(agenda.schedule.filter(row => row.title === pulseTitle).length, 1);
 });
 
 test('private lab labels are consecutive while guided identities and companion links stay intact', () => {
