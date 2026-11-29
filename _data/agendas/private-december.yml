@@ -158,9 +158,14 @@ schedule:
     time: "11:30"
     duration: 30
 
+  - type: session
+    title: "Product Pulse: Updates from the Product Team"
+    time: "12:00"
+    duration: 30
+
   - type: break
     title: "Lunch break"
-    time: "12:00"
+    time: "12:30"
     duration: 60
 
   - type: module
@@ -169,19 +174,19 @@ schedule:
     lab: false
     companion_lab: hooks-knowledge-travel-policy
     title: "Deep dive: knowledge, tools, and hooks"
-    time: "13:00"
+    time: "13:30"
     duration: 45
 
   - type: lab
     slug: hooks-knowledge-travel-policy
     label: "Lab 6"
     title: "Hooks and Knowledge: Travel Policy Agent"
-    time: "13:45"
+    time: "14:15"
     duration: 30
 
   - type: break
     title: "Coffee break / Q&A"
-    time: "14:15"
+    time: "14:45"
     duration: 15
 
   - type: module
@@ -190,14 +195,14 @@ schedule:
     lab: false
     companion_lab: customer-assist-agent
     title: "Customer Conversation harness"
-    time: "14:30"
+    time: "15:00"
     duration: 30
 
   - type: lab
     slug: customer-assist-agent
     label: "Lab 7"
     title: "Customer Conversation Harness"
-    time: "15:00"
+    time: "15:30"
     duration: 30
 
   - type: module
@@ -206,19 +211,19 @@ schedule:
     lab: false
     companion_lab: managed-apps-build
     title: "Apps on Microsoft Copilot Managed Runtime"
-    time: "15:30"
+    time: "16:00"
     duration: 30
 
   - type: lab
     slug: managed-apps-build
     label: "Lab 8"
     title: "Apps on Microsoft Copilot Managed Runtime"
-    time: "16:00"
+    time: "16:30"
     duration: 30
 
   - type: break
     title: "Social event"
-    time: "16:30"
+    time: "17:00"
     duration: 90
 
   # --- Day 3 — Workflows & operations -------------------------------------
@@ -267,57 +272,52 @@ schedule:
     time: "11:30"
     duration: 30
 
-  - type: session
-    title: "Product Pulse: Updates from the Product Team"
-    time: "12:00"
-    duration: 30
-
   - type: break
     title: "Lunch break"
-    time: "12:30"
+    time: "12:00"
     duration: 60
 
   - type: module
     slug: alm-and-analytics
     label: "Module 12"
     title: "Application lifecycle management, analytics, and evaluations"
-    time: "13:30"
+    time: "13:00"
     duration: 30
 
   - type: module
     slug: coding-agents
     label: "Module 13"
     title: "Coding agents: plugins, migration, and creation"
-    time: "14:00"
+    time: "13:30"
     duration: 30
 
   - type: break
     title: "Coffee break / Q&A"
-    time: "14:30"
+    time: "14:00"
     duration: 15
 
   - type: module
     slug: ai-finops
     label: "Module 14"
     title: "AI FinOps"
-    time: "14:45"
+    time: "14:15"
     duration: 30
 
   - type: module
     slug: agent-identity
     label: "Module 15"
     title: "Agent Account"
-    time: "15:15"
+    time: "14:45"
     duration: 30
 
   - type: module
     slug: copilot-agent-kit
     label: "Module 16"
     title: "Copilot Agent Kit"
-    time: "15:45"
+    time: "15:15"
     duration: 30
 
   - type: break
     title: "General Q&A"
-    time: "16:15"
+    time: "15:45"
     duration: 15

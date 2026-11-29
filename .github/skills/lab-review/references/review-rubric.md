@@ -54,6 +54,7 @@ Use after the audit. Mark each item **pass**, **issue** (with evidence) or **n/a
 - [ ] Files to download or upload link to the file itself (GitHub `/raw/` URL), not a
       `/blob/` preview page, with the same URL in every copy.
 - [ ] The learner can tell when a step succeeded (visible state, message or artifact).
+      If sample and event data differ, the instructions identify which source to compare.
 - [ ] Risky or costly actions (sending email, writing records, schedules, credits) are explicit and reversible.
 - [ ] Organizer-disposed environments have no attendee shutdown or cleanup chores.
       Necessary own-tenant cleanup stays expandable; the runner's separate cleanup duty
@@ -78,7 +79,8 @@ Use after the audit. Mark each item **pass**, **issue** (with evidence) or **n/a
 ## Timing and delivery
 
 - [ ] `duration`, Lab Details and section or exercise minutes agree.
-- [ ] Every agenda slot that lists the lab fits its duration.
+- [ ] Each agenda slot fits the full lab or names the exercises for that session and
+      those to finish afterward.
 - [ ] Optional parts are labeled and excluded from the core time.
 - [ ] An existing advertised duration is unchanged unless explicitly approved; exercise
       minutes are pacing estimates, not measured completion-time claims.

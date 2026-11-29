@@ -27,14 +27,14 @@ mission_lab:
   scenario: |-
     This lab uses the annual performance report for **Contoso Grand Hotel**. You'll create **Contoso Operations agent** to identify five urgent issues, explain their symptoms and causes, report their financial impact and match them to recommendations in Section 16.
 
-    In step 1, you can use the supplied starter.zip or you can use the skill you built in the previous [Cowork hands-on](https://microsoft.github.io/mcs-labs/labs/mcs-cowork-latest/) lab or a similar skill. You'll check the briefing against the report and ask an approved teammate to review it. The output is email **text**, not an Outlook draft; the agent does not send email or create Planner tasks.
+    You'll check the briefing against the report and ask an approved teammate to review it. The output is email **text**, not an Outlook draft; the agent does not send email or create Planner tasks.
 
     Use **Agent Builder** for these steps, not either Copilot Studio harness. The **Standard harness** is separate from the **Microsoft Copilot harness**, which was formerly named **GitHub Copilot**.
   self_setup: |-
     Arrange a Microsoft 365 account with Microsoft Copilot that can create agents in Agent Builder and add skills. Check for **Skills** on the agent's **Configure** tab, following the linked licensing and skills documentation. For the optional extension, prepare Visual Studio Code, a skill-capable Microsoft 365 Agents Toolkit release and an approved SharePoint or OneDrive location. Provisioning is outside the core slot.
   prerequisites:
     - "Sign in to [Microsoft Copilot](https://copilot.cloud.microsoft) with your assigned training account."
-    - "Download the starter in Exercise 1 and the report in Exercise 3; do not skip those exercise inputs."
+    - "Download the starter ZIP in Exercise 1 and the hotel report in Exercise 3."
     - "Use only the supplied hotel scenario and an instructor-approved teammate. Keep the agent private until the targeted sharing exercise."
   pacing: "Inspect, Build, Ground, Verify and Share take about 30 minutes; Version is optional."
   missions:
@@ -44,25 +44,25 @@ mission_lab:
       minutes: 3
       tool: Skill package
       brief: "Separate the briefing procedure from the evidence and from the agent's role."
-      outcome: "A compatible hotel-operations-briefing ZIP and an understood output contract."
+      outcome: "A hotel-briefing skill ZIP and an understanding of what the skill produces."
       steps:
-        - title: "Choose and download your package"
+        - title: "Download and inspect the starter ZIP"
           instruction: |
-            Download the [starter ZIP](https://microsoft.github.io/mcs-labs/labs/mcs-copilot-harness-latest/materials/hotel-operations-briefing.zip), or use your compatible hotel-briefing skill from [Cowork hands-on](../mcs-cowork-latest/). If you did not export a skill, use the starter and compare it with your earlier workflow. Keep the ZIP intact for upload.
+            Download the [starter ZIP](https://microsoft.github.io/mcs-labs/labs/mcs-copilot-harness-latest/materials/hotel-operations-briefing.zip). Keep the ZIP intact for upload.
 
-            Inspect [SKILL.md](https://github.com/microsoft/mcs-labs/blob/main/labs/mcs-copilot-harness-latest/materials/hotel-operations-briefing/SKILL.md) and [briefing-template.md](https://github.com/microsoft/mcs-labs/blob/main/labs/mcs-copilot-harness-latest/materials/hotel-operations-briefing/briefing-template.md). The starter name is `hotel-operations-briefing`. Confirm `SKILL.md` is immediately visible at the ZIP root, not inside an extra folder.
+            Inspect [SKILL.md](https://github.com/microsoft/mcs-labs/blob/main/labs/mcs-copilot-harness-latest/materials/hotel-operations-briefing/SKILL.md) and [briefing-template.md](https://github.com/microsoft/mcs-labs/blob/main/labs/mcs-copilot-harness-latest/materials/hotel-operations-briefing/briefing-template.md). The starter skill is named `hotel-operations-briefing`. Confirm `SKILL.md` is at the ZIP root, not inside an extra folder.
         - title: "Trace the briefing requirements"
           instruction: |
             Identify the YAML name and description, report input, optional recipient, evidence extraction, prioritization and recommendation mapping. The skill must distinguish reported facts from inference, prioritize five supported issues, match Section 16 recommendations and return an evidence table plus an email under 400 words for human review.
 
-            Confirm the package includes its output template. It contains neither the report nor an Outlook action. Adapt any Cowork-only actions in your own skill; use the starter if repackaging would consume the lab.
+            Confirm the package includes its output template. It contains neither the hotel report nor an Outlook action.
       reveal:
         title: "What is included in a skill?"
         line: "A procedure is included in the skill; permissions and conversation history are not."
         explanation: "The agent instructions decide when to use the skill. The skill carries the reusable workflow. The report supplies evidence. Reusing the files does not transfer Cowork tools or an ongoing task."
         flow: ["Agent role", "Reusable skill procedure", "Report evidence", "Human review"]
       check:
-        question: "What does uploading the starter give the agent?"
+        question: "Which of these will the starter ZIP skill add to your agent?"
         options:
           - text: "The briefing procedure and template, not the report or sending permissions."
             correct: true
@@ -98,7 +98,7 @@ mission_lab:
           prompt: |-
             Help the Contoso operations team complete a repeatable briefing workflow: use the annual report and reusable skill to prepare evidence-backed issues and an executive email for teammate review.
         - title: "Set the role and action boundary"
-          instruction: "Paste the complete block into **Instructions**, not Preview. Use **Edit instructions** if needed, wait for **Draft auto-saved**, then click away and confirm the text remains. If your own skill has a different name, replace only `hotel-operations-briefing` with its exact configured name."
+          instruction: "Paste the complete block into **Instructions**, not Preview. Use **Edit instructions** if needed. Wait for **Draft auto-saved**, then click away and confirm the text remains."
           prompt_label: Agent Builder · Instructions
           prompt: |-
             You are Contoso Operations agent, a shared assistant for the Contoso hotel operations team.
@@ -285,7 +285,7 @@ mission_lab:
           notice: "This optional exercise requires Microsoft 365 Agents Toolkit with declarative agent skill support."
         - title: "Add the unpacked skill and manifest reference"
           instruction: |
-            Extract the starter ZIP, or your compatible skill. Copy `SKILL.md` and resources into `appPackage\skills\hotel-operations-briefing`. Use declarative agent schema **v1.9** and the matching `$schema` URL from the [schema reference](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9).
+            Extract the starter ZIP. Copy `SKILL.md` and resources into `appPackage\skills\hotel-operations-briefing`. Use declarative agent schema **v1.9** and the matching `$schema` URL from the [schema reference](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9).
 
             Add top-level `agent_skills` with one object whose `folder` is `./skills/hotel-operations-briefing`. JSON manifest paths use forward slashes and are relative to the manifest. Match the core name, description, instructions and conversation starter, referring to the exact skill name.
         - title: "Scope cloud knowledge to the same report"
@@ -356,7 +356,7 @@ You'll add a hotel-report skill to a declarative agent, use it to identify issue
 | --- | --- | --- | --- |
 | 200 | Maker; Developer for optional extension | 30 minutes core; 25 minutes optional | Reuse a skill, check a grounded briefing and verify a team handoff. |
 
-You lead operations at **Contoso Grand Hotel**. Identify five urgent issues in the annual performance report, with symptom, cause, reported financial impact and matching Section 16 recommendation. In step 1, you can use the supplied starter.zip or you can use the skill you built in the previous [Cowork hands-on](https://microsoft.github.io/mcs-labs/labs/mcs-cowork-latest/) lab or a similar skill.
+You lead operations at **Contoso Grand Hotel**. Identify five urgent issues in the annual performance report, with symptom, cause, reported financial impact and matching Section 16 recommendation.
 
 ## Table of Contents
 
@@ -387,17 +387,17 @@ This lab uses **Agent Builder** for a declarative agent. The **Standard harness*
 
 **3 minutes · Skill package**
 
-**Outcome:** a compatible ZIP and an understood briefing contract.
+**Outcome:** A hotel-briefing skill ZIP and an understanding of what the skill produces.
 
 1. Sign in to [Microsoft Copilot](https://copilot.cloud.microsoft) with your assigned training account.
-2. Download the [starter ZIP](https://microsoft.github.io/mcs-labs/labs/mcs-copilot-harness-latest/materials/hotel-operations-briefing.zip), or use your compatible hotel skill from Cowork. If you did not export a skill, use the starter and compare it with your earlier workflow. Keep the ZIP intact for upload.
-3. Inspect [SKILL.md](https://github.com/microsoft/mcs-labs/blob/main/labs/mcs-copilot-harness-latest/materials/hotel-operations-briefing/SKILL.md) and [briefing-template.md](https://github.com/microsoft/mcs-labs/blob/main/labs/mcs-copilot-harness-latest/materials/hotel-operations-briefing/briefing-template.md). The starter name is `hotel-operations-briefing`; `SKILL.md` must be immediately visible at the ZIP root, not inside another folder.
+2. Download the [starter ZIP](https://microsoft.github.io/mcs-labs/labs/mcs-copilot-harness-latest/materials/hotel-operations-briefing.zip). Keep the ZIP intact for upload.
+3. Inspect [SKILL.md](https://github.com/microsoft/mcs-labs/blob/main/labs/mcs-copilot-harness-latest/materials/hotel-operations-briefing/SKILL.md) and [briefing-template.md](https://github.com/microsoft/mcs-labs/blob/main/labs/mcs-copilot-harness-latest/materials/hotel-operations-briefing/briefing-template.md). The starter skill is named `hotel-operations-briefing`. Confirm `SKILL.md` is at the ZIP root, not inside an extra folder.
 4. Identify the YAML name and description, report input, optional recipient, evidence extraction, prioritization and Section 16 mapping. The skill must distinguish reported facts from inference and return five supported issues, an evidence table and an email under 400 words for review.
-5. Confirm the template is included. The ZIP contains neither the hotel report nor an Outlook action. Adapt Cowork-only actions in your own package, or use the starter if repackaging would consume the lab.
+5. Confirm the package includes its output template. It contains neither the hotel report nor an Outlook action.
 
 **Reveal — What is included in a skill?** A procedure is included in the skill; permissions and conversation history are not. Role → skill workflow → report evidence → human review. The agent instructions decide when to use the procedure; they do not carry the creator's Cowork task.
 
-**Check:** What does uploading the starter provide?
+**Check:** Which of these will the starter ZIP skill add to your agent?
 - **Correct:** The briefing procedure and template, not the report or sending permissions. Add evidence separately.
 - **Incorrect:** The creator's Cowork session and mail permissions. Neither is included in this package.
 
@@ -419,7 +419,7 @@ This lab uses **Agent Builder** for a declarative agent. The **Standard harness*
 Help the Contoso operations team complete a repeatable briefing workflow: use the annual report and reusable skill to prepare evidence-backed issues and an executive email for teammate review.
 ```
 
-3. Paste this into **Instructions**, using **Edit instructions** if needed. Wait for **Draft auto-saved**, click away and confirm the text remains. If your own skill has another name, replace only `hotel-operations-briefing` with its exact configured name:
+3. Paste this into **Instructions**, using **Edit instructions** if needed. Wait for **Draft auto-saved**, then click away and confirm the text remains:
 
 ```text
 You are Contoso Operations agent, a shared assistant for the Contoso hotel operations team.
@@ -546,7 +546,7 @@ This is an expected boundary test, not a failed email or Planner integration. Re
 **Not live-tested:** this optional path depends on a skill-capable toolkit release. Do not claim a successful deployment when tooling is unavailable. This is a separate build, not an automatic Agent Builder export.
 
 1. Open **Microsoft 365 Agents Toolkit > Create a New Agent/App > Declarative Agent > No Action**. Name the project **Contoso Operations agent Pro-Code**. Locate the declarative agent JSON under `appPackage` referenced by the generated Microsoft 365 app manifest; filenames vary. Keep generated IDs, icons, environment configuration and provisioning files.
-2. Extract the starter ZIP or your compatible skill. Copy SKILL.md and resources into `appPackage\skills\hotel-operations-briefing`.
+2. Extract the starter ZIP. Copy `SKILL.md` and resources into `appPackage\skills\hotel-operations-briefing`.
 3. Use declarative agent schema **v1.9** and its matching `$schema` URL from the reference below. Add top-level `agent_skills` with one object whose `folder` is `./skills/hotel-operations-briefing`. JSON paths use forward slashes and are manifest-relative; do not point to the ZIP.
 4. Match the core name, description, instructions and conversation starter. Refer to the exact skill name. Each agent has its own copy: editing source updates neither deployment automatically.
 5. Place the same PDF in an approved SharePoint or OneDrive location and verify the test account can open it. Configure `OneDriveAndSharePoint` with `items_by_url` scoped to that actual cloud file using the linked references. Never use a local path, public GitHub PDF URL, placeholder or empty scope. Keep web search and write actions out.
@@ -563,7 +563,7 @@ This is an expected boundary test, not a failed email or Planner integration. Re
 
 ## Finish and Troubleshooting
 
-- [ ] I chose a compatible skill and verified its template.
+- [ ] I uploaded the starter skill and verified its template.
 - [ ] My agent has the report attached and unrelated work-content sources off.
 - [ ] A short request produces a checked evidence table and an email under 400 words.
 - [ ] I checked two facts, two recommendation identifiers and missing evidence.

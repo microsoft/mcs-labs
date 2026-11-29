@@ -70,6 +70,9 @@
                 "label": {{ item.label | default: "" | jsonify }},
                 "url": {{ lab.url | relative_url | jsonify }},
                 "title": {{ display_title | jsonify }},
+                {%- if item.description %}
+                "description": {{ item.description | strip_html | jsonify }},
+                {%- endif %}
                 "difficulty": {{ lab.difficulty | default: 0 | jsonify }},
                 "duration": {{ item.duration | default: lab.duration | default: 0 }}
                 {%- if item.time %}, "time": {{ item.time | jsonify }}{% endif -%}
@@ -101,16 +104,18 @@
                   {%- assign companion = site.labs | where: "slug", companion_slug | first -%}
                   {%- if companion -%}
                     {%- assign companion_duration = companion.duration -%}
+                    {%- assign companion_desc = companion.description -%}
                     {%- for companion_row in agenda.schedule -%}
                       {%- if companion_row.type == "lab" and companion_row.slug == companion_slug -%}
                         {%- assign companion_duration = companion_row.duration | default: companion.duration -%}
+                        {%- assign companion_desc = companion_row.description | default: companion.description -%}
                       {%- endif -%}
                     {%- endfor -%}
                     , "companion_lab": {
                       "slug": {{ companion.slug | jsonify }},
                       "url": {{ companion.url | relative_url | jsonify }},
                       "title": {{ companion.title | jsonify }},
-                      "description": {{ companion.description | default: "" | strip_html | truncate: 180 | jsonify }},
+                      "description": {{ companion_desc | default: "" | strip_html | truncate: 180 | jsonify }},
                       "difficulty": {{ companion.difficulty | default: 0 | jsonify }},
                       "duration": {{ companion_duration | default: 0 | jsonify }}
                     }

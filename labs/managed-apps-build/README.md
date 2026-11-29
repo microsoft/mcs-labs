@@ -42,7 +42,7 @@ Arrange Copilot Studio Apps access, image upload, preview and permission to read
 
 You still download/upload the reference and create or verify your own connection and CSV in the exercises. Those lab-specific artifacts are not assumed to be pre-created.
 
-**Attendee readiness:** sign in to [Copilot Studio](https://copilotstudio.microsoft.com/) with your assigned training account and select the assigned environment. Use the [public bootcamp agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/) for the app's lab names and times, even if your event follows a different timetable. Keep the app in preview.
+**Attendee readiness:** sign in to [Copilot Studio](https://copilotstudio.microsoft.com/) with your assigned training account and select the assigned environment. Open the [live agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/). Keep the app in preview.
 
 ## 🧭 Build
 

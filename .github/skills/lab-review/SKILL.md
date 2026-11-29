@@ -63,7 +63,8 @@ Work through `references/review-rubric.md`. In particular:
    setup, contextual cleanup and relevant images must not depend on which skill ran.
 4. **Timing.** Compare `duration`, the Lab Details row, use-case or exercise minutes and
    every agenda slot that lists the lab (`agenda-usage`). A 45-minute lab in a 30-minute
-   slot is a delivery risk even if the files agree.
+   slot is a delivery risk unless the agenda identifies which exercises fit the session
+   and which attendees finish afterward.
 5. **Accessibility.** Alt text describes the state shown, not "screenshot". Link text is
    meaningful. No instruction depends on color alone.
 6. **Guided labs.** Prompts verbatim across front matter, `_labs` body and README;

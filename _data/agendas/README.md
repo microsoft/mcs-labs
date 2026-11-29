@@ -44,7 +44,7 @@ schedule:
 | `type`    | Required fields       | Optional fields                              | Notes |
 |-----------|-----------------------|----------------------------------------------|-------|
 | `module`  | `slug`, `label`       | `title`, `description`, `time`, `duration`, `slides`, `lab`, `companion_lab` | `slug` must match a file in `_modules/`. Set `lab: false` when the companion lab has its own explicit row or is not delivered. `companion_lab` selects the module page's event-specific lab card; `false` hides that card. |
-| `lab`     | `slug`, `label`       | `title`, `time`, `duration` (overrides the lab's own) | `slug` must match a file in `_labs/`. Links auto-resolve. |
+| `lab`     | `slug`, `label`       | `title`, `description`, `time`, `duration` (overrides the lab's own) | Use `description` for event-specific instructions, such as where to stop in a shorter slot. Links auto-resolve to the lab page. |
 | `session` | `title`               | `description`, `speaker`, `time`, `duration` | Instructor-led content with no lab page. |
 | `break`   | `title`, `duration`   | `time`                                       | Coffee, lunch, stretch breaks. Visually lighter row. |
 | `link`    | `title`, `url`        | `description`, `time`, `duration`            | External reading / resource. Opens in a new tab. |
@@ -68,23 +68,19 @@ links to the correct labs.
 
 `private-december.yml` is an independent, unlisted delivery of the guided
 curriculum for 1–3 December. Its page is `/events/private-december/`; unlisted
-does not mean access-controlled. It reuses the guided labs without changing
-their content or shared durations. The source curriculum's Module 5 / Lab 5
-are not delivered. Event module labels close that gap: source Modules 6–17
-become Modules 5–16, with event Module 5 split into two 30-minute slots.
-Lab labels also close the gap: source Labs 6–11 become event Labs 5–10.
-Shared module and lab slugs, presentation filenames and lab content are unchanged.
-The 30-minute Workflows slot is a delivery timebox, not a shortened shared lab.
-Update only this agenda and `_events/private-december.md` for delivery changes.
+does not mean access-controlled. It retains its dated timetable and reuses the
+same 10 guided labs. Changes to the public schedule do not change this event.
 
 ## Architecture Bootcamp
 
-`architecture-bootcamp.yml` is the advertised three-day curriculum: 17 modules and
-11 guided exercise labs. Its event and labs are listed, searchable, and included
-in the sitemap. The classic `bootcamp-latest` event is unlisted but its direct URL,
-lab pages, timetable, and explicit event navigation remain available.
+`architecture-bootcamp.yml` is the public three-day curriculum: 10 guided labs
+and 16 distinct modules across 17 teaching blocks. Both halves of Module 5 open
+the same module page; the agenda shows both slots, but Previous and Next visit
+that page only once. The Standard harness module and lab remain in the catalog
+without standalone teaching slots. The classic `bootcamp-latest` event is
+listed as **ARCHIVED** and retains its own timetable and event navigation.
 
-Both agendas use the same module entities and matching module titles. Keep
+The two editions share module pages and slide decks. Keep
 product names explicit: **Microsoft Copilot**, **Microsoft Copilot Studio**,
 **Copilot Chat harness** for declarative agents, **Standard harness**, **Customer
 Conversation harness**, and **Microsoft Copilot Managed Runtime** for the apps
@@ -97,11 +93,16 @@ As checked on November 8, 2026, that URL redirects to the broader harness overvi
 which still uses GitHub Copilot terminology. Keep this documentation transition
 distinct from the renamed UI observed in the lab runs.
 
-Set explicit `companion_lab` mappings for each edition. Module 6 has
+Set explicit `companion_lab` mappings for each edition. Both parts of public Module 5 have
 `companion_lab: false` because its old standalone placeholder lab is not part of
-either schedule. Module 8 points at the scheduled Hooks lab rather than the older
-Knowledge and Tools exercise. The modern Code and Managed Runtime app prompts
-fetch the modern agenda; classic prompts keep their original agenda URL.
+either schedule. Module 7 points at the scheduled Hooks lab rather than the older
+Knowledge and Tools exercise. In Lab 9, the first two Workflows exercises fill
+the 30-minute session; the remaining core exercises can be finished afterward.
+Keep the shared lab's 45-minute duration and exercise order.
+
+The Copilot Code and Managed Apps prompts in both editions read the rendered
+public agenda at `/events/copilot-agents-bootcamp/`. Keep its day headings,
+numbered lab titles, start times and one `Lunch break` per day visible in the HTML.
 
 Do not rename module slugs or presentation paths as part of a naming cleanup.
 The external `aka.ms/MCSBootcamp` short link is managed outside this repository.
@@ -140,8 +141,8 @@ Keep the event's fallback
 Explicit lab rows are authoritative for hero counts and timing, so preceding
 companion-module rows use `lab: false`.
 
-Module 17, Copilot Agent Kit, runs on Day 3 at 15:00 for 30 minutes, followed
-by General Q&A at 15:30 for 30 minutes. It has no companion lab.
+Module 17, Copilot Agent Kit, runs on Day 3 at 15:15 for 30 minutes, followed
+by General Q&A at 15:45 for 15 minutes. It has no companion lab.
 
 ### Legacy event links
 

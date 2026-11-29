@@ -201,7 +201,7 @@ Copilot Code checks that the code builds and publishes, but it cannot click thro
 
 #### Check the Basic Tracker
 
-- Compare the tracker with the [published bootcamp agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/), even if your event follows a different timetable. Confirm every day's scheduled lab numbers, titles, times, and Lunch appear in time order.
+- Compare the tracker with the [published bootcamp agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/). Confirm every day's scheduled lab numbers, titles, times, and Lunch appear in time order.
 - Confirm that modules, welcome/re-cap, coffee breaks, Q&A, social, and all optional labs are excluded.
 - Count the included labs and confirm the overall counter starts at **0 of TOTAL**, using that count rather than a fixed number.
 - Click a lab's timeline bar. Its checkbox, styling, overall completion count, and progress bar should update together.
