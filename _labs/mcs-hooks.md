@@ -131,7 +131,8 @@ In this lab you build the **Travel Policy Agent** on the Microsoft Copilot harne
 
 - Access to [Microsoft Copilot Studio](https://copilotstudio.microsoft.com/), where **Agents** → **New agent** creates an agent on the **Microsoft Copilot harness**.
 - Permission to create agents and **Workflows** in your usual lab environment.
-- Read access to the SharePoint site your facilitator identifies, with a **Travel Policies** folder whose documents carry a **Location** column (`France`, `Europe`, `USA`, `Global`…).
+- Download [travel-policies.zip](https://microsoft.github.io/mcs-labs/labs/hooks-knowledge-travel-policy/materials/travel-policies.zip), extract the five documents, and upload them to a **Travel Policies** folder in a SharePoint document library your account can read.
+- Add a **Location** choice column to the library. Set the value on each document: TEP-100 → `USA`, TEP-210 → `Global`, TEP-215 → `Canada`, TEP-310 → `France`, TEP-315 → `Europe`.
 - Signed in with your work account, with an **Office 365 Users** connection for that account — the session-start workflow uses **Get my profile** to retrieve its **Office Location**.
 
 </details>
