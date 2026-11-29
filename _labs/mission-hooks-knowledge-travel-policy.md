@@ -29,7 +29,10 @@ mission_lab:
 
     Use the **Microsoft Copilot harness**, formerly named **GitHub Copilot harness**. The **Standard harness** does not support hooks. Hooks are in preview, so labels and availability may differ.
   self_setup: |-
-    First arrange Copilot Studio access, permission to create agents and workflows, an Office 365 Users connection for your account, and a readable **Travel Policies** SharePoint folder with populated **Location** metadata (`France`, `Europe`, `USA`, `Global`). Use the [classic prerequisites](https://microsoft.github.io/mcs-labs/labs/mcs-hooks/#prerequisites) separately from the event path.
+    - Sign in to [Copilot Studio](https://copilotstudio.microsoft.com/) with a work account that has permission to create agents and workflows in your environment.
+    - For **Get my profile**, use an **Office 365 Users** connection signed in with that same account.
+    - Download [travel-policies.zip](https://microsoft.github.io/mcs-labs/labs/hooks-knowledge-travel-policy/materials/travel-policies.zip), extract the five documents, and upload them to a **Travel Policies** folder in a SharePoint document library your account can read.
+    - Add a **Location** choice column to the library. Set the value on each document: TEP-100 → `USA`, TEP-210 → `Global`, TEP-215 → `Canada`, TEP-310 → `France`, TEP-315 → `Europe`.
   prerequisites:
     - "Sign in to [Copilot Studio](https://copilotstudio.microsoft.com/) with your provided training account and select the assigned environment."
     - "Keep the proctor's SharePoint folder location handy. Do not change tenant settings or another learner's connection."
@@ -466,7 +469,10 @@ Exercises 1 and 2 take about 30 minutes; Exercises 3 and 4 are optional.
 <details class="lab-setup" markdown="1">
 <summary>Using your own tenant? View setup requirements</summary>
 
-First arrange Copilot Studio access, permission to create agents and workflows, an Office 365 Users connection for your account, and a readable **Travel Policies** SharePoint folder with populated **Location** metadata (`France`, `Europe`, `USA`, `Global`). Follow the [classic prerequisites](https://microsoft.github.io/mcs-labs/labs/mcs-hooks/#prerequisites) separately from the event path.
+- Sign in to [Copilot Studio](https://copilotstudio.microsoft.com/) with a work account that has permission to create agents and workflows in your environment.
+- For **Get my profile**, use an **Office 365 Users** connection signed in with that same account.
+- Download [travel-policies.zip](https://microsoft.github.io/mcs-labs/labs/hooks-knowledge-travel-policy/materials/travel-policies.zip), extract the five documents, and upload them to a **Travel Policies** folder in a SharePoint document library your account can read.
+- Add a **Location** choice column to the library. Set the value on each document: TEP-100 → `USA`, TEP-210 → `Global`, TEP-215 → `Canada`, TEP-310 → `France`, TEP-315 → `Europe`.
 
 </details>
 
