@@ -213,13 +213,21 @@
 
   if (!activeEvent) return; // Leave the page neutral.
 
-  // --- Build item index within the event (over the current page's type) ---
-  var itemsInEvent = activeEvent.schedule.filter(function (item) { return item.type === currentType; });
-  var currentIdx = -1;
-  for (var i = 0; i < itemsInEvent.length; i++) {
-    if (itemsInEvent[i].slug === current.slug) { currentIdx = i; break; }
+  // The timetable keeps every teaching block; the rail visits each linked page once.
+  var blocksBySlug = new Map();
+  activeEvent.schedule.forEach(function (item) {
+    if (item.type !== currentType) return;
+    if (!blocksBySlug.has(item.slug)) blocksBySlug.set(item.slug, []);
+    blocksBySlug.get(item.slug).push(item);
+  });
+  var pageSlugs = Array.from(blocksBySlug.keys());
+  var currentIdx = pageSlugs.indexOf(current.slug);
+  var currentItem = blocksBySlug.get(current.slug)[0];
+  var labNote = document.getElementById('event-lab-note');
+  if (labNote && currentItem.description) {
+    labNote.textContent = currentItem.description;
+    labNote.hidden = false;
   }
-  if (currentIdx === -1) return; // Defensive; eventContainsItem already checked.
 
   // --- Event-specific deck override -------------------------------------
   // Module pages render their download from page.slides, which is the
@@ -228,7 +236,7 @@
   // context is active and its row overrides the deck, repoint the link so
   // following a V3 agenda link never hands the reader a V2 deck.
   if (currentType === 'module') {
-    var eventSlides = itemsInEvent[currentIdx] && itemsInEvent[currentIdx].slides;
+    var eventSlides = currentItem.slides;
     if (eventSlides) {
       var slidesLink = document.querySelector('a.mod-button[download]');
       if (slidesLink) { slidesLink.href = eventSlides; }
@@ -239,7 +247,7 @@
   // Preserve the server-rendered standalone card so Exit can restore it exactly.
   var moduleLab = currentType === 'module' ? document.querySelector('.mod-lab') : null;
   var originalModuleLab = moduleLab ? moduleLab.cloneNode(true) : null;
-  var companionLab = itemsInEvent[currentIdx].companion_lab;
+  var companionLab = currentItem.companion_lab;
   if (moduleLab && companionLab !== undefined) {
     if (companionLab === false) {
       moduleLab.hidden = true;
@@ -267,8 +275,10 @@
     }
   }
 
-  var prevItem = currentIdx > 0 ? itemsInEvent[currentIdx - 1] : null;
-  var nextItem = currentIdx < itemsInEvent.length - 1 ? itemsInEvent[currentIdx + 1] : null;
+  var prevBlocks = blocksBySlug.get(pageSlugs[currentIdx - 1]);
+  var nextBlocks = blocksBySlug.get(pageSlugs[currentIdx + 1]);
+  var prevItem = prevBlocks ? prevBlocks[prevBlocks.length - 1] : null;
+  var nextItem = nextBlocks ? nextBlocks[0] : null;
 
   var activeEventUrl = buildSameOriginUrl(activeEvent.url);
 
@@ -278,7 +288,7 @@
   if (kindLabelEl) kindLabelEl.textContent = kindLabel;
   railEventLink.href = urlHrefOr(activeEventUrl);
   railEventName.textContent = activeEvent.title;
-  railPosition.textContent = typeWord + ' ' + (currentIdx + 1) + ' of ' + itemsInEvent.length;
+  railPosition.textContent = typeWord + ' ' + (currentIdx + 1) + ' of ' + pageSlugs.length;
 
   var prevItemUrl = prevItem ? buildItemUrl(prevItem.url, activeEvent.event_id) : null;
   var nextItemUrl = nextItem ? buildItemUrl(nextItem.url, activeEvent.event_id) : null;
@@ -442,6 +452,7 @@
       history.replaceState(null, '', url.toString());
     } catch (e) {}
     rail.hidden = true;
+    if (labNote) labNote.hidden = true;
     if (navpair) navpair.hidden = true;
     delete document.documentElement.dataset.eventContext;
     if (moduleLab && originalModuleLab) {

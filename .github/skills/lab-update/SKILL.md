@@ -122,9 +122,9 @@ script changes.
   `node --test scripts/prompt-wrap.test.js`.
   Preserve sample emails, expressions and expected-output fences too, including unlabelled
   ones and repeated occurrences. Expected output belongs in `instruction`, not `prompt`.
-- **Durations.** `duration`, the Lab Details row, use-case or exercise minutes, and every
-  agenda slot listing the lab (`agenda-usage`) must agree. Agenda changes affect an event,
-  so name the event in the PR.
+- **Durations.** Match `duration`, the Lab Details row and core exercise minutes. Check
+  every agenda slot (`agenda-usage`); for an intentionally shorter slot, apply the
+  shared pacing rule rather than shortening the lab. Name the affected event in the PR.
 - **Dates.** Do not add update dates; the site derives them from Git.
 - **Event URLs.** For an explicitly requested route rename, update links in both
   lab copies and every prompt occurrence, and preserve old routes and event IDs.

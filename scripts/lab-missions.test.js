@@ -29,6 +29,7 @@ const bootcampLabs = [
   ['mcs-agent-integration', 'agent-integration-team', 124],
 ];
 const bootcampAgenda = yaml.load(fs.readFileSync(path.join(root, '_data', 'agendas', 'bootcamp-latest.yml'), 'utf8'));
+const guidedAgenda = yaml.load(fs.readFileSync(path.join(root, '_data', 'agendas', 'architecture-bootcamp.yml'), 'utf8'));
 const normalizeCopy = text => text.replace(/\r\n/g, '\n')
   .replace(/^(#{1,6})\s+[\p{Extended_Pictographic}\uFE0F\u200D]+\s+/gmu, '$1 ')
   .replace(/\]\(#[\uFE0F-]+/g, '](#').trim();
@@ -462,12 +463,15 @@ for (const [classic, modern, order] of bootcampLabs) {
     assert.notEqual(original.data.lab_format, 'missions', 'The classic version remains available');
     assert.equal(page.data.lab_format, 'missions');
     assert.equal(page.data.order, order);
-    const curriculumRow = yaml.load(fs.readFileSync(path.join(root, '_data', 'agendas', 'architecture-bootcamp.yml'), 'utf8'))
-      .schedule.find(row => row.type === 'lab' && row.slug === modern);
-    assert.equal(page.data.title, curriculumRow.title, `${modern}: page title matches the curriculum`);
-    assert.equal(page.content.match(/^# (.+)$/m)?.[1], curriculumRow.title);
-    assert.equal(github.match(/^# (.+)$/m)?.[1], curriculumRow.title);
-    // Shared classic labs can retain a longer workshop duration; this edition follows the Bootcamp slot.
+    const curriculumRow = guidedAgenda.schedule.find(row => row.type === 'lab' && row.slug === modern);
+    if (modern === 'standard-harness-components') {
+      assert.equal(curriculumRow, undefined, 'The guided Standard harness lab is catalog-only');
+    } else {
+      assert.equal(page.data.title, curriculumRow.title, `${modern}: page title matches the curriculum`);
+    }
+    assert.equal(page.content.match(/^# (.+)$/m)?.[1], page.data.title);
+    assert.equal(github.match(/^# (.+)$/m)?.[1], page.data.title);
+    // Shared guided cores keep their published duration, independent of delivery slots.
     assert.equal(page.data.duration, bootcampAgenda.schedule.find(row => row.type === 'lab' && row.slug === classic).duration);
     assert.notEqual(page.data.unlisted, true);
     assert.notEqual(page.data.search, false);
@@ -572,36 +576,59 @@ for (const [classic, modern, order] of bootcampLabs) {
   });
 }
 
-test('the published missions event preserves the classic timetable and selects modern lab companions', () => {
+test('the public event supplies three days of numbered lab data and lunches for the tracker apps', () => {
   const eventId = 'architecture-bootcamp';
-  const classic = yaml.load(fs.readFileSync(path.join(root, '_data', 'agendas', 'bootcamp-latest.yml'), 'utf8'));
-  const modern = yaml.load(fs.readFileSync(path.join(root, '_data', 'agendas', `${eventId}.yml`), 'utf8'));
-  const replacements = new Map(bootcampLabs.map(([oldSlug, newSlug]) => [oldSlug, newSlug]));
-  const schedule = classic.schedule.map(row => {
-    if (row.type === 'lab') {
-      const labSlug = replacements.get(row.slug) || row.slug;
-      const page = matter(fs.readFileSync(labSourcePath(root, labSlug), 'utf8'));
-      return { ...row, slug: labSlug, title: page.data.title };
+  const { schedule } = guidedAgenda;
+  assert.equal(guidedAgenda.event_id, eventId);
+  const days = [];
+  for (const row of schedule) {
+    if (row.type === 'day') {
+      assert.ok(row.title.startsWith(`Day ${days.length + 1} — `));
+      days.push([]);
+    } else if (row.type === 'lab' || (row.type === 'break' && row.title === 'Lunch break')) {
+      days.at(-1).push([row.time, row.slug || row.title, row.duration]);
     }
-    return row.companion_lab
-      ? { ...row, companion_lab: replacements.get(row.companion_lab) || row.companion_lab } : row;
-  });
-  assert.deepEqual(modern, { ...classic, event_id: eventId, schedule });
-  const labRows = modern.schedule.filter(row => row.type === 'lab');
-  assert.deepEqual(labRows.map(row => row.slug).sort(), [slug, ...replacements.values()].sort());
+  }
+  assert.deepEqual(days, [
+    [['11:45', 'copilot-chat-workiq', 15], ['12:30', 'Lunch break', 60],
+      ['13:30', 'cowork-zava-sales', 30], ['14:00', 'copilot-code-web-app', 30], ['15:15', 'declarative-agent-skill-reuse', 30]],
+    [['11:30', 'instructions-skills-authoring', 30], ['12:00', 'Lunch break', 60],
+      ['13:45', 'hooks-knowledge-travel-policy', 30], ['15:00', 'customer-assist-agent', 30], ['16:00', 'managed-apps-build', 30]],
+    [['10:30', 'workflows-autonomous', 30], ['11:30', 'agent-integration-team', 30], ['12:30', 'Lunch break', 60]],
+  ]);
+  const labRows = schedule.filter(row => row.type === 'lab');
+  assert.deepEqual(labRows.map(row => row.label), labRows.map((_, i) => `Lab ${i + 1}`));
   const event = matter(fs.readFileSync(path.join(root, '_events', `${eventId}.md`), 'utf8')).data;
   assert.equal(event.event_id, eventId);
+  assert.equal(event.permalink, '/events/copilot-agents-bootcamp/');
+  assert.doesNotMatch(JSON.stringify([event, schedule]), /private|december/i);
   assert.equal(event.order, 2);
   assert.notEqual(event.unlisted, true);
   assert.notEqual(event.search, false);
   assert.notEqual(event.sitemap, false);
   assert.deepEqual(event.labs, labRows.map(({ slug: labSlug, label }) => ({ slug: labSlug, label })));
-  const moduleRows = modern.schedule.filter(row => row.type === 'module');
+});
+
+test('the public event numbers split teaching blocks and links only delivered companions', () => {
+  const labRows = guidedAgenda.schedule.filter(row => row.type === 'lab');
+  const moduleRows = guidedAgenda.schedule.filter(row => row.type === 'module');
+  const slugs = [...new Set(moduleRows.map(row => row.slug))];
   assert.equal(moduleRows.length, 17);
-  assert.equal(labRows.length, 11);
+  assert.equal(slugs.length, 16);
+  assert.ok(!slugs.includes('standard-harness'));
   for (const row of moduleRows) {
     const module = matter(fs.readFileSync(path.join(root, '_modules', `${row.slug}.md`), 'utf8'));
-    assert.equal(row.title, module.data.title, `${row.label}: page and agenda naming agree`);
+    const number = slugs.indexOf(row.slug) + 1;
+    if (number === 5) {
+      const part = moduleRows.filter(item => item.slug === row.slug).indexOf(row) + 1;
+      assert.equal(row.label, `Module 5 (Part ${part})`);
+      assert.equal(row.title, `${module.data.title} — Part ${part}`);
+      assert.equal(row.duration, 30);
+      assert.equal(row.companion_lab, false);
+    } else {
+      assert.equal(row.label, `Module ${number}`);
+      assert.equal(row.title, module.data.title, `${row.label}: page and agenda naming agree`);
+    }
     assert.doesNotMatch(module.data.title, /\b(?:MCS|DAs|M365|New Copilot Studio)\b/);
     assert.doesNotMatch(module.data.description + module.content, /Module placeholder|Instructor content is coming soon/);
     if (row.companion_lab) {
@@ -610,8 +637,11 @@ test('the published missions event preserves the classic timetable and selects m
     }
   }
   assert.equal(moduleRows.find(row => row.label === 'Module 4').title, 'Copilot Chat harness: declarative agents');
-  assert.equal(moduleRows.find(row => row.label === 'Module 6').companion_lab, false);
-  assert.equal(moduleRows.find(row => row.label === 'Module 8').companion_lab, 'hooks-knowledge-travel-policy');
+  assert.equal(moduleRows.find(row => row.label === 'Module 7').companion_lab, 'hooks-knowledge-travel-policy');
+  const workflows = labRows.find(row => row.slug === 'workflows-autonomous');
+  const core = matter(fs.readFileSync(labSourcePath(root, workflows.slug), 'utf8')).data.mission_lab.missions.filter(mission => !mission.optional);
+  assert.equal(core.slice(0, 2).reduce((sum, exercise) => sum + exercise.minutes, 0), workflows.duration);
+  assert.equal(core.reduce((sum, exercise) => sum + exercise.minutes, 0), 45);
 });
 
 test('mission content is server rendered and enhanced without prototype controls', () => {
