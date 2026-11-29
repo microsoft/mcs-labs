@@ -54,7 +54,6 @@ Use after the audit. Mark each item **pass**, **issue** (with evidence) or **n/a
 - [ ] Files to download or upload link to the file itself (GitHub `/raw/` URL), not a
       `/blob/` preview page, with the same URL in every copy.
 - [ ] The learner can tell when a step succeeded (visible state, message or artifact).
-      If sample and event data differ, the instructions identify which source to compare.
 - [ ] Risky or costly actions (sending email, writing records, schedules, credits) are explicit and reversible.
 - [ ] Organizer-disposed environments have no attendee shutdown or cleanup chores.
       Necessary own-tenant cleanup stays expandable; the runner's separate cleanup duty
