@@ -44,7 +44,7 @@ mission_lab:
       steps:
         - title: "Create and name the RFP agent"
           id: configure-2
-          instruction: "Open [Copilot Studio](https://copilotstudio.microsoft.com/). On **Home**, select **Agent** to create an agent on the **Microsoft Copilot harness**, not the **Standard harness**. On **Build**, replace **Untitled Agent** with the name below."
+          instruction: "Open [Copilot Studio](https://copilotstudio.microsoft.com/). If a welcome notice appears, review the **Terms of use**. If you agree, select the checkbox and then **Close**. Select your assigned environment. On **Home**, select **Agent** to create an agent on the **Microsoft Copilot harness**, not the **Standard harness**. On **Build**, replace **Untitled Agent** with the name below."
           prompt_label: Agent name field
           prompt: "RFP Response Agent"
           help: "Alternatively, open **Agents → More create options** beside **New agent**, then choose the **Agent** option for the Microsoft Copilot harness. Avoid the plain **New agent** button for this lab. Check the **Agent harness** or **Powered by** column in the list. Older badges can retain the former harness name; a **New name, same harness** notice explains the rename. **Running in your own tenant?** Complete the [classic lab prerequisites](https://microsoft.github.io/mcs-labs/labs/mcs-skills-authoring/#prerequisites) separately, including harness access, permissions, credits, Work IQ, and sandbox capabilities. These are not attendee setup tasks."
@@ -473,7 +473,7 @@ Configure, Inspect, Test and Verify take about 30 minutes; Author and Explore ar
 
 **Outcome:** An RFP Response Agent with reviewed Work IQ access and concise base instructions.
 
-1. Open [Copilot Studio](https://copilotstudio.microsoft.com/). On **Home**, select **Agent** to create an agent on the **Microsoft Copilot harness**, not the **Standard harness**. On **Build**, replace **Untitled Agent** with:
+1. Open [Copilot Studio](https://copilotstudio.microsoft.com/). If a welcome notice appears, review the **Terms of use**. If you agree, select the checkbox and then **Close**. Select your assigned environment. On **Home**, select **Agent** to create an agent on the **Microsoft Copilot harness**, not the **Standard harness**. On **Build**, replace **Untitled Agent** with:
 
 ```text
 RFP Response Agent

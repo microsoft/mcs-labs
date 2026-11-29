@@ -47,7 +47,7 @@ Configure, Inspect, Test and Verify take about 30 minutes; Author and Explore ar
 
 **Outcome:** An RFP Response Agent with reviewed Work IQ access and concise base instructions.
 
-1. Open [Copilot Studio](https://copilotstudio.microsoft.com/). On **Home**, select **Agent** to create an agent on the **Microsoft Copilot harness**, not the **Standard harness**. On **Build**, replace **Untitled Agent** with:
+1. Open [Copilot Studio](https://copilotstudio.microsoft.com/). If a welcome notice appears, review the **Terms of use**. If you agree, select the checkbox and then **Close**. Select your assigned environment. On **Home**, select **Agent** to create an agent on the **Microsoft Copilot harness**, not the **Standard harness**. On **Build**, replace **Untitled Agent** with:
 
 ```text
 RFP Response Agent

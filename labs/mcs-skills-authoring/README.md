@@ -147,7 +147,7 @@ These are planning timeboxes for a prepared tenant, not measured execution guara
 
 #### Create the agent
 
-1. Open [Copilot Studio](https://copilotstudio.microsoft.com/). On **Home**, select the **Agent** card. It creates an agent on the **Microsoft Copilot** harness. The harness was previously named GitHub Copilot, so the card's badge may still read **GitHub Copilot** in some environments, as in the screenshot below.
+1. Open [Copilot Studio](https://copilotstudio.microsoft.com/). If a welcome notice appears, review the **Terms of use**. If you agree, select the checkbox and then **Close**. Select your assigned environment. On **Home**, select the **Agent** card. It creates an agent on the **Microsoft Copilot** harness. The harness was previously named GitHub Copilot, so the card's badge may still read **GitHub Copilot** in some environments, as in the screenshot below.
 
     ![The Home page cards, with the Agent card carrying its harness badge (captured before the rename, so it reads GitHub Copilot)](images/uc1-home-agent-card.png)
 
