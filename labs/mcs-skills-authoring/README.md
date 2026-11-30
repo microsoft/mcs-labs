@@ -181,7 +181,7 @@ These are planning timeboxes for a prepared tenant, not measured execution guara
     > [!TIP]
     > If **Work IQ** is not listed, select **+** next to **Tools**, search for `Work IQ`, select the **MCP** tab to narrow the results, then select **Work IQ**.
 
-    The **Edit tool** dialog opens. Check that **Connection** shows a green check next to your account, and review the **Sources** the agent can use: **SharePoint**, **OneDrive**, **Outlook mail**, **Teams**, **Calendar**, and **People**. If the connection is not set, open the **Connection** list and sign in with the account you are using for this lab.
+    The **Edit tool** dialog opens. Check that **Connection** shows **Provided by end user** (Work IQ runs as each signed-in user), and review the **Sources** the agent can use: **SharePoint**, **OneDrive**, **Outlook mail**, **Teams**, **Calendar**, and **People**. Leave **Business Apps** off if it is listed. If the connection is not set, open the **Connection** list and sign in with the account you are using for this lab.
 
     ![The Edit tool dialog for Work IQ showing the connection and the six Microsoft 365 sources](images/uc1-workiq-connection.png)
 
