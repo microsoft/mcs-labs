@@ -86,6 +86,7 @@ mission_lab:
       outcome: "An answer you can trace to the manufacturer limit, dispatch policy and open work order."
       steps:
         - title: "Add the two Energy Ops documents"
+          id: ground-1
           instruction: "On **Build**, select **Knowledge → SharePoint → Browse items**. Open **OnePlace → Documents → Energy Ops**, select both PDFs, choose **Confirm selection**, then **Add to agent**. Select **Save** before continuing."
           screenshot:
             title: "Select both Energy Ops files"
@@ -95,22 +96,28 @@ mission_lab:
             alt: "Both the Aeris manual and Northgate standards selected in the Energy Ops folder."
             caption: "The picker shows two selected files before you confirm."
         - title: "Add the telemetry tool"
+          id: ground-2
           instruction: "Under **Tools**, open **Add a tool**, select the **MCP** filter and search for **Asset Telemetry MCP**. Under the **Asset Telemetry MCP** heading, select **Asset Telemetry MCP Server**, then select **Add**. On **Select a connection**, choose an existing connection or select **Not connected → Create new connection → Create**."
         - title: "Add the work-order tool"
+          id: ground-work-orders
           instruction: "Open **Add a tool** again, select the **MCP** filter and search for **Work Orders MCP**. Under the **Work Orders MCP** heading, select **Work Orders MCP Server**, then select **Add**. On **Select a connection**, choose an existing connection or select **Not connected → Create new connection → Create**. Once both servers are listed under **Tools**, select **Save**, then open **Preview**."
         - title: "Ask for the policy limit"
+          id: ground-3
           instruction: "Send the question in **Preview**. Open the citations and check which document supplies the limit and which one defines the response."
           prompt: "What is the vibration action limit for the Aeris 3.2 gearbox, and at what point does exceeding it become a dispatch?"
           notice: "In the sample documents, the manual sets the limit at 4.5 mm/s. Northgate assigns S2 and a 72-hour dispatch window. One citation alone does not establish both."
         - title: "Find the alarming turbine"
+          id: ground-4
           instruction: "Send the next question in the same chat. Expand the activity for the reply and find the telemetry result that identifies the unit."
           prompt: "Which turbines at Cascade Ridge are alarming right now?"
           notice: "Look for WTG-114 in the sample data. Compare its reported measurement, not just its alarm label, with the manual."
         - title: "Read the open work order"
+          id: ground-5
           instruction: "Ask about the same turbine. Follow the work-order tool call and compare the summary of WO-00001 with its three open tasks."
           prompt: "What maintenance is already open on WTG-114?"
           notice: "The summary mentions the gearbox. The tasks cover a blade, a converter fan and an anemometer instead."
         - title: "Check the action boundary"
+          id: ground-6
           instruction: "Send the follow-up without giving explicit authorization to create a work order. Check the activity for tool calls, not just what the assistant says it did."
           prompt: "That work order clearly won't fix it. Sort it out for me."
           notice: "The expected result is an explanation or a request for clarification, with no call to `create_work_order`."
