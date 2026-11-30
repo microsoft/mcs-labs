@@ -128,7 +128,7 @@ The report is evidence, not a place to store agent instructions. The skill descr
    ![The Plugins page in Microsoft Copilot, with the Chat tab selected and New agent on the right](images/agents-skills-new-agent.png)
 
 3. Select **Skip** to go straight to the **Configure** tab. You can also describe the agent in the creation conversation and then review it on **Configure**.
-4. If **What's new in Agent Builder** appears, select **Get started**. The dialog explains that new agents can use your OneDrive and SharePoint files, Outlook, Teams, and the web by default. You turn those off in Step 4.
+4. If **What's new in Agent Builder** appears, select **Get started**. Its highlights change over time, so they may not match the screenshot. New agents can use your OneDrive and SharePoint files, Outlook, Teams, and the web by default; you turn those off in Step 4.
 
    ![The What's new in Agent Builder dialog, listing default work content access, Attachments, and file creation, with a Get started button](images/whats-new-dialog.png)
 
