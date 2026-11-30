@@ -193,7 +193,7 @@ Copilot Code fetches the agenda, writes and checks the code, then publishes the 
 
 #### Open Your Tracker
 
-When Copilot Code finishes, it replies that the app is published, with a link and a **My Bootcamp Lab Tracker** app card. Select **Open** on the card, or select the link, to open the tracker in a new browser tab. The same app also opens in the **Preview** pane to the right of the chat.
+When Copilot Code finishes, it replies that the app is published, with a **My Bootcamp Lab Tracker** link (some versions also show an app card with **Open**). Select the link, or **Open** on the card. If **Open link in new window** appears, select **Open link**. The tracker opens in a new browser tab. The same app also opens in the **Preview** pane to the right of the chat.
 
 ![My Bootcamp Lab Tracker app card with the Open button](images/prompt1-app-card.png)
 
@@ -269,7 +269,7 @@ Wait for the update and check it in the **Preview** pane. Confirm the day tabs h
 #### Publish the Finished Tracker
 
 1. At the top of the **Preview** pane, select **Publish**. The button shows **Publishing…** for about 1-2 minutes. When it finishes, a **Your app is published** message appears with **Open app** and **Share**. You can also ask Copilot Code to publish.
-1. Go back to the browser tab with your tracker. A **New version available** message appears; select **Refresh** to load the finished tracker. If you closed that tab, select **Open app**.
+1. Go back to the browser tab with your tracker and reload the page. A **New version available** message appears; select **Refresh** to load the finished tracker. If you closed that tab, select **Open app**.
 
 ![Published tracker showing the New version available message with a Refresh link](images/published-new-version.png)
 
