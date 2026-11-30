@@ -52,7 +52,7 @@
 
 ## Copilot & Agents Bootcamp
 
-The [Copilot & Agents Bootcamp](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/) pairs 16 modules with 10 guided labs over three days. Module 5 is taught in two parts. Follow the [agenda](./_data/agendas/architecture-bootcamp.yml) for the running order and start times.
+The [Copilot & Agents Bootcamp](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/) pairs 16 modules with 10 guided labs over three days. Follow the [agenda](./_data/agendas/architecture-bootcamp.yml) for the running order and start times.
 
 | Lab | Title | Slot |
 | --- | ----- | ---- |

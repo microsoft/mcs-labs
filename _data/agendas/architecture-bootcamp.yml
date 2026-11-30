@@ -117,21 +117,12 @@ schedule:
 
   - type: module
     slug: harnesses-and-component-models-latest
-    label: "Module 5 (Part 1)"
+    label: "Module 5"
     lab: false
     companion_lab: false
-    title: "Microsoft Copilot Studio: harnesses, orchestration, and component models — Part 1"
+    title: "Microsoft Copilot Studio: harnesses, orchestration, and component models"
     time: "09:15"
-    duration: 30
-
-  - type: module
-    slug: harnesses-and-component-models-latest
-    label: "Module 5 (Part 2)"
-    lab: false
-    companion_lab: false
-    title: "Microsoft Copilot Studio: harnesses, orchestration, and component models — Part 2"
-    time: "09:45"
-    duration: 30
+    duration: 60
 
   - type: break
     title: "Coffee break / Q&A"

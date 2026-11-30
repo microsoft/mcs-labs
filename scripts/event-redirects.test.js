@@ -424,7 +424,7 @@ test('an explicitly absent companion is hidden only inside the event', () => {
   assert.equal(result.location.searchParams.has('event'), false);
 });
 
-test('a split module shows both blocks in the timetable but never links back to itself as Next', () => {
+test('public bootcamp navigation links Module 5 to its neighboring modules', () => {
   const query = 'event=architecture-bootcamp';
   const { nodes } = runNavigation({ slug: 'harnesses-and-component-models-latest', query });
   assert.equal(nodes['event-rail-position'].textContent, 'Module 5 of 16');
@@ -432,7 +432,7 @@ test('a split module shows both blocks in the timetable but never links back to 
   assert.match(nodes['event-rail-next'].getAttribute('aria-label'), /instructions and skills/);
   const next = runNavigation({ slug: 'instructions-and-skills', query });
   assert.equal(next.nodes['event-rail-position'].textContent, 'Module 6 of 16');
-  assert.match(next.nodes['event-rail-prev'].getAttribute('aria-label'), /Part 2$/);
+  assert.match(next.nodes['event-rail-prev'].getAttribute('aria-label'), /harnesses, orchestration, and component models$/);
 });
 
 test('Workflows shows the session boundary only in the public delivery context', () => {
