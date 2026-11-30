@@ -482,10 +482,12 @@ mission_lab:
             What are the iPad Air prices applicable to Fabrikam?
         - title: "Optionally reuse the sample email"
           instruction: |
-            This original template can invoke the sending skill. Replace the brackets with the sample quote request above in Preview. Inspect whether **price-quote** loads and verify any real outcome; do not infer completion from narration.
+            This original template invokes the sending skill, which emails the quote. In Preview, replace `[your lab email]` with your own lab user's email address and `[email body]` with the sample quote request above. Always give the recipient yourself; never leave it for the agent to choose. Inspect whether **price-quote** loads and verify the quote arrives in your inbox; do not infer completion from narration.
           prompt_label: Price Quote Agent · Preview · Customer email template
           prompt: |-
-            We have received this customer email: []
+            We have received this customer email:
+            Customer email: [your lab email]
+            Request: [email body]
       reveal:
         title: "Reuse the capability, verify the result"
         line: "Publication exposes the specialist; its knowledge and tools still need evidence."
@@ -918,12 +920,14 @@ Procurement, Adventure Works
 What are the iPad Air prices applicable to Fabrikam?
 ```
 
-8. This original template can invoke the sending skill. Replace the brackets with the sample quote request above in Preview. Inspect whether **price-quote** loads and verify any real outcome; narration alone is insufficient.
+8. This original template invokes the sending skill, which emails the quote. In Preview, replace `[your lab email]` with your own lab user's email address and `[email body]` with the sample quote request above. Always give the recipient yourself; never leave it for the agent to choose. Inspect whether **price-quote** loads and verify the quote arrives in your inbox; narration alone is insufficient.
 
 **Price Quote Agent · Preview · Customer email template**
 
 ```text
-We have received this customer email: []
+We have received this customer email:
+Customer email: [your lab email]
+Request: [email body]
 ```
 
 

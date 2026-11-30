@@ -986,13 +986,15 @@ Publish the **Price Quote Agent**, configure the **Quote Request** path to use i
 
     Watch the extended reasoning — the agent issues a Dataverse `read_query` that looks up the number of employees where the account name is **Fabrikam**, then connects that result with the **SharePoint** knowledge about customer tiers: it works out that Fabrikam falls into the **Mid** tier and shows the discounts the SharePoint handbook says should apply.
 
-    You can also try asking the following and paste the email you used to test the workflow inside the brackets:
+    You can also try asking the following. Replace `[your lab email]` with your own lab user's email address and `[email body]` with the body of the email you used to test the workflow. This prompt runs the **price-quote** skill, which sends the quote by email, so always give the recipient yourself; never leave it for the agent to choose:
 
     ```
-    We have received this customer email: []
+    We have received this customer email:
+    Customer email: [your lab email]
+    Request: [email body]
     ```
 
-    You'll see how the agent reasons over the answer — and how, this time, it loads the **price-quote** skill to build a full quote following the skill's specified steps.
+    You'll see how the agent reasons over the answer — and how, this time, it loads the **price-quote** skill to build a full quote following the skill's specified steps. Check your **Outlook** inbox for **Your price quote from Contoso Electronics**.
 
     ![The Price Quote Agent Preview tab showing the Fabrikam pricing question with reasoning](images/uc5-bonus-agent-reasoning.png)
 
