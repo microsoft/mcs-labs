@@ -20,7 +20,7 @@ test('only the two selected current curricula opt into the latest badge', () => 
       }
     }
   }
-  assert.deepEqual(flagged.sort(), ['Copilot & Agents Bootcamp', 'Deep dive in modern agents']);
+  assert.deepEqual(flagged.sort(), ['Copilot & Agents Bootcamp', 'Copilot & Agents In A Day']);
 });
 
 test('homepage and both collection indexes display latest only when not deprecated', () => {
@@ -43,7 +43,7 @@ test('shared event and workshop headers give archived status precedence', () => 
 });
 
 test('syndication preserves the opt-in flag and stable curriculum identifiers', () => {
-  for (const [collection, slug] of [['events', 'architecture-bootcamp'], ['workshops', 'ghcp-in-a-day']]) {
+  for (const [collection, slug] of [['events', 'architecture-bootcamp'], ['workshops', 'copilot-agents-iad']]) {
     const doc = matter(read(`_${collection}/${slug}.md`));
     const item = buildItem({ collection, slug, frontMatter: doc.data, body: doc.content, baseUrl: 'https://example.test' });
     assert.equal(item.metadata.latest, true);

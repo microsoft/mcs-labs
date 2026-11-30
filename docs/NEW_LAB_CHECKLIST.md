@@ -79,7 +79,7 @@ Mark both an unlisted preview lab and its separate preview event with `unlisted:
 
 Use the same three settings for an unlisted workshop; both internal and external workshops are excluded from the homepage and Workshops index.
 
-For an older event that should remain discoverable, use `deprecated: true` and `superseded_by: <replacement-event-id>` instead of `unlisted`. The homepage and Events index show a Deprecated badge, and the event header links to its successor while retaining the agenda and URL. Set the optional `deprecated_label` to override the badge text for that event only (for example, `deprecated_label: "ARCHIVED"` on the classic Architecture Bootcamp); other events keep the default Deprecated label. Remove `search: false` and `sitemap: false` too when restoring normal discovery.
+For an older event or workshop that should remain discoverable, use `deprecated: true` and `superseded_by: <replacement-event-id>` instead of `unlisted`. The homepage and collection index show a Deprecated badge. The header links to the successor in the same collection without redirecting or replacing the original agenda. Set `deprecated_label: "ARCHIVED"` to use the archive badge, as on the classic Architecture Bootcamp and `ghcp-in-a-day`. Remove `search: false` and `sitemap: false` too when restoring normal discovery.
 
 Retirement badges share red semantic theme tokens across event headers and listings. A display-name change need not change an event ID, agenda filename, or URL: Copilot & Agents Bootcamp keeps `architecture-bootcamp`, while the archived Architecture Bootcamp keeps `bootcamp-latest`.
 

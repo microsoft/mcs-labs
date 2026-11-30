@@ -64,6 +64,15 @@ the active event. Exit restores the standalone card. Without JavaScript, the
 module's default companion remains available and the event agenda has explicit
 links to the correct labs.
 
+## Copilot & Agents In A Day
+
+`copilot-agents-iad.yml` uses the six modules, decks and timetable from
+`ghcp-in-a-day.yml` with five guided labs. The 45-minute harness slot covers
+Exercises 1–3 of `copilot-harness-components`; the claims intake exercise
+completes the full 60-minute lab afterward. This is the Microsoft Copilot
+harness lab, not the separate Standard harness or Agent Builder exercise.
+The archived workshop keeps its original URL, lab list and event context.
+
 ## Private December
 
 `private-december.yml` is an independent, unlisted delivery of the guided

@@ -68,9 +68,9 @@ test('homepage and Events index retain listed deprecated events and label their 
   assert.match(styles, /\.journey-pill\.ws-idx-pill-deprecated,\s*\.ws-idx-pill\.ws-idx-pill-deprecated,\s*\.event-status-badge\s*\{[^}]*background: var\(--color-danger\);[^}]*color: var\(--color-on-danger\);[^}]*font-weight: 700;/);
 });
 
-test('the event header keeps the existing deprecation badge and successor lookup', () => {
+test('the header finds the successor in the archived delivery’s own collection', () => {
   const layout = read(path.join('_layouts', 'event.html'));
-  assert.match(layout, /if page\.deprecated[\s\S]*?assign successor = site\.events \| where: "event_id", page\.superseded_by \| first/);
+  assert.match(layout, /if page\.deprecated[\s\S]*?assign successor = site\[page\.collection\] \| where: "event_id", page\.superseded_by \| first/);
   assert.match(layout, /{{ page\.deprecated_label \| default: "Deprecated" }}<\/span>/);
   assert.match(layout, /<span class="event-status-badge">{{ page\.deprecated_label/);
   assert.match(layout, /Superseded by <a href="{{ successor\.url \| relative_url }}"/);
