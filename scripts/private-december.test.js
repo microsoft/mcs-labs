@@ -15,7 +15,7 @@ const agenda = yaml.load(read('_data/agendas/private-december.yml'));
 test('private delivery slots match the three-day timetable without gaps or overlaps', () => {
   const expected = [
     '09:00-09:30 09:30-10:00 10:00-10:15 10:15-10:30 10:30-11:15 11:15-11:45 11:45-12:00 12:00-12:30 12:30-13:30 13:30-14:00 14:00-14:30 14:30-14:45 14:45-15:15 15:15-15:45 15:45-16:00',
-    '09:00-09:15 09:15-09:45 09:45-10:15 10:15-10:45 10:45-11:30 11:30-12:00 12:00-12:30 12:30-13:30 13:30-14:15 14:15-14:45 14:45-15:00 15:00-15:30 15:30-16:00 16:00-16:30 16:30-17:00 17:00-18:30',
+    '09:00-09:15 09:15-10:15 10:15-10:45 10:45-11:30 11:30-12:00 12:00-12:30 12:30-13:30 13:30-14:15 14:15-14:45 14:45-15:00 15:00-15:30 15:30-16:00 16:00-16:30 16:30-17:00 17:00-18:30',
     '09:00-09:30 09:30-10:15 10:15-10:30 10:30-11:00 11:00-11:30 11:30-12:00 12:00-13:00 13:00-13:30 13:30-14:00 14:00-14:15 14:15-14:45 14:45-15:15 15:15-15:45 15:45-16:00',
   ];
   const minutes = value => value.split(':').reduce((hours, mins) => Number(hours) * 60 + Number(mins));
@@ -64,27 +64,22 @@ test('private lab labels are consecutive while guided identities and companion l
       assert.ok(labs.some(lab => lab.slug === row.companion_lab));
     }
   }
-  const parts = agenda.schedule.filter(row => row.slug === 'harnesses-and-component-models-latest');
-  assert.equal(parts.length, 2);
-  assert.equal(parts.reduce((sum, row) => sum + row.duration, 0), 60);
   const workflows = labs.find(row => row.slug === 'workflows-autonomous');
   assert.equal(workflows.duration, 30);
   assert.equal(matter(fs.readFileSync(labSourcePath(root, workflows.slug), 'utf8')).data.duration, 45);
 });
 
-test('private module labels close the omitted module gap without changing curriculum links', () => {
+test('private modules each have one slot and are numbered consecutively', () => {
   const modules = agenda.schedule.filter(row => row.type === 'module');
-  const slugs = [...new Set(modules.map(row => row.slug))];
-  assert.equal(slugs.length, 16);
-  assert.ok(!slugs.includes('standard-harness'));
-  for (const [index, slug] of slugs.entries()) {
-    const delivered = modules.filter(module => module.slug === slug);
-    const expected = index + 1;
-    assert.deepEqual(delivered.map(module => module.label),
-      slug === 'harnesses-and-component-models-latest'
-        ? [`Module ${expected} (Part 1)`, `Module ${expected} (Part 2)`]
-        : [`Module ${expected}`]);
-  }
+  const slugs = new Set(modules.map(row => row.slug));
+  assert.equal(modules.length, 16);
+  assert.equal(slugs.size, modules.length);
+  assert.ok(!slugs.has('standard-harness'));
+  assert.deepEqual(modules.map(row => row.label), modules.map((_, index) => `Module ${index + 1}`));
+  const module5 = modules[4];
+  assert.equal(module5.slug, 'harnesses-and-component-models-latest');
+  assert.equal(module5.lab, false);
+  assert.equal(module5.companion_lab, false);
 });
 
 test('private event remains directly publishable but excluded from discovery feeds', () => {

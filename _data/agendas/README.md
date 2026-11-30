@@ -74,9 +74,8 @@ same 10 guided labs. Changes to the public schedule do not change this event.
 ## Architecture Bootcamp
 
 `architecture-bootcamp.yml` is the public three-day curriculum: 10 guided labs
-and 16 distinct modules across 17 teaching blocks. Both halves of Module 5 open
-the same module page; the agenda shows both slots, but Previous and Next visit
-that page only once. The Standard harness module and lab remain in the catalog
+and 16 modules, including a single 60-minute slot for Module 5 on Day 2.
+The Standard harness module and lab remain in the catalog
 without standalone teaching slots. The classic `bootcamp-latest` event is
 listed as **ARCHIVED** and retains its own timetable and event navigation.
 
@@ -93,7 +92,7 @@ As checked on November 8, 2026, that URL redirects to the broader harness overvi
 which still uses GitHub Copilot terminology. Keep this documentation transition
 distinct from the renamed UI observed in the lab runs.
 
-Set explicit `companion_lab` mappings for each edition. Both parts of public Module 5 have
+Set explicit `companion_lab` mappings for each edition. Public Module 5 uses
 `companion_lab: false` because its old standalone placeholder lab is not part of
 either schedule. Module 7 points at the scheduled Hooks lab rather than the older
 Knowledge and Tools exercise. In Lab 9, the first two Workflows exercises fill

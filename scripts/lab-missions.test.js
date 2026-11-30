@@ -609,26 +609,18 @@ test('the public event supplies three days of numbered lab data and lunches for 
   assert.deepEqual(event.labs, labRows.map(({ slug: labSlug, label }) => ({ slug: labSlug, label })));
 });
 
-test('the public event numbers split teaching blocks and links only delivered companions', () => {
-  const labRows = guidedAgenda.schedule.filter(row => row.type === 'lab');
-  const moduleRows = guidedAgenda.schedule.filter(row => row.type === 'module');
-  const slugs = [...new Set(moduleRows.map(row => row.slug))];
-  assert.equal(moduleRows.length, 17);
-  assert.equal(slugs.length, 16);
-  assert.ok(!slugs.includes('standard-harness'));
-  for (const row of moduleRows) {
+test('the public event schedules each module once and links only delivered companions', () => {
+  const { schedule } = guidedAgenda;
+  const labRows = schedule.filter(row => row.type === 'lab');
+  const moduleRows = schedule.filter(row => row.type === 'module');
+  const slugs = new Set(moduleRows.map(row => row.slug));
+  assert.equal(moduleRows.length, 16);
+  assert.equal(slugs.size, moduleRows.length);
+  assert.ok(!slugs.has('standard-harness'));
+  for (const [index, row] of moduleRows.entries()) {
     const module = matter(fs.readFileSync(path.join(root, '_modules', `${row.slug}.md`), 'utf8'));
-    const number = slugs.indexOf(row.slug) + 1;
-    if (number === 5) {
-      const part = moduleRows.filter(item => item.slug === row.slug).indexOf(row) + 1;
-      assert.equal(row.label, `Module 5 (Part ${part})`);
-      assert.equal(row.title, `${module.data.title} — Part ${part}`);
-      assert.equal(row.duration, 30);
-      assert.equal(row.companion_lab, false);
-    } else {
-      assert.equal(row.label, `Module ${number}`);
-      assert.equal(row.title, module.data.title, `${row.label}: page and agenda naming agree`);
-    }
+    assert.equal(row.label, `Module ${index + 1}`);
+    assert.equal(row.title, module.data.title, `${row.label}: page and agenda naming agree`);
     assert.doesNotMatch(module.data.title, /\b(?:MCS|DAs|M365|New Copilot Studio)\b/);
     assert.doesNotMatch(module.data.description + module.content, /Module placeholder|Instructor content is coming soon/);
     if (row.companion_lab) {
@@ -636,6 +628,12 @@ test('the public event numbers split teaching blocks and links only delivered co
       assert.ok(labRows.some(lab => lab.slug === row.companion_lab), `${row.label}: scheduled modern companion`);
     }
   }
+  const module5 = moduleRows[4];
+  assert.deepEqual([module5.time, module5.duration], ['09:15', 60]);
+  assert.equal(module5.lab, false);
+  assert.equal(module5.companion_lab, false);
+  const nextRow = schedule[schedule.indexOf(module5) + 1];
+  assert.deepEqual([nextRow.type, nextRow.time], ['break', '10:15']);
   assert.equal(moduleRows.find(row => row.label === 'Module 4').title, 'Copilot Chat harness: declarative agents');
   assert.equal(moduleRows.find(row => row.label === 'Module 7').companion_lab, 'hooks-knowledge-travel-policy');
   const workflows = labRows.find(row => row.slug === 'workflows-autonomous');

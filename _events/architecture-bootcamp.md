@@ -1,7 +1,7 @@
 ---
 layout: event
 title: "Copilot & Agents Bootcamp"
-description: "Build agents, apps, and workflows with Microsoft Copilot and Copilot Studio in 10 guided labs across three days. The agenda has 16 modules; Module 5 is taught in two parts."
+description: "Build agents, apps, and workflows with Microsoft Copilot and Copilot Studio in 16 modules and 10 guided labs across three days."
 event_id: architecture-bootcamp
 permalink: /events/copilot-agents-bootcamp/
 latest: true
