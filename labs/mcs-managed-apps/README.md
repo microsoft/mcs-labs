@@ -230,7 +230,7 @@ The CSV rows must match the labs read from the live agenda, not a fixed count or
 
 1. Confirm the OneDrive for Business connection belongs to your account and works. If no connection exists, allow creation with your account. If an existing connection is in an error state, pause the app build, report it, and follow [Troubleshoot a Broken Connection](#troubleshoot-a-broken-connection) before continuing.
 
-   For the **Create connection** prompt shown below, confirm the service is OneDrive for Business (the card may display **Onedriveforbusiness**), then select **Approve** and sign in with your training account if requested. An existing working connection may be reused without another sign-in.
+   When Copilot asks to connect (the card reads **Allow Copilot Studio to connect to Onedriveforbusiness?**; older versions show **Create connection**, as below), confirm the service is OneDrive for Business, then select **Connect** (or **Approve**) and sign in with your training account if requested. An existing working connection may be reused without another sign-in.
 
    <a href="assets/onedrive-connection.png"><img src="assets/onedrive-connection.png" alt="Create connection prompt for OneDrive for Business with an Approve button" width="370" class="align-center"></a>
 
@@ -240,9 +240,9 @@ The CSV rows must match the labs read from the live agenda, not a fixed count or
    /Apps/My Bootcamp Lab App/lab-completion.csv
    ```
 
-   If the folder is missing and a **Create folder?** prompt appears, confirm the name is **My Bootcamp Lab App** and the destination is `/Apps` in your own OneDrive, then select **Create**. The prompt shows only the folder name; check Copilot's message above it for the parent location.
+   Copilot usually creates missing folders as part of the file request rather than asking separately. If a **Create folder?** prompt does appear, confirm the name is **My Bootcamp Lab App** and the destination is `/Apps` in your own OneDrive, then select **Create**. The prompt shows only the folder name; check Copilot's message above it for the parent location.
 
-   If `/Apps` itself is missing, Copilot may first request **Create folder?** with **Name** set to `Apps`. Confirm it is creating that parent folder in your own OneDrive, then approve creation of the app folder inside it. If Copilot skips the folder and offers a single **Invoke connector operation** (CreateFile) card instead, select **Cancel** and ask it to create the folder first.
+   If Copilot offers a single file-creation card instead (for example **App data send?** or **Invoke connector operation**, CreateFile), check that its folder path is `/Apps/My Bootcamp Lab App` in your own OneDrive and approve it. The OneDrive connector has no separate folder action, so cancelling and asking for the folder first only brings the same card back.
 
    <a href="assets/create-folder.png"><img src="assets/create-folder.png" alt="OneDrive Create folder prompt for the lab app folder with a Create button" width="370" class="align-center"></a>
 
