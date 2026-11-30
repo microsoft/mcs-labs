@@ -354,14 +354,14 @@ Attach knowledge and tools, then observe the orchestrator selecting sources on i
 
 1. In the rail, select **Tools**, open **Add a tool**, and select the **MCP** filter. Search for **Asset Telemetry MCP**. Under the **Asset Telemetry MCP** heading, select **Asset Telemetry MCP Server**.
 
-1. Choose an existing connection or, on **Select a connection**, choose **Not connected → Create new connection → Create**. Select **Add**.
+1. Select **Add**. On **Select a connection**, choose an existing connection or choose **Not connected → Create new connection → Create**.
 
     > [!TIP]
     > The connection is created in one click with no credential prompt. If a connection already exists from an earlier run, the picker offers it — select it and continue.
 
 1. Open **Add a tool** again, select the **MCP** filter and search for **Work Orders MCP**. Under the **Work Orders MCP** heading, select **Work Orders MCP Server**.
 
-1. Choose an existing connection or create one, then select **Add**. Once both servers are listed under **Tools**, select **Save**, then open the **Preview** tab.
+1. Select **Add**. On **Select a connection**, choose an existing connection or choose **Not connected → Create new connection → Create**. Once both servers are listed under **Tools**, select **Save**, then open the **Preview** tab.
 
     ![The agent with both knowledge documents and both tools attached](images/uc2-components-attached.png)
 

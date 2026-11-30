@@ -95,9 +95,9 @@ mission_lab:
             alt: "Both the Aeris manual and Northgate standards selected in the Energy Ops folder."
             caption: "The picker shows two selected files before you confirm."
         - title: "Add the telemetry tool"
-          instruction: "Under **Tools**, open **Add a tool**, select the **MCP** filter and search for **Asset Telemetry MCP**. Under the **Asset Telemetry MCP** heading, select **Asset Telemetry MCP Server**. Choose an existing connection or select **Not connected → Create new connection → Create**, then select **Add**."
+          instruction: "Under **Tools**, open **Add a tool**, select the **MCP** filter and search for **Asset Telemetry MCP**. Under the **Asset Telemetry MCP** heading, select **Asset Telemetry MCP Server**, then select **Add**. On **Select a connection**, choose an existing connection or select **Not connected → Create new connection → Create**."
         - title: "Add the work-order tool"
-          instruction: "Open **Add a tool** again, select the **MCP** filter and search for **Work Orders MCP**. Under the **Work Orders MCP** heading, select **Work Orders MCP Server**. Choose or create a connection, then select **Add**. Once both servers are listed under **Tools**, select **Save**, then open **Preview**."
+          instruction: "Open **Add a tool** again, select the **MCP** filter and search for **Work Orders MCP**. Under the **Work Orders MCP** heading, select **Work Orders MCP Server**, then select **Add**. On **Select a connection**, choose an existing connection or select **Not connected → Create new connection → Create**. Once both servers are listed under **Tools**, select **Save**, then open **Preview**."
         - title: "Ask for the policy limit"
           instruction: "Send the question in **Preview**. Open the citations and check which document supplies the limit and which one defines the response."
           prompt: "What is the vibration action limit for the Aeris 3.2 gearbox, and at what point does exceeding it become a dispatch?"
@@ -356,11 +356,11 @@ The picker shows two selected files before you confirm.
 
 ### 2. Add the telemetry tool
 
-Under **Tools**, open **Add a tool**, select the **MCP** filter and search for **Asset Telemetry MCP**. Under the **Asset Telemetry MCP** heading, select **Asset Telemetry MCP Server**. Choose an existing connection or select **Not connected → Create new connection → Create**, then select **Add**.
+Under **Tools**, open **Add a tool**, select the **MCP** filter and search for **Asset Telemetry MCP**. Under the **Asset Telemetry MCP** heading, select **Asset Telemetry MCP Server**, then select **Add**. On **Select a connection**, choose an existing connection or select **Not connected → Create new connection → Create**.
 
 ### 3. Add the work-order tool
 
-Open **Add a tool** again, select the **MCP** filter and search for **Work Orders MCP**. Under the **Work Orders MCP** heading, select **Work Orders MCP Server**. Choose or create a connection, then select **Add**. Once both servers are listed under **Tools**, select **Save**, then open **Preview**.
+Open **Add a tool** again, select the **MCP** filter and search for **Work Orders MCP**. Under the **Work Orders MCP** heading, select **Work Orders MCP Server**, then select **Add**. On **Select a connection**, choose an existing connection or select **Not connected → Create new connection → Create**. Once both servers are listed under **Tools**, select **Save**, then open **Preview**.
 
 ### 4. Ask for the policy limit
 

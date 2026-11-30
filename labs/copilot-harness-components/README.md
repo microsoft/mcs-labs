@@ -108,11 +108,11 @@ The picker shows two selected files before you confirm.
 
 ### 2. Add the telemetry tool
 
-Under **Tools**, open **Add a tool**, select the **MCP** filter and search for **Asset Telemetry MCP**. Under the **Asset Telemetry MCP** heading, select **Asset Telemetry MCP Server**. Choose an existing connection or select **Not connected → Create new connection → Create**, then select **Add**.
+Under **Tools**, open **Add a tool**, select the **MCP** filter and search for **Asset Telemetry MCP**. Under the **Asset Telemetry MCP** heading, select **Asset Telemetry MCP Server**, then select **Add**. On **Select a connection**, choose an existing connection or select **Not connected → Create new connection → Create**.
 
 ### 3. Add the work-order tool
 
-Open **Add a tool** again, select the **MCP** filter and search for **Work Orders MCP**. Under the **Work Orders MCP** heading, select **Work Orders MCP Server**. Choose or create a connection, then select **Add**. Once both servers are listed under **Tools**, select **Save**, then open **Preview**.
+Open **Add a tool** again, select the **MCP** filter and search for **Work Orders MCP**. Under the **Work Orders MCP** heading, select **Work Orders MCP Server**, then select **Add**. On **Select a connection**, choose an existing connection or select **Not connected → Create new connection → Create**. Once both servers are listed under **Tools**, select **Save**, then open **Preview**.
 
 ### 4. Ask for the policy limit
 
