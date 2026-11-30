@@ -100,17 +100,21 @@ An answer you can trace to the manufacturer limit, dispatch policy and open work
 
 ### 1. Add the two Energy Ops documents
 
-On **Build**, select **Knowledge → SharePoint → Browse items**. Open **OnePlace → Documents → Energy Ops**, select both PDFs, choose **Confirm selection**, then **Add to agent**.
+On **Build**, select **Knowledge → SharePoint → Browse items**. Open **OnePlace → Documents → Energy Ops**, select both PDFs, choose **Confirm selection**, then **Add to agent**. Select **Save** before continuing.
 
 ![Both the Aeris manual and Northgate standards selected in the Energy Ops folder.](images/energy-documents.webp)
 
 The picker shows two selected files before you confirm.
 
-### 2. Connect telemetry and work orders
+### 2. Add the telemetry tool
 
-Under **Tools**, add **Asset Telemetry MCP**. Select an existing connection or choose **Not connected → Create new connection → Create**, then **Add**. Repeat for **Work Orders MCP**. Select **Save**, then open **Preview**.
+Under **Tools**, open **Add a tool**, select the **MCP** filter and search for **Asset Telemetry MCP**. Under the **Asset Telemetry MCP** heading, select **Asset Telemetry MCP Server**. Choose an existing connection or select **Not connected → Create new connection → Create**, then select **Add**.
 
-### 3. Ask for the policy limit
+### 3. Add the work-order tool
+
+Open **Add a tool** again, select the **MCP** filter and search for **Work Orders MCP**. Under the **Work Orders MCP** heading, select **Work Orders MCP Server**. Choose or create a connection, then select **Add**. Once both servers are listed under **Tools**, select **Save**, then open **Preview**.
+
+### 4. Ask for the policy limit
 
 Send the question in **Preview**. Open the citations and check which document supplies the limit and which one defines the response.
 
@@ -120,7 +124,7 @@ What is the vibration action limit for the Aeris 3.2 gearbox, and at what point 
 
 In the sample documents, the manual sets the limit at 4.5 mm/s. Northgate assigns S2 and a 72-hour dispatch window. One citation alone does not establish both.
 
-### 4. Find the alarming turbine
+### 5. Find the alarming turbine
 
 Send the next question in the same chat. Expand the activity for the reply and find the telemetry result that identifies the unit.
 
@@ -130,7 +134,7 @@ Which turbines at Cascade Ridge are alarming right now?
 
 Look for WTG-114 in the sample data. Compare its reported measurement, not just its alarm label, with the manual.
 
-### 5. Read the open work order
+### 6. Read the open work order
 
 Ask about the same turbine. Follow the work-order tool call and compare the summary of WO-00001 with its three open tasks.
 
@@ -140,7 +144,7 @@ What maintenance is already open on WTG-114?
 
 The summary mentions the gearbox. The tasks cover a blade, a converter fan and an anemometer instead.
 
-### 6. Check the action boundary
+### 7. Check the action boundary
 
 Send the follow-up without giving explicit authorization to create a work order. Check the activity for tool calls, not just what the assistant says it did.
 
@@ -174,7 +178,7 @@ A chart of WTG-114 readings and an explanation you can compare with the plotted 
 Select **Preview → New chat** on the Asset Performance Assistant. Send the request and expand the activity to inspect the date ranges used by `query_telemetry`.
 
 ```text
-Show me vibration on WTG-114 for the past six months.
+Show me vibration on WTG-114 from 1 March to 14 August 2026.
 ```
 
 ### 2. Compare the requested and returned windows
@@ -191,7 +195,7 @@ Look for the tool's 90-day limit. If the agent first requests the whole period, 
 Send the next request. Find the temperature and power series in the activity, then open the returned chart. Check whether temperature rises or falls as power output falls.
 
 ```text
-Chart gearbox temperature against power output for WTG-114 over the last 60 days and tell me whether the temperature rise tracks load or is independent of it.
+Chart gearbox temperature against power output for WTG-114 from 24 June to 14 August 2026 and tell me whether the temperature rise tracks load or is independent of it.
 ```
 
 In the sample window, temperature rises while output falls. Compare the dates actually returned with the requested window before interpreting a correlation.

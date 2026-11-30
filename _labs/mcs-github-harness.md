@@ -345,23 +345,25 @@ Attach knowledge and tools, then observe the orchestrator selecting sources on i
 
 1. Select **Add to agent**. Both documents appear under **Knowledge** in the rail.
 
+1. Select **Save** before continuing.
+
     > [!NOTE]
     > These two documents are deliberately complementary. The **Aeris manual** carries manufacturer limits and says explicitly that it does not define what an operator must do about an exceedance. The **Northgate standards** carry the response — tiers, dispatch windows, escalation — and assume the limits come from somewhere else. Neither answers "is this actionable" alone.
 
 #### Add the tools
 
-1. In the rail, select **Tools**, search for **Asset Telemetry MCP**, and select it.
+1. In the rail, select **Tools**, open **Add a tool**, and select the **MCP** filter. Search for **Asset Telemetry MCP**. Under the **Asset Telemetry MCP** heading, select **Asset Telemetry MCP Server**.
 
-1. On the **Select a connection** step, choose **Not connected → Create new connection → Create**, then **Add**.
+1. Choose an existing connection or, on **Select a connection**, choose **Not connected → Create new connection → Create**. Select **Add**.
 
     > [!TIP]
     > The connection is created in one click with no credential prompt. If a connection already exists from an earlier run, the picker offers it — select it and continue.
 
-1. Repeat for **Work Orders MCP**.
+1. Open **Add a tool** again, select the **MCP** filter and search for **Work Orders MCP**. Under the **Work Orders MCP** heading, select **Work Orders MCP Server**.
+
+1. Choose an existing connection or create one, then select **Add**. Once both servers are listed under **Tools**, select **Save**, then open the **Preview** tab.
 
     ![The agent with both knowledge documents and both tools attached](images/uc2-components-attached.png)
-
-1. Select **Save**, then open the **Preview** tab.
 
 #### Let the orchestrator choose
 
@@ -465,7 +467,7 @@ Observe the loop recovering from a failed tool call, and using the Agent Sandbox
 1. Ask for more history than the tool will return in one call:
 
    ```text
-   Show me vibration on WTG-114 for the past six months.
+   Show me vibration on WTG-114 from 1 March to 14 August 2026.
    ```
 
 1. Expand the trace and read what happens.
@@ -494,7 +496,7 @@ Observe the loop recovering from a failed tool call, and using the Agent Sandbox
 1. Ask a question that cannot be answered by reading numbers off a screen:
 
    ```text
-   Chart gearbox temperature against power output for WTG-114 over the last 60 days and tell me whether the temperature rise tracks load or is independent of it.
+   Chart gearbox temperature against power output for WTG-114 from 24 June to 14 August 2026 and tell me whether the temperature rise tracks load or is independent of it.
    ```
 
 1. Let it run — this one takes longer than the others, because it is doing real work.
