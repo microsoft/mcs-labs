@@ -198,7 +198,7 @@ Create and publish the **To Do Time Block** Workflow: a To Do trigger feeds a ne
 4. Select the **Start** node. In **Trigger type**, switch from **Manual** to **Connector** (*Trigger from an external service*), then select **Select trigger...** in the node header. In **Search actions, triggers, and connectors**, search for `to-do` and, under **Microsoft To-Do (Business)**, select **When a new to-do in a specific folder is created**.
 
    > [!TIP]
-   > Search for `to-do` with the hyphen. The results include both **Microsoft To-Do (Consumer)** and **Microsoft To-Do (Business)**; pick the **Business** trigger for your work account.
+   > Search for `to-do` with the hyphen. Both connectors offer the same trigger. Check the connector name in **Connection**: if it says **Microsoft To-Do (Consumer)**, go back and select the trigger under **Microsoft To-Do (Business)**.
 
    ![Trigger search for to-do listing When a new to-do in a specific folder is created under Microsoft To-Do (Business)](images/uc1-trigger-connector-search.webp)
 

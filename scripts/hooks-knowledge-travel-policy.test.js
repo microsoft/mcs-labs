@@ -103,13 +103,12 @@ test('each new hook requires agent publication after the workflow is published a
   }
 });
 
-test('the simulated tool uses the observed Description for Intelligence field label', () => {
+test('the simulated tool uses the Description for AI field in both editions', () => {
   const tool = steps.find(step => step.title === 'Describe and attach the tool');
-  assert.match(tool.instruction, /Description for Intelligence/);
-  assert.equal(tool.prompt_label, 'Description for Intelligence · field value');
-  for (const copy of [document.content, readme]) {
-    assert.match(copy, /Description for Intelligence/);
-    assert.doesNotMatch(copy, /Description for AI/);
+  assert.equal(tool.prompt_label, 'Description for AI · field value');
+  for (const copy of [tool.instruction, document.content, readme, classic.content, classicReadme]) {
+    assert.match(copy, /\*\*Description for AI\*\*/);
+    assert.doesNotMatch(copy, /Description for Intelligence/);
   }
 });
 
