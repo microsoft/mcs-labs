@@ -421,10 +421,10 @@ test('feed materialization retains mission data, exact prompts and the readable 
   assert.equal(demoHubLink?.[1], 'https://aka.ms/CoworkDemoHub');
 });
 
-test('only Zava Sales and the parallel bootcamp labs opt into missions; the retired prototype is absent', () => {
+test('only the guided workshop and bootcamp labs opt into missions; the retired prototype is absent', () => {
   const missionLabs = fs.readdirSync(path.join(root, '_labs')).filter(filename =>
     filename.endsWith('.md') && matter(fs.readFileSync(path.join(root, '_labs', filename), 'utf8')).data.lab_format === 'missions');
-  assert.deepEqual(missionLabs.sort(), [slug, ...bootcampLabs.map(([, modern]) => modern)].map(name => `mission-${name}.md`).sort());
+  assert.deepEqual(missionLabs.sort(), [slug, 'copilot-harness-components', ...bootcampLabs.map(([, modern]) => modern)].map(name => `mission-${name}.md`).sort());
   assert.equal(fs.existsSync(path.join(root, '_labs', 'mcs-cowork-preview.md')), false);
   assert.equal(fs.existsSync(path.join(root, 'labs', 'mcs-cowork-preview', 'README.md')), false);
   for (const filename of ['app.js', 'lab.js', 'styles.css', 'index.html']) {
@@ -434,6 +434,27 @@ test('only Zava Sales and the parallel bootcamp labs opt into missions; the reti
     const file = folder === '_labs' ? ['mcs-cowork-latest.md'] : ['mcs-cowork-latest', 'README.md'];
     assert.ok(fs.existsSync(path.join(root, folder, ...file)), 'Classic lab remains available');
   }
+});
+
+test('the guided Microsoft Copilot harness lab preserves the classic walkthrough on all three surfaces', () => {
+  const name = 'copilot-harness-components';
+  const page = matter(fs.readFileSync(labSourcePath(root, name), 'utf8'));
+  const original = matter(fs.readFileSync(labSourcePath(root, 'mcs-github-harness'), 'utf8'));
+  const github = fs.readFileSync(path.join(root, 'labs', name, 'README.md'), 'utf8');
+  const exercises = page.data.mission_lab.missions;
+  assert.deepEqual(exercises.map(exercise => exercise.id), ['build', 'ground', 'trace', 'claims']);
+  assert.equal(exercises.reduce((sum, exercise) => sum + exercise.minutes, 0), original.data.duration);
+  const inputs = exercises.flatMap(exercise => exercise.steps.map(step => step.prompt).filter(Boolean));
+  assert.deepEqual(inputs, indentedPrompts(original.content));
+  const errors = [...original.content.matchAll(/^\s*> ```json\r?\n([\s\S]*?)^\s*> ```/gm)]
+    .map(match => match[1].replace(/^[ \t]*> /gm, '').trimEnd().replace(/\r\n/g, '\n'));
+  assert.equal(errors.length, 1);
+  assert.deepEqual(exercises.flatMap(exercise => exercise.steps.flatMap(step => indentedBlocks(step.instruction, 'output'))), errors);
+  for (const copy of [page.content, github]) {
+    assert.deepEqual(indentedPrompts(copy), inputs);
+    assert.deepEqual(indentedBlocks(copy, 'output'), errors);
+  }
+  assert.equal(normalizeCopy(page.content), normalizeCopy(github));
 });
 
 test('Copilot Code escapes the switcher separator on every Markdown reading surface', () => {

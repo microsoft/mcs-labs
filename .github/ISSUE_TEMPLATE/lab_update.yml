@@ -23,6 +23,7 @@ body:
         - contract-alerts-azure-ai
         - copilot-chat-workiq
         - copilot-code-web-app
+        - copilot-harness-components
         - copilot-studio-kit
         - core-concepts-agent-knowledge-tools
         - core-concepts-analytics-evaluations

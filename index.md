@@ -255,6 +255,7 @@ header:
 <h3><a href="{{ ws.url | relative_url }}">{{ ws.title }}</a></h3>
 <div class="journey-card-desc">{{ ws.description | truncate: 120 }}</div>
 <div class="journey-card-meta">
+{% if ws.deprecated %}<span class="journey-pill ws-idx-pill-deprecated">{{ ws.deprecated_label | default: "Deprecated" }}</span>{% endif %}
 {% if ws.latest and ws.deprecated != true %}<span class="journey-pill ws-idx-pill-latest">LATEST</span>{% endif %}
 <span class="journey-pill">{{ ws.labs.size }} labs</span>
 {% if ws.syndicated %}{% include syndicated-pill.html source=ws.source %}{% endif %}

@@ -15,6 +15,33 @@ function readDocument(folder, slug) {
   return matter(fs.readFileSync(file, 'utf8'));
 }
 
+test('the two workshop editions retain separate agendas and route to their own labs', () => {
+  const successor = workshop.data.superseded_by;
+  assert.equal(successor, 'copilot-agents-iad');
+  assert.equal(workshop.data.deprecated_label, 'ARCHIVED');
+  assert.equal(workshop.data.deprecated, true);
+  assert.notEqual(workshop.data.unlisted, true);
+  const current = readDocument('_workshops', successor).data;
+  const modern = yaml.load(fs.readFileSync(path.join(root, '_data', 'agendas', `${successor}.yml`), 'utf8'));
+  assert.equal(current.event_id, modern.event_id);
+  assert.ok(current.order < workshop.data.order);
+  const slots = schedule => schedule.map(({ type, time, duration }) => [type, time, duration]);
+  assert.deepEqual(slots(modern.schedule), slots(agenda.schedule));
+  assert.deepEqual(current.labs, modern.schedule.filter(row => row.type === 'lab').map(({ slug, label }) => ({ slug, label })));
+  for (const [index, row] of modern.schedule.entries()) {
+    if (row.type === 'module') {
+      const original = agenda.schedule[index];
+      assert.equal(row.slug, original.slug);
+      assert.equal(row.slides || readDocument('_modules', row.slug).data.slides, original.slides);
+    }
+    if (row.type !== 'lab') continue;
+    assert.equal(readDocument('_labs', row.slug).data.lab_format, 'missions');
+    assert.notEqual(row.slug, agenda.schedule[index].slug);
+    assert.equal(modern.schedule[index - 1].lab, false);
+    assert.equal(modern.schedule[index - 1].companion_lab, row.slug);
+  }
+});
+
 test('GHCP workshop agenda titles match module pages and both lab copies', () => {
   for (const item of agenda.schedule.filter((entry) => ['module', 'lab'].includes(entry.type))) {
     const document = readDocument(item.type === 'module' ? '_modules' : '_labs', item.slug);
