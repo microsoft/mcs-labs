@@ -26,17 +26,40 @@ test('the two workshop editions retain separate agendas and route to their own l
   assert.equal(current.event_id, modern.event_id);
   assert.ok(current.order < workshop.data.order);
   const slots = schedule => schedule.map(({ type, time, duration }) => [type, time, duration]);
-  assert.deepEqual(slots(modern.schedule), slots(agenda.schedule));
+  assert.deepEqual(slots(modern.schedule), [
+    ['session', '09:30', 30],
+    ['session', '10:00', 15],
+    ['module', '10:15', 15],
+    ['module', '10:30', 15],
+    ['lab', '10:45', 30],
+    ['break', '11:15', 15],
+    ['module', '11:30', 15],
+    ['lab', '11:45', 45],
+    ['break', '12:30', 60],
+    ['module', '13:30', 15],
+    ['lab', '13:45', 45],
+    ['break', '14:30', 15],
+    ['module', '14:45', 15],
+    ['lab', '15:00', 30],
+    ['module', '15:30', 15],
+    ['lab', '15:45', 30],
+    ['session', '16:15', 45],
+  ]);
+  const originalModules = new Map(agenda.schedule
+    .filter(row => row.type === 'module')
+    .map(row => [row.slug, row]));
+  assert.deepEqual(
+    modern.schedule.filter(row => row.type === 'module').map(row => row.slug),
+    [...originalModules.keys()],
+  );
   assert.deepEqual(current.labs, modern.schedule.filter(row => row.type === 'lab').map(({ slug, label }) => ({ slug, label })));
   for (const [index, row] of modern.schedule.entries()) {
     if (row.type === 'module') {
-      const original = agenda.schedule[index];
-      assert.equal(row.slug, original.slug);
+      const original = originalModules.get(row.slug);
       assert.equal(row.slides || readDocument('_modules', row.slug).data.slides, original.slides);
     }
     if (row.type !== 'lab') continue;
     assert.equal(readDocument('_labs', row.slug).data.lab_format, 'missions');
-    assert.notEqual(row.slug, agenda.schedule[index].slug);
     assert.equal(modern.schedule[index - 1].lab, false);
     assert.equal(modern.schedule[index - 1].companion_lab, row.slug);
   }
