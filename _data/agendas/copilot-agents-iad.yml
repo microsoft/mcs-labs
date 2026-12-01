@@ -1,12 +1,12 @@
 event_id: copilot-agents-iad
 schedule:
   - type: session
-    title: "Welcome & Introduction to Hands-On Labs"
+    title: "Welcome & Introduction"
     time: "09:30"
     duration: 30
 
   - type: session
-    title: "Kick-Off M. Leow (GS CFO)"
+    title: "Kick-Off"
     time: "10:00"
     duration: 15
 
@@ -21,7 +21,7 @@ schedule:
   - type: module
     slug: ghcp-in-a-day-cowork
     label: "Module 2"
-    title: "Cowork"
+    title: "Copilot Cowork"
     description: "Explore how skills and plugins extend Cowork, then use them for a sales pipeline review."
     lab: false
     companion_lab: cowork-zava-sales
