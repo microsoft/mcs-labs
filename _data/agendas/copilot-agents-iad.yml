@@ -1,109 +1,124 @@
 event_id: copilot-agents-iad
 schedule:
   - type: session
-    title: "Welcome & Intro"
-    time: "09:00"
+    title: "Welcome & Introduction to Hands-On Labs"
+    time: "09:30"
     duration: 30
 
   - type: session
-    title: "Intro to Hands-On Labs"
-    time: "09:30"
+    title: "Kick-Off M. Leow (GS CFO)"
+    time: "10:00"
     duration: 15
 
   - type: module
     slug: ghcp-in-a-day-when-to-use-what
     label: "Module 1"
+    title: "When to Use What?"
     description: "Compare agent stacks and harnesses and decide when to use each one."
-    time: "09:45"
-    duration: 15
-
-  - type: break
-    title: "Coffee break"
-    time: "10:00"
+    time: "10:15"
     duration: 15
 
   - type: module
     slug: ghcp-in-a-day-cowork
     label: "Module 2"
+    title: "Cowork"
     description: "Explore how skills and plugins extend Cowork, then use them for a sales pipeline review."
     lab: false
     companion_lab: cowork-zava-sales
-    time: "10:15"
+    time: "10:30"
     duration: 15
 
   - type: lab
     slug: cowork-zava-sales
     label: "Lab 1"
-    time: "10:30"
+    title: "Cowork + Plugins"
+    time: "10:45"
     duration: 30
+
+  - type: break
+    title: "Coffee break"
+    time: "11:15"
+    duration: 15
 
   - type: module
     slug: ghcp-in-a-day-github-copilot-harness
     label: "Module 3"
-    title: "Microsoft Copilot harness: UI, orchestration and components"
+    title: "GitHub Copilot UI, Orchestration and Harnesses"
     description: "See how the agent chooses between instructions, knowledge and tools. The workshop deck uses the harness's former name, GitHub Copilot."
     lab: false
     companion_lab: copilot-harness-components
-    time: "11:00"
+    time: "11:30"
     duration: 15
 
   - type: lab
     slug: copilot-harness-components
     label: "Lab 2"
+    title: "GitHub Copilot Harness - Component Model"
     description: "Complete Exercises 1–3 with the Asset Performance Assistant. Finish Exercise 4, Claims Intake Assistant, after the workshop."
-    time: "11:15"
+    time: "11:45"
     duration: 45
 
   - type: break
-    title: "Lunch break"
-    time: "12:00"
+    title: "Lunch"
+    time: "12:30"
     duration: 60
 
   - type: module
     slug: workflows
     label: "Module 4"
+    title: "Workflows"
     slides: "/presentations/ghcp-in-a-day/Module%204%20-%20Workflows.pptx"
     lab: false
     companion_lab: workflows-autonomous
-    time: "13:00"
+    time: "13:30"
     duration: 15
 
   - type: lab
     slug: workflows-autonomous
     label: "Lab 3"
-    time: "13:15"
+    title: "Workflows"
+    time: "13:45"
     duration: 45
+
+  - type: break
+    title: "Coffee break"
+    time: "14:30"
+    duration: 15
 
   - type: module
     slug: instructions-skills-runtime-and-sandbox
     label: "Module 5"
+    title: "Deep Dive: Instructions, Skills, Runtime and Sandbox"
     description: "Compare instructions that apply on every turn with skills that an agent loads for a particular task."
     lab: false
     companion_lab: instructions-skills-authoring
-    time: "14:00"
+    time: "14:45"
     duration: 15
 
   - type: lab
     slug: instructions-skills-authoring
     label: "Lab 4"
-    time: "14:15"
+    time: "15:00"
+    title: "Instructions and Skills Authoring"
     duration: 30
 
   - type: module
     slug: metadata-and-hooks-deep-dive
     label: "Module 6"
+    title: "Deep Dive: Knowledge and Tools"
     lab: false
     companion_lab: hooks-knowledge-travel-policy
-    time: "14:45"
+    time: "15:30"
     duration: 15
 
   - type: lab
     slug: hooks-knowledge-travel-policy
     label: "Lab 5"
-    time: "15:00"
+    title: "Hooks and Knowledge: Travel Policy Agent"
+    time: "15:45"
     duration: 30
 
   - type: session
     title: "Q&A"
-    time: "15:30"
-    duration: 30
+    time: "16:15"
+    duration: 45
