@@ -84,6 +84,8 @@ same 10 guided labs. Changes to the public schedule do not change this event.
 
 `architecture-bootcamp.yml` is the public three-day curriculum: 10 guided labs
 and 16 modules, including a single 60-minute slot for Module 5 on Day 2.
+Its sessions and start times follow the Private December delivery, with Product
+Pulse at 12:00 on Day 2; only the day titles and the Lab 9 note differ.
 The Standard harness module and lab remain in the catalog
 without standalone teaching slots. The classic `bootcamp-latest` event is
 listed as **ARCHIVED** and retains its own timetable and event navigation.

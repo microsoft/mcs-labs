@@ -613,9 +613,9 @@ test('the public event supplies three days of numbered lab data and lunches for 
   assert.deepEqual(days, [
     [['11:45', 'copilot-chat-workiq', 15], ['12:30', 'Lunch break', 60],
       ['13:30', 'cowork-zava-sales', 30], ['14:00', 'copilot-code-web-app', 30], ['15:15', 'declarative-agent-skill-reuse', 30]],
-    [['11:30', 'instructions-skills-authoring', 30], ['12:00', 'Lunch break', 60],
-      ['13:45', 'hooks-knowledge-travel-policy', 30], ['15:00', 'customer-assist-agent', 30], ['16:00', 'managed-apps-build', 30]],
-    [['10:30', 'workflows-autonomous', 30], ['11:30', 'agent-integration-team', 30], ['12:30', 'Lunch break', 60]],
+    [['11:30', 'instructions-skills-authoring', 30], ['12:30', 'Lunch break', 60],
+      ['14:15', 'hooks-knowledge-travel-policy', 30], ['15:30', 'customer-assist-agent', 30], ['16:30', 'managed-apps-build', 30]],
+    [['10:30', 'workflows-autonomous', 30], ['11:30', 'agent-integration-team', 30], ['12:00', 'Lunch break', 60]],
   ]);
   const labRows = schedule.filter(row => row.type === 'lab');
   assert.deepEqual(labRows.map(row => row.label), labRows.map((_, i) => `Lab ${i + 1}`));
