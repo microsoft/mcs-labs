@@ -82,6 +82,9 @@ This lab teaches you how to use both analytics and the Agent Evaluation feature 
 
 ## ✅ Prerequisites
 
+> [!NOTE]
+> If you are completing this lab as part of a CAT-led workshop or bootcamp, you do not need to complete these prerequisites: the CAT team has already prepared them in advance. These prerequisites apply only when completing the lab in a tenant that is not managed by CAT.
+
 * Completed [Build Intelligent Agents with Knowledge Sources, Tools, and Topics](../core-concepts-agent-knowledge-tools/README.md) and [Master Variables, Multi-Agent Architectures, and Channel Deployment](../core-concepts-variables-agents-channels/README.md) labs - you need a deployed agent with conversation history for meaningful analytics
 * Access to Microsoft Copilot Studio with analytics and evaluation permissions
 * An agent that has been deployed and used (even test conversations count for analytics data)
@@ -141,7 +144,7 @@ Access and interpret agent analytics to measure performance and identify optimiz
 ### Step-by-step instructions
 
 > [!IMPORTANT]
-> **Your analytics dashboard will be empty.** Analytics data requires 24-48 hours to populate after an agent starts receiving conversations. Since your agent was just created during this bootcamp, there is no analytics data available yet. There is currently no way to pre-provision or simulate analytics data in the platform — we are actively working with the Product Group to provide a way to visualize what populated analytics would look like for lab scenarios. For now, follow the steps below to familiarize yourself with the dashboard layout, available metrics, and where to find insights once data begins flowing.
+> **Your analytics dashboard will be empty.** Analytics data requires 24-48 hours to populate after an agent starts receiving conversations. Since your agent was just created during this bootcamp, there is no analytics data available yet. For now, follow the steps below to familiarize yourself with the dashboard layout, available metrics, and where to find insights once data begins flowing.
 
 #### Navigate to Analytics
 
@@ -276,8 +279,6 @@ Access and interpret agent analytics to measure performance and identify optimiz
 * What satisfaction score would indicate success for your agent?
 * How often should you review analytics based on your conversation volume?
 * What metrics would you share with leadership to demonstrate agent value?
-
----
 
 ---
 
@@ -464,8 +465,6 @@ Create evaluation test sets using four different methods and understand how each
 * What are the 10 most important questions your agent must answer correctly?
 * Which creation method would you use for ongoing regression testing?
 * How would you organize test sets for different agent capabilities?
-
----
 
 ---
 

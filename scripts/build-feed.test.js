@@ -47,6 +47,17 @@ test('itemInFeed: included when collection listed and slug not excluded', () => 
   assert.equal(feed.itemInFeed({ collection: 'modules', slug: 'a' }, def), false);
 });
 
+test('itemInFeed: unlisted items never enter public feeds, including explicit includes', () => {
+  const def = feed.resolveConfig({
+    feeds: { f: { collections: ['labs'], include: ['preview-lab'] } },
+  }).feeds.f;
+  assert.equal(feed.itemInFeed({
+    collection: 'labs',
+    slug: 'preview-lab',
+    metadata: { unlisted: true },
+  }, def), false);
+});
+
 test('itemInFeed: exclude blocks an item whose collection is included', () => {
   const def = feed.resolveConfig({ feeds: { f: { collections: ['labs'], exclude: ['a'] } } }).feeds.f;
   assert.equal(feed.itemInFeed({ collection: 'labs', slug: 'a' }, def), false);
@@ -95,6 +106,14 @@ test('selectFeedItems: returns only matching items, ordered', () => {
   assert.deepEqual(got, ['a', 'b']);
 });
 
+test('selectItemDocs: feed members plus unlisted pages, written once each', () => {
+  const listed = { collection: 'labs', slug: 'a', metadata: {} };
+  const preview = { collection: 'labs', slug: 'preview', metadata: { unlisted: true } };
+  const excluded = { collection: 'labs', slug: 'excluded', metadata: {} };
+  const got = feed.selectItemDocs([listed, preview, excluded], { f1: [listed], f2: [listed] }).map((i) => i.slug);
+  assert.deepEqual(got, ['a', 'preview']);
+});
+
 test('rewriteImages: rewrites markdown image refs and collects absolute URLs', () => {
   const md = '![alt](images/a.png) and ![b](./images/sub/b.jpg)';
   const { markdown, images } = feed.rewriteImages(md, 'https://x.test/mcs-labs', 'labs', 'demo');
@@ -137,6 +156,45 @@ test('rewriteImages: absolutizes assets/ refs so feed consumers can fetch them',
   assert.deepEqual(images, []);
 });
 
+
+test('rewriteImages: shared sibling images resolve against the source lab and are deduplicated', () => {
+  const md = '![a](../shared-lab/images/a.png) <img src="../shared-lab/images/a.png"> <img src=\'../shared-lab/images/b.png\'>';
+  const { markdown, images } = feed.rewriteImages(md, 'https://x.test/mcs-labs', 'labs', 'bootcamp-copy');
+  assert.equal(markdown, '![a](https://x.test/mcs-labs/labs/shared-lab/images/a.png) <img src="https://x.test/mcs-labs/labs/shared-lab/images/a.png"> <img src=\'https://x.test/mcs-labs/labs/shared-lab/images/b.png\'>');
+  assert.deepEqual(images.sort(), [
+    'https://x.test/mcs-labs/labs/shared-lab/images/a.png',
+    'https://x.test/mcs-labs/labs/shared-lab/images/b.png',
+  ]);
+});
+
+test('rewriteImages: shared sibling downloads become absolute without entering the images manifest', () => {
+  const md = '[pdf](../shared-lab/assets/manual.pdf) [zip](../shared-lab/assets/solutions/demo.zip) <img src="../shared-lab/assets/diagram.png">';
+  const { markdown, images } = feed.rewriteImages(md, 'https://x.test/mcs-labs', 'labs', 'bootcamp-copy');
+  assert.equal(markdown, '[pdf](https://x.test/mcs-labs/labs/shared-lab/assets/manual.pdf) [zip](https://x.test/mcs-labs/labs/shared-lab/assets/solutions/demo.zip) <img src="https://x.test/mcs-labs/labs/shared-lab/assets/diagram.png">');
+  assert.deepEqual(images, []);
+});
+
+test('rewriteImages: multiple parent segments normalize and unrelated relative links stay untouched', () => {
+  const md = '![a](../../labs/shared-lab/images/a.png) [overview](../shared-lab/) [notes](../shared-lab/notes.md)';
+  const { markdown, images } = feed.rewriteImages(md, 'https://x.test/mcs-labs', 'labs', 'bootcamp-copy');
+  assert.equal(markdown, '![a](https://x.test/mcs-labs/labs/shared-lab/images/a.png) [overview](../shared-lab/) [notes](../shared-lab/notes.md)');
+  assert.deepEqual(images, ['https://x.test/mcs-labs/labs/shared-lab/images/a.png']);
+});
+
+test('rewriteImages: absolutizes every srcset candidate and lists theme variants in the manifest', () => {
+  const md = '<picture><source media="(prefers-color-scheme: dark)" srcset="images/a-dark.webp"><img src="images/a.webp" alt="A"></picture> ' +
+    "<source srcset='./images/b.webp 1x, ../shared-lab/images/b@2x.webp 2x, https://cdn.test/c.webp 3x'>";
+  const { markdown, images } = feed.rewriteImages(md, 'https://x.test/mcs-labs', 'labs', 'demo');
+  assert.equal(markdown,
+    '<picture><source media="(prefers-color-scheme: dark)" srcset="https://x.test/mcs-labs/labs/demo/images/a-dark.webp"><img src="https://x.test/mcs-labs/labs/demo/images/a.webp" alt="A"></picture> ' +
+    "<source srcset='https://x.test/mcs-labs/labs/demo/images/b.webp 1x, https://x.test/mcs-labs/labs/shared-lab/images/b@2x.webp 2x, https://cdn.test/c.webp 3x'>");
+  assert.deepEqual(images.sort(), [
+    'https://x.test/mcs-labs/labs/demo/images/a-dark.webp',
+    'https://x.test/mcs-labs/labs/demo/images/a.webp',
+    'https://x.test/mcs-labs/labs/demo/images/b.webp',
+    'https://x.test/mcs-labs/labs/shared-lab/images/b@2x.webp',
+  ]);
+});
 
 test('contentHash: deterministic, prefixed, and content-sensitive', () => {
   const h1 = feed.contentHash('hello');
@@ -183,6 +241,22 @@ test('buildItem: assembles a lab item with absolutized images and hash', () => {
   assert.match(item.content_markdown, /images\/x\.png/);
   assert.match(item.content_hash, /^sha256:/);
   assert.equal(item.last_modified, '2026-05-01T00:00:00Z');
+});
+
+test('buildItem: canonical event permalinks retain stable feed identities', () => {
+  for (const [slug, permalink] of [
+    ['architecture-bootcamp', '/events/copilot-agents-bootcamp/'],
+    ['bootcamp-latest', '/events/architecture-bootcamp-classic/'],
+  ]) {
+    const item = feed.buildItem({
+      collection: 'events', slug, frontMatter: { permalink },
+      body: 'Agenda', baseUrl: 'https://x.test/mcs-labs',
+    });
+    assert.equal(item.url, `https://x.test/mcs-labs${permalink}`);
+    assert.equal(item.slug, slug);
+    assert.equal(item.content_url, `https://x.test/mcs-labs/feed/items/events/${slug}.json`);
+    assert.equal(item.metadata.permalink, permalink);
+  }
 });
 
 test('buildItem: module item carries lab reference and slug fallback title', () => {
@@ -258,6 +332,116 @@ test('CLI: generates index.json and all.json from real collections', () => {
     for (const img of lab.images) assert.match(img, /^https?:\/\//);
   } finally {
     if (out) fs.rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('CLI: publishes resolved deck dates and Markdown fallbacks without changing last_modified', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mcs-feed-dates-'));
+  const markdownDate = '2026-09-01T10:00:00+00:00';
+  const deckDate = '2026-10-05T12:00:00+00:00';
+  try {
+    for (const dir of ['_labs', '_modules', '_workshops', 'presentations']) {
+      fs.mkdirSync(path.join(root, dir));
+    }
+    fs.writeFileSync(path.join(root, '_labs', 'demo.md'), '---\nmodule: shared\n---\nLab body\n');
+    fs.writeFileSync(path.join(root, '_modules', 'shared.md'), '---\nslides: /presentations/Shared%20Deck.pptx\n---\nModule body\n');
+    fs.writeFileSync(path.join(root, '_labs', 'no-deck.md'), '---\ntitle: No deck\n---\nFallback body\n');
+    fs.writeFileSync(path.join(root, '_modules', 'missing.md'), '---\nslides: /presentations/Missing.pptx\n---\nMissing deck\n');
+    fs.writeFileSync(path.join(root, '_labs', 'missing.md'), '---\nmodule: missing\n---\nMissing deck lab\n');
+    fs.writeFileSync(path.join(root, '_modules', 'no-deck.md'), '---\ntitle: No deck\n---\nModule fallback\n');
+    fs.writeFileSync(path.join(root, '_workshops', 'demo.md'), '---\ntitle: Workshop\n---\nWorkshop body\n');
+    // Guided labs are committed as _labs/mission-<slug>.md; their dates must come from that file and their module's deck.
+    fs.writeFileSync(path.join(root, '_labs', 'mission-guided.md'),
+      '---\nslug: guided\npermalink: /labs/guided/\nlab_format: missions\nmodule: shared\n---\nGuided body\n');
+    fs.writeFileSync(path.join(root, '_labs', 'mission-solo.md'),
+      '---\nslug: solo\npermalink: /labs/solo/\nlab_format: missions\n---\nGuided fallback body\n');
+    execFileSync('git', ['init', '--quiet'], { cwd: root });
+    const commit = (date, message) => {
+      execFileSync('git', ['-c', 'core.autocrlf=false', 'add', '.'], { cwd: root });
+      execFileSync('git', ['-c', 'user.name=Feed Test', '-c', 'user.email=feed-test@example.invalid',
+        '-c', 'commit.gpgsign=false', '-c', `core.hooksPath=${path.join(root, 'no-hooks')}`, 'commit', '--quiet', '-m', message], {
+        cwd: root,
+        env: { ...process.env, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date },
+      });
+    };
+    commit(markdownDate, 'Add content');
+    fs.writeFileSync(path.join(root, 'presentations', 'Shared Deck.pptx'), 'Fixture deck');
+    commit(deckDate, 'Add shared deck');
+    const sourceDate = execFileSync('git', ['log', '-1', '--format=%cI', '--', '_labs/demo.md'], {
+      cwd: root, encoding: 'utf8',
+    }).trim();
+
+    const out = path.join(root, 'published');
+    const result = execFileSync(process.execPath, [path.join(__dirname, 'build-feed.js'), '--out', out], {
+      cwd: root, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'],
+    });
+    assert.match(result, /wrote index.json/);
+    const bundle = JSON.parse(fs.readFileSync(path.join(out, 'all.json'), 'utf8'));
+    const find = (collection, slug) => bundle.items.find((item) => item.collection === collection && item.slug === slug);
+    for (const [collection, slug, expected] of [
+      ['labs', 'demo', deckDate], ['modules', 'shared', deckDate],
+      ['labs', 'no-deck', markdownDate], ['modules', 'no-deck', markdownDate],
+      ['labs', 'missing', markdownDate], ['modules', 'missing', markdownDate],
+      ['labs', 'guided', deckDate], ['labs', 'solo', markdownDate],
+    ]) {
+      const item = find(collection, slug);
+      assert.equal(Date.parse(item.metadata.content_last_updated), Date.parse(expected));
+      assert.equal(item.last_modified, sourceDate);
+      const perItem = JSON.parse(fs.readFileSync(path.join(out, 'items', collection, `${slug}.json`), 'utf8'));
+      assert.equal(perItem.item.metadata.content_last_updated, item.metadata.content_last_updated);
+    }
+    assert.equal(find('workshops', 'demo').metadata.content_last_updated, undefined);
+    assert.equal(find('labs', 'demo').content_hash, feed.contentHash('Lab body\n'));
+
+    const consume = require('./consume-feed');
+    for (const item of [find('labs', 'demo'), find('modules', 'shared')]) {
+      const parsed = require('gray-matter')(consume.materializeDoc(item, 'https://consumer.test'));
+      assert.equal(parsed.data.content_last_updated, item.metadata.content_last_updated);
+    }
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('CLI: refuses two site copies that publish the same lab', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mcs-feed-duplicate-'));
+  try {
+    fs.mkdirSync(path.join(root, '_labs'));
+    fs.writeFileSync(path.join(root, '_labs', 'guided.md'), '---\ntitle: Classic\n---\nClassic body\n');
+    fs.writeFileSync(path.join(root, '_labs', 'mission-guided.md'),
+      '---\nslug: guided\npermalink: /labs/guided/\nlab_format: missions\n---\nGuided body\n');
+    assert.throws(
+      () => execFileSync(process.execPath, [path.join(__dirname, 'build-feed.js'), '--out', path.join(root, 'published')], {
+        cwd: root, encoding: 'utf8', stdio: 'pipe',
+      }),
+      (error) => /Duplicate feed identity: labs\/guided/.test(error.stderr)
+    );
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('CLI: unlisted pages get a per-item document for the site build but never appear in a feed listing', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mcs-feed-unlisted-'));
+  try {
+    fs.mkdirSync(path.join(root, '_events'));
+    fs.writeFileSync(path.join(root, '_events', 'listed.md'), '---\ntitle: Listed\n---\nListed body\n');
+    fs.writeFileSync(path.join(root, '_events', 'preview.md'), '---\ntitle: Preview\nunlisted: true\n---\nPreview body\n');
+
+    const out = path.join(root, 'published');
+    execFileSync(process.execPath, [path.join(__dirname, 'build-feed.js'), '--out', out], { cwd: root, stdio: 'pipe' });
+
+    const read = (...parts) => JSON.parse(fs.readFileSync(path.join(out, ...parts), 'utf8'));
+    const slugs = (doc) => doc.items.map((item) => item.slug);
+    assert.deepEqual(slugs(read('all.json')), ['listed']);
+    assert.deepEqual(slugs(read('all', 'manifest.json')), ['listed']);
+    assert.equal(read('index.json').feeds.find((f) => f.name === 'all').item_count, 1);
+
+    const doc = read('items', 'events', 'preview.json');
+    assert.equal(doc.item.content_markdown.trim(), 'Preview body');
+    assert.equal(doc.item.metadata.unlisted, true);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
   }
 });
 

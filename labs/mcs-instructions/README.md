@@ -43,13 +43,13 @@ The distinction is the whole lab: **instructions always apply — descriptions d
 - "I don't know how Instructions differ from Descriptions in practice"
 - "What does the New Orchestrator (Agentic Reasoning Loop) actually change?"
 
-**Pairs with:** Module 5 — Deep Dive: Instructions & Descriptions.
+**Pairs with:** Deep Dive: Instructions & Descriptions.
 
 ---
 
 ## 🌐 Introduction
 
-This is the hands-on companion to **Module 5 — Deep Dive: Instructions & Descriptions**.
+This is the hands-on companion to **Deep Dive: Instructions & Descriptions**.
 
 You start by making sure a prebuilt sample agent — the **Account Data Lookup Agent** — is configured and working, because you cannot observe planner decisions against data that is not indexed. Then you walk the four levels at which the planner reads metadata, and run a multi-turn conversation where each turn is designed to expose one decision: which child agent it delegated to, which tool it called, and what argument it passed. Finally you build a **new-type agent** and watch the **New Orchestrator** make the same class of decisions repeatedly inside a single turn, without stopping to ask.
 
@@ -87,6 +87,9 @@ The through-line is inspectability. Every routing decision in this lab is visibl
 ---
 
 ## ✅ Prerequisites
+
+> [!NOTE]
+> If you are completing this lab as part of a CAT-led workshop or bootcamp, you do not need to complete these prerequisites: the CAT team has already prepared them in advance. These prerequisites apply only when completing the lab in a tenant that is not managed by CAT.
 
 - Access to Microsoft Copilot Studio
 - A Power Platform environment where you can edit Dataverse table views and toggle environment settings (System Administrator or System Customizer)
@@ -319,10 +322,6 @@ Confirm the environment is ready and the sample connected agent is published.
 
 * If Dataverse search returns no results, verify the Quick Find views have the correct columns added and the view is saved and published.
 * If the agent can't find account data, check that Dataverse Search is enabled in the Power Platform admin center for your environment.
-
----
-
----
 
 ---
 
@@ -607,10 +606,6 @@ Open the **Account Data Lookup Agent** in Copilot Studio and walk through each o
 
 ---
 
----
-
----
-
 ## 🧱 Use Case #3: New Orchestrator – Agentic Reasoning Loop
 
 Build a brand-new **Sales Account Assistant** in Copilot Studio's **New experience**, attach knowledge and a set of tools, and watch the **New Orchestrator** drive multi-step tasks with its **Agentic Reasoning Loop** — planning, calling a tool, observing the result, and iterating until the user's task is complete, all in a single turn.
@@ -814,8 +809,6 @@ Open the **Preview** tab. The New Orchestrator surfaces its work **inline in the
 **Challenge: Apply this to your own use case**
 
 * Identify a workflow in your organization that gathers information from multiple systems and then takes an action (compose an email, draft a document, file a ticket). Sketch the tools it would need and decide, for each, whether **Maker** or **User** authentication is correct — and why.
-
----
 
 ---
 

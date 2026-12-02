@@ -11,6 +11,14 @@ systems can consume. For the wire format see
   (`labs/<slug>/README.md`, `_<collection>/<slug>.md`) at build time. You never
   hand-edit feed JSON, and the producer never writes back to your content.
 
+Lab copies may reuse a sibling lab's media with links such as
+`../shared-lab/images/example.png` or `../shared-lab/assets/guide.pdf`.
+The producer resolves these against the source lab URL before publishing.
+Images enter the feed's image manifest; downloads remain links to the source.
+Keep the original asset folders available when maintaining a copied lab.
+When consuming the site's own feed, the consumer restores sibling-relative
+asset links; assets from partner origins remain absolute.
+
 ## What a feed is
 
 A feed is a directory of static JSON describing your `labs`, `events`,
@@ -27,6 +35,11 @@ everything_feed: true
 ```
 
 Build it locally to see exactly what gets served:
+
+The producer requires Node.js, Ruby, and Git on `PATH`. It calls the shared
+Ruby/Jekyll date resolver once per build; Ruby's standard library is sufficient
+for this step, with no Jekyll gem loading required. Use a full-history Git
+checkout so older deck and document dates remain available.
 
 ```bash
 node scripts/build-feed.js --out _site/feed
@@ -83,6 +96,10 @@ Rules:
   and the build will refuse them.
 - `exclude` here is the **producer's** blocklist: content excluded from a feed
   never reaches any consumer of that feed. This is your hard outbound boundary.
+- A page with `unlisted: true` in its front matter is in **no** feed, whatever
+  `collections` or `include` say: it never appears in a manifest, bundle, or index
+  count. It still gets a per-item document, because this site's own build reads
+  those documents; use `exclude` instead when the content must not be published at all.
 
 See [FILTERING.md](FILTERING.md) for producer vs. consumer filtering in depth.
 
@@ -118,9 +135,15 @@ For each source doc `_<collection>/<slug>.md`, the producer emits an item with:
 - `title`, `description`, `url` (canonical page), `metadata` (front matter, minus
   `layout`), and `references` (lab slugs derived from `labs:`/`lab:`).
 - `content_markdown` — the **raw markdown body**, with relative `images/…` links
-  rewritten to **absolute** URLs (under `base_url`) so they load off-site. The list
-  of those URLs is in `images`.
+  (Markdown, `src` and every `srcset` candidate) rewritten to **absolute** URLs
+  (under `base_url`) so they load off-site. The list of those URLs is in `images`.
 - `last_modified` — the source file's last git commit time (ISO-8601), or `null`.
+- `metadata.content_last_updated` — for labs and modules, the resolved display
+  date from the same resolver used by Jekyll: the linked local PowerPoint's
+  latest Git commit (the parent module's deck for labs), falling back to the
+  document's Git date. Consumers preserve this value even without local decks;
+  older feeds without it still fall back to `last_modified`. This does not
+  change the meaning of `last_modified` or `content_hash`.
 - `content_hash` — `sha256:` of the raw body, the primitive consumers use to detect
   change. See [FEED_FORMAT.md](feed/FEED_FORMAT.md#content_hash-semantics).
 

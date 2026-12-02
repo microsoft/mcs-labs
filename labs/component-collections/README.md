@@ -76,6 +76,9 @@ This lab teaches you how to create component collections, share them across agen
 
 ## ✅ Prerequisites
 
+> [!NOTE]
+> If you are completing this lab as part of a CAT-led workshop or bootcamp, you do not need to complete these prerequisites: the CAT team has already prepared them in advance. These prerequisites apply only when completing the lab in a tenant that is not managed by CAT.
+
 - Access to Microsoft Copilot Studio
 - Permissions to create agents and modify settings in your environment
 
@@ -245,8 +248,6 @@ Create an agent, build a custom topic, and package components into a reusable co
 
 ---
 
----
-
 ## 🔄 Use Case #2: Share Component Collections Across Agents
 
 Add a component collection to a new agent and verify that shared edits sync automatically across all connected agents.
@@ -349,8 +350,6 @@ Install a component collection in a new agent and verify that shared editing wor
 
 * Which of your existing agents share common topics or knowledge that could benefit from component collections?
 * How would you coordinate editing shared components across a team of makers?
-
----
 
 ---
 

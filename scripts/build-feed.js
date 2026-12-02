@@ -1,6 +1,7 @@
 'use strict';
 
 const crypto = require('node:crypto');
+const { sourceSlug } = require('./lab-files');
 
 const ALL_COLLECTIONS = ['events', 'workshops', 'modules', 'labs'];
 const SCHEMA_VERSION = '1.1';
@@ -50,7 +51,13 @@ function resolveConfig(raw = {}, { defaultBaseUrl = 'https://microsoft.github.io
 }
 module.exports.resolveConfig = resolveConfig;
 
+function isUnlisted(item) {
+  return item.metadata?.unlisted === true;
+}
+module.exports.isUnlisted = isUnlisted;
+
 function itemInFeed(item, feedDef) {
+  if (isUnlisted(item)) return false;
   if (feedDef.include.includes(item.slug)) return true;
   if (feedDef.collections.includes(item.collection) && !feedDef.exclude.includes(item.slug)) return true;
   return false;
@@ -73,18 +80,36 @@ function selectFeedItems(allItems, feedDef) {
 }
 module.exports.selectFeedItems = selectFeedItems;
 
+// Items that get a per-item document. The site's own build materializes every
+// page from items/ (scripts/consume-feed.js reads the whole directory), so an
+// unlisted page that is in no feed still needs one or it would 404 once
+// deployed. It stays out of every manifest, bundle, and index count, and
+// consumers only discover items through manifests.
+function selectItemDocs(allItems, feedMembers) {
+  const byKey = new Map();
+  for (const item of [...Object.values(feedMembers).flat(), ...allItems.filter(isUnlisted)]) {
+    byKey.set(`${item.collection}/${item.slug}`, item);
+  }
+  return [...byKey.values()];
+}
+module.exports.selectItemDocs = selectItemDocs;
+
 // Lab-owned directories whose relative refs are absolutized for the feed. Feed
 // consumers serve this markdown from their own origin, so a bare `images/x.png`
-// or `assets/guide.pdf` would resolve against their site and 404.
+// or `assets/guide.pdf` would resolve against their site and 404. Bootcamp
+// copies also reuse sibling labs' files via `../shared-lab/images/...`.
 const OWN_DIRS = ['images', 'assets'];
 
 function rewriteImages(markdown, baseUrl, collection, slug) {
   const base = `${baseUrl}/${collection}/${slug}`;
+  const prefix = '(?:\\./|(?:\\.\\./)+(?:[^/\\s"\'()]+/)+)?';
   const images = new Set();
   let out = String(markdown == null ? '' : markdown);
   for (const dir of OWN_DIRS) {
     const abs = (rel) => {
-      const url = `${base}/${rel}`;
+      const url = rel.startsWith('../')
+        ? new URL(rel, `${base}/`).href
+        : `${base}/${rel.replace(/^\.\//, '')}`;
       // Only images/ feeds the manifest: assets/ holds the PDFs and solution
       // .zip files consumers link to rather than mirror, and `images` is part
       // of the published feed schema.
@@ -92,12 +117,16 @@ function rewriteImages(markdown, baseUrl, collection, slug) {
       return url;
     };
     // dir is a fixed literal from OWN_DIRS, so it needs no escaping here.
-    // Markdown image/link refs: ](<dir>/...) or ](./<dir>/...)
-    out = out.replace(new RegExp('\\]\\((?:\\./)?' + dir + '/([^)\\s]+)', 'g'), (_m, p) => `](${abs(dir + '/' + p)}`);
-    // HTML src="<dir>/..." / src="./<dir>/..."
-    out = out.replace(new RegExp('src="(?:\\./)?' + dir + '/([^"]+)"', 'g'), (_m, p) => `src="${abs(dir + '/' + p)}"`);
+    // Include sibling lab paths without duplicating their images or downloads.
+    out = out.replace(new RegExp('\\]\\((' + prefix + dir + '/[^)\\s]+)', 'g'), (_m, rel) => `](${abs(rel)}`);
+    out = out.replace(new RegExp('src="(' + prefix + dir + '/[^"]+)"', 'g'), (_m, rel) => `src="${abs(rel)}"`);
     // HTML src='<dir>/...'
-    out = out.replace(new RegExp("src='(?:\\./)?" + dir + "/([^']+)'", 'g'), (_m, p) => `src='${abs(dir + '/' + p)}'`);
+    out = out.replace(new RegExp("src='(" + prefix + dir + "/[^']+)'", 'g'), (_m, rel) => `src='${abs(rel)}'`);
+    // <picture><source srcset="..."> carries theme variants (e.g. a dark
+    // screenshot). Rewrite every candidate URL, keeping width/density descriptors.
+    const candidate = new RegExp('(^\\s*|,\\s*)(' + prefix + dir + '/[^\\s,]+)', 'g');
+    out = out.replace(/\bsrcset=(["'])([^"']*)\1/g, (_m, quote, value) =>
+      `srcset=${quote}${value.replace(candidate, (_c, lead, rel) => `${lead}${abs(rel)}`)}${quote}`);
   }
   return { markdown: out, images: [...images] };
 }
@@ -130,7 +159,7 @@ function buildItem({ collection, slug, frontMatter = {}, body = '', baseUrl, las
     slug,
     title: frontMatter.title || slug,
     description: frontMatter.description || '',
-    url: `${baseUrl}/${collection}/${slug}/`,
+    url: `${baseUrl}${frontMatter.permalink || `/${collection}/${slug}/`}`,
     content_url: `${baseUrl}/feed/items/${collection}/${slug}.json`,
     metadata,
     references: deriveReferences(collection, frontMatter),
@@ -249,6 +278,7 @@ if (require.main === module) {
   };
 
   const allItems = [];
+  const itemKeys = new Set();
   for (const collection of ALL_COLLECTIONS) {
     const dir = path.join(root, `_${collection}`);
     let files = [];
@@ -258,9 +288,12 @@ if (require.main === module) {
       continue;
     }
     for (const file of files) {
-      const slug = file.replace(/\.md$/, '');
       const full = path.join(dir, file);
       const parsed = matter(fs.readFileSync(full, 'utf8'));
+      const slug = sourceSlug(collection, file, parsed.data);
+      const key = `${collection}/${slug}`;
+      if (itemKeys.has(key)) throw new Error(`Duplicate feed identity: ${key}`);
+      itemKeys.add(key);
       allItems.push(
         buildItem({
           collection,
@@ -274,6 +307,21 @@ if (require.main === module) {
     }
   }
 
+  // Share Jekyll's resolver so syndicated pages retain the source's deck-derived date.
+  const datedItems = allItems.filter((item) => ['labs', 'modules'].includes(item.collection));
+  if (datedItems.length) {
+    const dates = JSON.parse(execFileSync('ruby', [path.join(__dirname, 'resolve-content-dates.rb')], {
+      cwd: root,
+      input: JSON.stringify(datedItems.map(({ collection, slug, metadata }) => ({ collection, slug, metadata }))),
+      encoding: 'utf8',
+      stdio: ['pipe', 'pipe', 'inherit'],
+    }));
+    for (const item of datedItems) {
+      const date = dates[`${item.collection}/${item.slug}`];
+      if (date) item.metadata.content_last_updated = date;
+    }
+  }
+
   fs.mkdirSync(outDir, { recursive: true });
   const generated = new Date().toISOString();
 
@@ -283,22 +331,17 @@ if (require.main === module) {
     feedMembers[feedDef.name] = selectFeedItems(allItems, feedDef);
   }
 
-  // Per-item documents: every item published in ≥1 feed, written once (deduped).
-  const seenItem = new Set();
-  for (const members of Object.values(feedMembers)) {
-    for (const item of members) {
-      const key = `${item.collection}/${item.slug}`;
-      if (seenItem.has(key)) continue;
-      seenItem.add(key);
-      const dir = path.join(outDir, 'items', item.collection);
-      fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(
-        path.join(dir, `${item.slug}.json`),
-        JSON.stringify(buildPerItemDoc(item, { baseUrl: resolved.baseUrl, generated }), null, 2)
-      );
-    }
+  // Per-item documents: every item published in ≥1 feed plus unlisted pages, written once (deduped).
+  const itemDocs = selectItemDocs(allItems, feedMembers);
+  for (const item of itemDocs) {
+    const dir = path.join(outDir, 'items', item.collection);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, `${item.slug}.json`),
+      JSON.stringify(buildPerItemDoc(item, { baseUrl: resolved.baseUrl, generated }), null, 2)
+    );
   }
-  console.log(`[build-feed] wrote ${seenItem.size} per-item documents`);
+  console.log(`[build-feed] wrote ${itemDocs.length} per-item documents`);
 
   const counts = {};
   for (const feedDef of Object.values(resolved.feeds)) {

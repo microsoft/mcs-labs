@@ -189,17 +189,16 @@ header:
 </style>
 
 {%- comment -%}
-  Must match the filter in labs/index.md: labs carrying `deprecated: true`
-  are hidden there, so counting them here would report a total the labs
-  index contradicts.
+  Keep homepage counts aligned with the public catalogues: omit deprecated
+  labs and all unlisted items, but retain listed deprecated events with a badge.
 {%- endcomment -%}
-{% assign all_labs = site.labs | where_exp: "lab", "lab.deprecated != true" | sort: "order" %}
+{% assign all_labs = site.labs | where_exp: "lab", "lab.deprecated != true and lab.unlisted != true" | sort: "order" %}
 {% assign total_duration = 0 %}
 {% for lab in all_labs %}{% assign total_duration = total_duration | plus: lab.duration %}{% endfor %}
 {% assign total_hours = total_duration | divided_by: 60.0 | round: 1 %}
 {% assign levels = all_labs | map: "difficulty" | uniq %}
-{% assign all_events = site.events | sort: "order" %}
-{% assign all_workshops = site.workshops | sort: "order" %}
+{% assign all_events = site.events | where_exp: "event", "event.unlisted != true" | sort: "order" %}
+{% assign all_workshops = site.workshops | where_exp: "ws", "ws.unlisted != true" | sort: "order" %}
 {% assign all_modules = site.modules | sort: "order" %}
 
 <div class="home-hero">
@@ -237,6 +236,8 @@ header:
     <h3><a href="{{ event.url | relative_url }}">{{ event.title }}</a></h3>
     <div class="journey-card-desc">{{ event.description | truncate: 120 }}</div>
     <div class="journey-card-meta">
+      {% if event.deprecated %}<span class="journey-pill ws-idx-pill-deprecated">{{ event.deprecated_label | default: "Deprecated" }}</span>{% endif %}
+      {% if event.latest and event.deprecated != true %}<span class="journey-pill ws-idx-pill-latest">LATEST</span>{% endif %}
       <span class="journey-pill">{{ event.labs.size }} labs</span>
       {% if event.syndicated %}{% include syndicated-pill.html source=event.source %}{% endif %}
     </div>
@@ -254,6 +255,8 @@ header:
 <h3><a href="{{ ws.url | relative_url }}">{{ ws.title }}</a></h3>
 <div class="journey-card-desc">{{ ws.description | truncate: 120 }}</div>
 <div class="journey-card-meta">
+{% if ws.deprecated %}<span class="journey-pill ws-idx-pill-deprecated">{{ ws.deprecated_label | default: "Deprecated" }}</span>{% endif %}
+{% if ws.latest and ws.deprecated != true %}<span class="journey-pill ws-idx-pill-latest">LATEST</span>{% endif %}
 <span class="journey-pill">{{ ws.labs.size }} labs</span>
 {% if ws.syndicated %}{% include syndicated-pill.html source=ws.source %}{% endif %}
 </div>

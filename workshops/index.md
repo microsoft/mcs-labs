@@ -143,7 +143,7 @@ classes: wide
 .accent-orange { background: var(--color-journey-orange); }
 </style>
 
-{% assign all_workshops = site.workshops | sort: "order" %}
+{% assign all_workshops = site.workshops | where_exp: "ws", "ws.unlisted != true" | sort: "order" %}
 {% assign accent_colors = "accent-blue,accent-green,accent-purple,accent-orange" | split: "," %}
 {% assign internal_workshops = all_workshops | where_exp: "ws", "ws.external != true" %}
 {% assign external_workshops = all_workshops | where: "external", true %}
@@ -160,6 +160,8 @@ classes: wide
 <div class="ws-card-title"><a href="{{ ws.url | relative_url }}">{{ ws.title }}</a></div>
 <div class="ws-card-desc">{{ ws.description | strip_html | truncate: 160 }}</div>
 <div class="ws-card-meta">
+{% if ws.deprecated %}<span class="ws-idx-pill ws-idx-pill-deprecated">{{ ws.deprecated_label | default: "Deprecated" }}</span>{% endif %}
+{% if ws.latest and ws.deprecated != true %}<span class="ws-idx-pill ws-idx-pill-latest">LATEST</span>{% endif %}
 <span class="ws-idx-pill ws-idx-pill-labs">{{ ws.labs.size }} labs</span>
 </div>
 </li>

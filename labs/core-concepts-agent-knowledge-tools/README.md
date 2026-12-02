@@ -83,6 +83,9 @@ This lab takes you through the complete journey from agent creation to a fully c
 
 ## ✅ Prerequisites
 
+> [!NOTE]
+> If you are completing this lab as part of a CAT-led workshop or bootcamp, you do not need to complete these prerequisites: the CAT team has already prepared them in advance. These prerequisites apply only when completing the lab in a tenant that is not managed by CAT.
+
 * Access to Microsoft Copilot Studio (trial or licensed environment)
 * A document to upload as a knowledge source (PDF, Word, or text file) - or use the [Copilot Studio Licensing Guide (June 2026)](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/bade/documents/products-and-services/en-us/bizapps/Microsoft-Copilot-Studio-Licensing-Guide-June-2026-PUB.pdf)
 * Basic familiarity with web browsers and form filling
@@ -233,8 +236,6 @@ Create a fully configured Copilot Studio agent with clear instructions, suggeste
 
 ---
 
----
-
 ## 🔄 Use Case #2: Enhance Agent Intelligence with Knowledge Sources
 
 Upload custom documents and content to transform your agent from a generic assistant into a domain-specific expert.
@@ -376,8 +377,6 @@ The Use information from the web setting is available on the Generative AI setti
 * What documents exist in your organization that would make valuable knowledge sources?
 * How could you organize multiple knowledge sources for optimal agent performance?
 * What questions would your users ask that could be answered from your documents?
-
----
 
 ---
 
@@ -559,8 +558,6 @@ Create and configure two tools that extend your agent's capabilities beyond simp
 * What external services or APIs would enhance your agent's capabilities?
 * What specialized analysis or processing would help your users?
 * How would you describe tool inputs to ensure the agent collects the right information?
-
----
 
 ---
 

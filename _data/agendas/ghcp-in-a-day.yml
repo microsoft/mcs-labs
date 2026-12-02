@@ -1,0 +1,115 @@
+event_id: ghcp-in-a-day
+
+# This workshop combines dedicated module pages with shared modules and labs.
+schedule:
+  - type: session
+    title: "Welcome & Intro"
+    time: "09:00"
+    duration: 30
+
+  - type: session
+    title: "Intro to Hands-On Labs"
+    time: "09:30"
+    duration: 15
+
+  - type: module
+    slug: ghcp-in-a-day-when-to-use-what
+    label: "Module 1"
+    title: "When to Use What?"
+    description: "An overview of the available agent stacks and harnesses, and when to use each one."
+    slides: "/presentations/ghcp-in-a-day/Module%201%20-%20When%20to%20Use%20What.pptx"
+    time: "09:45"
+    duration: 15
+
+  - type: break
+    title: "Coffee break"
+    time: "10:00"
+    duration: 15
+
+  - type: module
+    slug: ghcp-in-a-day-cowork
+    label: "Module 2"
+    title: "Cowork (+ skills, + plugins)"
+    slides: "/presentations/ghcp-in-a-day/Module%202%20-%20Cowork%20-%20skills%20%26%20plugins.pptx"
+    time: "10:15"
+    duration: 15
+
+  - type: lab
+    slug: cowork-plugins-hands-on
+    label: "Lab 1"
+    title: "Cowork + Plugins Hands-On Lab"
+    time: "10:30"
+    duration: 30
+
+  - type: module
+    slug: ghcp-in-a-day-github-copilot-harness
+    label: "Module 3"
+    title: "GitHub Copilot UI, Orchestration and Harnesses"
+    slides: "/presentations/ghcp-in-a-day/Module%203%20-%20GHCP%20UI%2C%20Orchestration%2C%20Harnesses.pptx"
+    time: "11:00"
+    duration: 15
+    # Don't auto-attach the companion lab here: its default duration (60) would override
+    # the 45-minute slot set on the explicit Lab 2 row below in the hero stats.
+    lab: false
+
+  - type: lab
+    slug: mcs-github-harness
+    label: "Lab 2"
+    title: "GitHub Copilot Harness - Component Model"
+    time: "11:15"
+    duration: 45
+
+  - type: break
+    title: "Lunch break"
+    time: "12:00"
+    duration: 60
+
+  - type: module
+    slug: workflows
+    label: "Module 4"
+    title: "Workflows"
+    slides: "/presentations/ghcp-in-a-day/Module%204%20-%20Workflows.pptx"
+    time: "13:00"
+    duration: 15
+
+  - type: lab
+    slug: mcs-workflows
+    label: "Lab 3"
+    title: "Workflows"
+    time: "13:15"
+    duration: 45
+
+  - type: module
+    slug: instructions-skills-runtime-and-sandbox
+    label: "Module 5"
+    title: "Deep Dive: Instructions, Skills, Runtime and Sandbox"
+    slides: "/presentations/ghcp-in-a-day/Module%205%20-%20Deep%20Dive%20-%20Instructions%2C%20Skills%2C%20Runtime%20%26%20Sandbox.pptx"
+    time: "14:00"
+    duration: 15
+
+  - type: lab
+    slug: mcs-skills-authoring
+    label: "Lab 4"
+    title: "Instructions and Skills Authoring"
+    time: "14:15"
+    duration: 30
+
+  - type: module
+    slug: metadata-and-hooks-deep-dive
+    label: "Module 6"
+    title: "Deep Dive: Knowledge and Tools"
+    slides: "/presentations/ghcp-in-a-day/Module%206%20-%20Deep%20Dive%20-%20Knowledge%20%26%20Tools.pptx"
+    time: "14:45"
+    duration: 15
+
+  - type: lab
+    slug: mcs-hooks
+    label: "Lab 5"
+    title: "Hooks and Knowledge: Travel Policy Agent"
+    time: "15:00"
+    duration: 30
+
+  - type: session
+    title: "Q&A"
+    time: "15:30"
+    duration: 30

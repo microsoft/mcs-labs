@@ -80,6 +80,24 @@ function relativizeImages(markdown, ownBaseUrl, collection, slug) {
     const absPrefix = `${ownBaseUrl}/${collection}/${slug}/${dir}/`;
     out = out.split(absPrefix).join(`${dir}/`);
   }
+  // Restore shared sibling assets when consuming our own feed; partner URLs
+  // stay absolute so they continue to resolve against the publishing site.
+  const collectionPrefix = `${ownBaseUrl}/${collection}/`;
+  const siblingPath = (url) => {
+    if (!url.startsWith(collectionPrefix)) return null;
+    const relative = url.slice(collectionPrefix.length);
+    return /^[A-Za-z0-9_-]+\/(?:images|assets)\//.test(relative) ? `../${relative}` : null;
+  };
+  out = out.replace(/(\]\(|\bsrc=["'])(https?:\/\/[^"'()\s]+)/g, (match, lead, url) => {
+    const relative = siblingPath(url);
+    return relative ? `${lead}${relative}` : match;
+  });
+  // srcset lists several candidates; the producer absolutizes each one.
+  out = out.replace(/\bsrcset=(["'])([^"']*)\1/g, (_m, quote, value) =>
+    `srcset=${quote}${value.replace(/(^\s*|,\s*)(https?:\/\/[^\s,]+)/g, (match, lead, url) => {
+      const relative = siblingPath(url);
+      return relative ? `${lead}${relative}` : match;
+    })}${quote}`);
   return out;
 }
 
@@ -93,7 +111,11 @@ module.exports.renderFrontMatter = renderFrontMatter;
 
 function materializeDoc(item, ownBaseUrl) {
   const body = relativizeImages(item.content_markdown, ownBaseUrl, item.collection, item.slug);
-  return `${renderFrontMatter(item.metadata)}\n${body}`;
+  const metadata = { ...(item.metadata || {}) };
+  if (['labs', 'modules'].includes(item.collection) && item.last_modified && !metadata.content_last_updated) {
+    metadata.content_last_updated = item.last_modified;
+  }
+  return `${renderFrontMatter(metadata)}\n${body}`;
 }
 module.exports.materializeDoc = materializeDoc;
 

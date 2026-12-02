@@ -1,0 +1,199 @@
+{%- comment -%}
+  Opt-in only. Content is rendered on the server so prompts, help, screenshots
+  and navigation still work without JavaScript. Nested front matter travels
+  with the feed; the Markdown body remains the portable, readable lab copy.
+{%- endcomment -%}
+{% include event-nav/manifest.html %}
+{% include event-nav/rail.html %}
+{%- comment -%}Includes share Liquid variables; the manifest assigns its own lab.{%- endcomment -%}
+{% assign lab = page.mission_lab %}
+{% assign core_missions = lab.missions | where_exp: "mission", "mission.optional != true" %}
+{% assign optional_missions = lab.missions | where: "optional", true %}
+{% if lab.missions.last.optional %}{% assign homework_boundary = core_missions.last.id %}{% endif %}
+
+{% if lab.missions.size > 0 %}
+<div id="lab-v2-root" class="lab-v2-embedded" data-lab-id="{{ page.slug | escape }}">
+  <a class="skip-link" href="#lab-main">Skip to lab content</a>
+  <header class="lab-header">
+    <div class="wrap hdr">
+      <a class="brand" href="#lab-main">Your guided lab</a>
+      <a class="hdr-progress" href="#lab-route" data-progress aria-label="0 of {{ core_missions.size }} core exercises complete">
+        <span class="progress-track" aria-hidden="true">{% for mission in core_missions %}<span data-progress-segment="{{ mission.id | escape }}"></span>{% endfor %}</span>
+        <span class="progress-label">0 / {{ core_missions.size }} core complete</span>
+      </a>
+      <button class="tool" type="button" data-action="reset" hidden>Reset progress</button>
+    </div>
+  </header>
+  {%- comment -%} The surrounding site already owns the main landmark. {%- endcomment %}
+  <div id="lab-main" tabindex="-1">
+    <section class="wrap hero" aria-labelledby="lab-title">
+      <div>
+        <h1 id="lab-title">{{ page.title | escape }}</h1>
+        <p class="tagline">{{ lab.headline | escape }} <em>{{ lab.headline_emphasis | escape }}</em></p>
+        <p class="promise">{{ lab.promise | escape }}</p>
+        <ul class="facts">
+          <li>{{ page.duration }}-minute core</li>
+          <li>{{ core_missions.size }} guided exercises{% if optional_missions.size > 0 %} + {{ optional_missions.size }} for optional homework{% endif %}</li>
+          <li>Real training data</li>
+        </ul>
+        <p id="event-lab-note" hidden></p>
+        <p class="print-only print-stamp" data-print-stamp></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#lab-ready">Start the lab <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <figure class="hero-proof">
+        <a href="{{ lab.hero_image.src | relative_url }}" target="_blank" rel="noopener">
+          {% comment %}Match the step screenshots: open this image alone, not the theme's page-wide gallery.{% endcomment %}
+          <picture><img src="{{ lab.hero_image.src | relative_url }}" alt="{{ lab.hero_image.alt | escape }}" width="{{ lab.hero_image.width }}" height="{{ lab.hero_image.height }}" fetchpriority="high"></picture>
+          <span class="image-link">View full-size screenshot <span aria-hidden="true">&nearr;</span></span>
+        </a>
+        <figcaption>{{ lab.hero_image.caption | escape }}</figcaption>
+      </figure>
+    </section>
+
+    <nav id="lab-route" class="wrap route" aria-label="Lab exercises">
+      {% include lab-missions-outline.html variant="route" %}
+    </nav>
+
+    <div class="wrap lab-layout">
+      <nav class="lab-rail" aria-label="Your place in the lab">
+        <a href="#lab-ready">Before you start</a>
+        {% include lab-missions-outline.html variant="rail" %}
+        <a href="#lab-finish">Take it with you</a>
+      </nav>
+      <div class="lab-content">
+        <section id="lab-ready" class="ready" aria-labelledby="ready-title">
+          <h2 id="ready-title">Your next {{ page.duration }} minutes</h2>
+          <div class="lead">{{ lab.scenario | markdownify }}</div>
+          {% if lab.self_setup %}
+          <p class="lab-setup-note">At a proctor-led event with a provided, pre-provisioned account? <strong>You're ready to start.</strong></p>
+          <details class="lab-setup">
+            <summary>Using your own tenant? View setup requirements</summary>
+            <div>{{ lab.self_setup | markdownify }}</div>
+          </details>
+          {% endif %}
+          <ul class="ready-list">{% for item in lab.prerequisites %}<li><label class="step-check"><input type="checkbox" data-progress-id="ready-{{ forloop.index }}"><span>{{ item | markdownify | remove: '<p>' | remove: '</p>' }}</span></label></li>{% endfor %}</ul>
+          <p class="pacing">{{ lab.pacing | escape }}</p>
+          {% if lab.validation %}
+          <details class="lab-validation"><summary>What was tested</summary><div>{{ lab.validation | markdownify }}</div></details>
+          {% endif %}
+          <p class="saving-note" data-saving-note="This browser can't store your progress, so checkmarks, quiz answers and notes last for this visit only. Download a PDF at the end to keep them.">Checkmarks, quiz answers and your notes are saved only in this browser's local storage. Nothing is sent to the lab site. To keep them, <strong>download a PDF</strong> at the end.</p>
+        </section>
+
+        {% for mission in lab.missions %}
+        {% assign mission_index = forloop.index %}
+        <section class="mission" id="{{ mission.id | escape }}" data-mission="{{ mission.id | escape }}" data-optional="{{ mission.optional | default: false }}" aria-labelledby="{{ mission.id | escape }}-title">
+          <header class="mission-heading">
+            <span class="mission-number" aria-hidden="true">{{ mission_index }}</span>
+            <div><h2 id="{{ mission.id | escape }}-title">{% if mission.optional %}<span class="homework-label">Homework (optional)</span> {% endif %}{{ mission.title | escape }}</h2><p class="mission-meta">{{ mission.minutes }} minutes <span aria-hidden="true">&middot;</span> {{ mission.tool | escape }}</p></div>
+          </header>
+          <p class="brief">{{ mission.brief | escape }}</p>
+          <p class="outcome"><strong>Your finish line</strong> {{ mission.outcome | escape }}</p>
+          <ol class="mission-steps">
+            {% for step in mission.steps %}
+            {% assign step_id = mission.id | append: '-' | append: forloop.index %}
+            {% assign step_id = step.id | default: step_id %}
+            <li class="mission-step">
+              <h3><label class="step-check"><input type="checkbox" data-progress-id="{{ step_id | escape }}"><span>{{ step.title | escape }}</span></label></h3>
+              <div class="step-content">
+                {{ step.instruction | markdownify }}
+                {% if step.prompt %}
+                <div class="prompt">
+                  <div class="prompt-heading"><span>{{ step.prompt_label | default: 'Copy into Copilot' | escape }}</span><button type="button" class="chip-btn" data-copy="{{ step_id | escape }}-prompt" aria-label="Copy prompt: {{ step.title | escape }}" hidden>Copy prompt</button></div>
+                  <pre id="{{ step_id | escape }}-prompt" data-prompt><code>{{ step.prompt | escape }}</code></pre>
+                </div>
+                {% endif %}
+                {% if step.help %}
+                {%- comment -%} Closed by default: the instruction carries the step; help is the exact click path for learners who need it. {%- endcomment %}
+                <details class="step-help"><summary>Click-by-click help</summary><div>{{ step.help | markdownify }}</div></details>
+                {% endif %}
+                {% if step.screenshot %}{% include lab-missions-screenshot.html image=step.screenshot %}{% endif %}
+                {% if step.notice %}<div class="notice"><strong>Notice this</strong> {{ step.notice | markdownify }}</div>{% endif %}
+              </div>
+            </li>
+            {% endfor %}
+          </ol>
+          <details class="aha">
+            <summary><span>{{ mission.reveal.title | escape }}</span><small>Pause and reveal the idea</small></summary>
+            <div class="aha-content"><p class="aha-line">{{ mission.reveal.line | escape }}</p>{{ mission.reveal.explanation | markdownify }}<ol class="flow">{% for node in mission.reveal.flow %}<li>{{ node | escape }}</li>{% endfor %}</ol></div>
+          </details>
+          {% if mission.check %}
+          <fieldset class="knowledge-check" data-quiz="{{ mission.id | escape }}">
+            <legend>Quick check</legend>
+            <p class="question">{{ mission.check.question | escape }}</p>
+            {% for option in mission.check.options %}
+            <label class="quiz-option"><input type="radio" name="{{ mission.id | escape }}-check" value="{{ forloop.index0 }}" data-correct="{{ option.correct | default: false }}"><span>{{ option.text | escape }}</span></label>
+            <p class="quiz-feedback" data-feedback="{{ forloop.index0 }}" hidden><strong>{% if option.correct %}Exactly.{% else %}Not quite.{% endif %}</strong> {{ option.feedback | escape }}</p>
+            {% endfor %}
+            <noscript><details><summary>Reveal the answer</summary>{% for option in mission.check.options %}{% if option.correct %}<p>{{ option.text | escape }} {{ option.feedback | escape }}</p>{% endif %}{% endfor %}</details></noscript>
+            <p class="sr-only" data-quiz-announcement role="status"></p>
+          </fieldset>
+          {% endif %}
+          {% if mission.stuck %}
+          <details class="stuck"><summary>Something not matching?</summary><dl>{% for item in mission.stuck %}<dt>{{ item.problem | escape }}</dt><dd>{{ item.solution | markdownify }}</dd>{% endfor %}</dl></details>
+          {% endif %}
+          {% if mission.result_check and mission.result_check != empty %}
+          {%- comment -%} Keep evidence guidance outside the actions: it also belongs in the learner's PDF. {%- endcomment %}
+          <p class="result-check"><strong>Check your result</strong> {{ mission.result_check | escape }}</p>
+          {% endif %}
+          <footer class="mission-actions">
+            <button type="button" class="btn{% unless mission.id == homework_boundary %} btn-primary{% endunless %}" data-complete="{{ mission.id | escape }}" aria-pressed="false" hidden>Mark exercise complete</button>
+            {% assign next_mission = lab.missions[forloop.index] %}
+            {% if mission.id == homework_boundary %}
+              <section class="homework-stop" id="lab-homework-stop" aria-labelledby="lab-stop-title">
+                <h3 id="lab-stop-title">Stop here — this is the end of the main lab.</h3>
+                <p>Everything below is optional homework. You can come back to it later.</p>
+                <a class="btn btn-primary" href="#lab-finish">Finish lab</a>
+                <a class="btn btn-ghost" href="#{{ next_mission.id | escape }}">Explore homework <span aria-hidden="true">&rarr;</span></a>
+              </section>
+            {% elsif next_mission %}
+              {% if next_mission.optional %}
+                {% assign remaining_missions = lab.missions | slice: forloop.index, lab.missions.size %}
+                {% assign remaining_core = remaining_missions | where_exp: "item", "item.optional != true" %}
+                {% if remaining_core.size > 0 %}
+                  <a class="btn btn-ghost" href="#{{ remaining_core.first.id | escape }}">Skip optional exercises: {{ remaining_core.first.verb | escape }} <span aria-hidden="true">&rarr;</span></a>
+                {% endif %}
+              {% endif %}
+              <a class="btn btn-ghost" href="#{{ next_mission.id | escape }}">Next: {{ next_mission.verb | escape }}{% if next_mission.optional %} (optional homework){% endif %} <span aria-hidden="true">&rarr;</span></a>
+            {% else %}<a class="btn btn-ghost" href="#lab-finish">Take it with you <span aria-hidden="true">&rarr;</span></a>{% endif %}
+          </footer>
+        </section>
+        {% endfor %}
+
+        <section class="finale" id="lab-finish" aria-labelledby="finish-title">
+          <h2 id="finish-title">{{ lab.finish.title | escape }}</h2>
+          <p class="brief">{{ lab.finish.message | escape }}</p>
+          {% if optional_missions.size > 0 %}<p><strong>Homework (optional):</strong> {% for mission in optional_missions %}<a href="#{{ mission.id | escape }}">{{ mission.title | escape }}</a> ({{ mission.minutes }} minutes){% unless forloop.last %}, {% endunless %}{% endfor %}.</p>{% endif %}
+          <dl class="takeaways">{% for item in lab.finish.takeaways %}<dt>{{ item.label | escape }}</dt><dd>{{ item.text | escape }}</dd>{% endfor %}</dl>
+          <div class="reflection">
+            <label for="lab-reflection">{{ lab.finish.reflection | escape }}</label>
+            {%- comment -%} Notes never leave the device; say so where people type, not only at the top. {%- endcomment %}
+            <p class="local-only" id="lab-reflection-storage"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 8.5h18M8 21h8M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-saving-note="Not saved. This browser can't store your note, so it disappears when you leave the page. Download a PDF to keep it."><strong>Saved only in this browser.</strong> Your note stays in this browser's local storage on this device. It is not sent to the lab site or your Microsoft account, does not follow you to another browser or device, and is erased if you clear browsing data or reset progress. Download a PDF to keep it.</span></p>
+            <textarea id="lab-reflection" rows="3" placeholder="I could delegate..." aria-describedby="lab-reflection-storage"></textarea>
+            <div class="print-only reflection-print" data-reflection-print></div>
+            <div class="keep-copy" data-requires-script hidden>
+              <button class="btn btn-ghost" type="button" data-action="download-pdf" data-pdf-library="{{ '/assets/js/vendor/html2pdf.bundle.min.js' | relative_url }}" aria-describedby="lab-pdf-hint"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 13l3 3 3-3 M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download my lab PDF</button>
+              <p id="lab-pdf-hint">Downloads a copy of your prompts, progress and note to this device. Your note is not sent anywhere.</p>
+            </div>
+          </div>
+          {%- comment -%} The Demo Hub call to action belongs to the Cowork scenario; other missions labs end without it. {%- endcomment %}
+          {% if page.slug == 'cowork-zava-sales' %}
+          <div class="hero-actions"><a class="btn btn-primary" href="https://aka.ms/CoworkDemoHub" target="_blank" rel="noopener">Explore the Cowork Demo Hub <span aria-hidden="true">&nearr;</span></a></div>
+          {% endif %}
+          {% if lab.finish.cleanup %}<div class="notice"><strong>Before you leave</strong>{{ lab.finish.cleanup | markdownify }}</div>{% endif %}
+          <details class="sources"><summary>Product guidance and further reading</summary><ul>{% for source in lab.sources %}<li><a href="{{ source.url | escape }}" target="_blank" rel="noopener">{{ source.title | escape }}</a></li>{% endfor %}</ul><p>Product UI and available capabilities can vary by tenant. Screenshots show the training experience, not a promise of identical generated output.</p></details>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div class="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="{{ '/assets/js/lab-missions.js' | relative_url }}" defer></script>
+{% else %}
+{{ content }}
+{% endif %}
+
+{% include event-nav/nav-pair.html %}
+{% include event-nav/script.html %}
+{% include back-to-top.html %}

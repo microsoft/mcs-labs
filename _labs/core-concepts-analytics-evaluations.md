@@ -99,6 +99,9 @@ This lab teaches you how to use both analytics and the Agent Evaluation feature 
 
 ## Prerequisites
 
+> [!NOTE]
+> If you are completing this lab as part of a CAT-led workshop or bootcamp, you do not need to complete these prerequisites: the CAT team has already prepared them in advance. These prerequisites apply only when completing the lab in a tenant that is not managed by CAT.
+
 * Completed [Build Intelligent Agents with Knowledge Sources, Tools, and Topics]({% link _labs/core-concepts-agent-knowledge-tools.md %}) and [Master Variables, Multi-Agent Architectures, and Channel Deployment]({% link _labs/core-concepts-variables-agents-channels.md %}) labs - you need a deployed agent with conversation history for meaningful analytics
 * Access to Microsoft Copilot Studio with analytics and evaluation permissions
 * An agent that has been **published** and used through a **deployed channel** (e.g., Microsoft Teams or another Copilot Studio channel) — only those conversations contribute to analytics data
@@ -161,7 +164,7 @@ Access and interpret agent analytics to measure performance and identify optimiz
 ### Step-by-step instructions
 
 > [!IMPORTANT]
-> **Your analytics dashboard will be empty until the agent is published.** Before any analytics sections render, your agent must be **published** (see the prerequisite at the top of this lab). Until publish, the Analytics page shows a *"Publish your agent to track performance"* empty-state panel with a single **Publish** button — none of the dashboard sections described below will be visible. Once published and receiving conversations through a deployed channel, analytics data still takes 24–48 hours to populate. There is currently no way to pre-provision or simulate analytics data in the platform — the Product Group is working on a way to visualize what populated analytics would look like for lab scenarios. For now, skim the descriptions below to know what to expect once data flows.
+> **Your analytics dashboard will be empty until the agent is published.** Before any analytics sections render, your agent must be **published** (see the prerequisite at the top of this lab). Until publish, the Analytics page shows a *"Publish your agent to track performance"* empty-state panel with a single **Publish** button — none of the dashboard sections described below will be visible. Once published and receiving conversations through a deployed channel, analytics data still takes 24–48 hours to populate. For now, skim the descriptions below to know what to expect once data flows.
 
 #### Navigate to Analytics
 
@@ -296,8 +299,6 @@ Access and interpret agent analytics to measure performance and identify optimiz
 * What satisfaction score would indicate success for your agent?
 * How often should you review analytics based on your conversation volume?
 * What metrics would you share with leadership to demonstrate agent value?
-
----
 
 ---
 
@@ -479,8 +480,6 @@ Create evaluation test sets using four different methods and understand how each
 * What are the 10 most important questions your agent must answer correctly?
 * Which creation method would you use for ongoing regression testing?
 * How would you organize test sets for different agent capabilities?
-
----
 
 ---
 

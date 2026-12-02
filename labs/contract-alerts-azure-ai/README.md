@@ -123,6 +123,9 @@ Imagine a **sales operations team** that handles dozens of new contracts and cli
 
 ## ✅ Prerequisites
 
+> [!NOTE]
+> If you are completing this lab as part of a CAT-led workshop or bootcamp, you do not need to complete these prerequisites: the CAT team has already prepared them in advance. These prerequisites apply only when completing the lab in a tenant that is not managed by CAT.
+
 - **Access to Microsoft Copilot Studio**, with permissions to create, edit, and publish agents and agent flows.
 - Contoso Agent created in **Lab 1** (or equivalent Copilot Studio agent).
 - **Microsoft Teams account** to test Copilot notifications and interactions.
@@ -406,8 +409,7 @@ By the end of this module, your copilot will be able to **search**, **understand
 - **Description:**
 
      ```
-     This knowledge source provides access to customer contract agreements. Each 
-     contract file follows the format: Customer Contract Agreement - [Customer Name].docx 
+     This knowledge source provides access to customer contract agreements. Each contract file follows the format: Customer Contract Agreement - [Customer Name].docx
      
      Each contract contains essential details, including: 
      • Scope of Services: Defines the services provided  

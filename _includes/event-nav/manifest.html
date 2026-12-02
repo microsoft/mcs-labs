@@ -11,18 +11,49 @@
   Lab rows are enriched with the lab's title, URL, difficulty, and
   duration from site.labs so the IIFE can render the rail without
   additional lookups.
+
+  Unlisted (preview) events are emitted only on unlisted pages and on the
+  pages they list, so a preview can reuse advertised labs for side-by-side
+  comparison without the preview leaking into any other page's manifest.
 {%- endcomment -%}
 <script type="application/json" id="mcs-events-manifest">
 [
 {%- assign all_deliveries = site.events | concat: site.workshops -%}
+{%- if page.collection == "modules" -%}
+  {%- assign page_item_type = "module" -%}
+{%- else -%}
+  {%- assign page_item_type = "lab" -%}
+{%- endif -%}
 {%- assign event_sep = "" -%}
 {%- for event in all_deliveries -%}
+{%- assign include_event = true -%}
+{%- if event.unlisted == true and page.unlisted != true -%}
+  {%- assign include_event = false -%}
+  {%- assign member_agenda = site.data.agendas[event.event_id] -%}
+  {%- if member_agenda and member_agenda.schedule -%}
+    {%- for row in member_agenda.schedule -%}
+      {%- if row.slug and row.slug == page.slug and row.type == page_item_type -%}
+        {%- assign include_event = true -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- elsif page_item_type == "lab" -%}
+    {%- for entry in event.labs -%}
+      {%- if entry.slug and entry.slug == page.slug -%}
+        {%- assign include_event = true -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if include_event -%}
 {{ event_sep }}
   {
     "event_id": {{ event.event_id | jsonify }},
     "title": {{ event.title | jsonify }},
     "url": {{ event.url | relative_url | jsonify }},
     "kind": {% if event.collection == "workshops" %}"workshop"{% else %}"event"{% endif %},
+    {%- if event.unlisted == true %}
+    "unlisted": true,
+    {%- endif %}
     "schedule": [
       {%- assign agenda = site.data.agendas[event.event_id] -%}
       {%- assign item_sep = "" -%}
@@ -39,6 +70,9 @@
                 "label": {{ item.label | default: "" | jsonify }},
                 "url": {{ lab.url | relative_url | jsonify }},
                 "title": {{ display_title | jsonify }},
+                {%- if item.description %}
+                "description": {{ item.description | strip_html | jsonify }},
+                {%- endif %}
                 "difficulty": {{ lab.difficulty | default: 0 | jsonify }},
                 "duration": {{ item.duration | default: lab.duration | default: 0 }}
                 {%- if item.time %}, "time": {{ item.time | jsonify }}{% endif -%}
@@ -59,6 +93,36 @@
                 "difficulty": {{ mod.difficulty | default: 0 | jsonify }},
                 "duration": {{ item.duration | default: mod.duration | default: 0 }}
                 {%- if item.time %}, "time": {{ item.time | jsonify }}{% endif -%}
+                {%- comment -%}
+                  Companion cards are independent of lab:false, which suppresses
+                  automatic agenda/count entries, not the module's lab link.
+                {%- endcomment -%}
+                {%- if item.companion_lab == false -%}
+                  , "companion_lab": false
+                {%- else -%}
+                  {%- assign companion_slug = item.companion_lab | default: mod.lab -%}
+                  {%- assign companion = site.labs | where: "slug", companion_slug | first -%}
+                  {%- if companion -%}
+                    {%- assign companion_duration = companion.duration -%}
+                    {%- assign companion_desc = companion.description -%}
+                    {%- for companion_row in agenda.schedule -%}
+                      {%- if companion_row.type == "lab" and companion_row.slug == companion_slug -%}
+                        {%- assign companion_duration = companion_row.duration | default: companion.duration -%}
+                        {%- assign companion_desc = companion_row.description | default: companion.description -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                    , "companion_lab": {
+                      "slug": {{ companion.slug | jsonify }},
+                      "url": {{ companion.url | relative_url | jsonify }},
+                      "title": {{ companion.title | jsonify }},
+                      "description": {{ companion_desc | default: "" | strip_html | truncate: 180 | jsonify }},
+                      "difficulty": {{ companion.difficulty | default: 0 | jsonify }},
+                      "duration": {{ companion_duration | default: 0 | jsonify }}
+                    }
+                  {%- elsif item.companion_lab -%}
+                    , "companion_lab": null
+                  {%- endif -%}
+                {%- endif -%}
                 {%- comment -%}
                   An agenda row may point a module at a different deck than its own
                   front matter (V3 reuses the Workflows and Multi-Agent modules with
@@ -113,8 +177,16 @@
     ]
   }
 {%- assign event_sep = "," -%}
+{%- endif -%}
 {%- endfor -%}
 ]
+</script>
+<script type="application/json" id="mcs-event-aliases">
+{%- if site.data.event-aliases -%}
+{{ site.data.event-aliases | jsonify }}
+{%- else -%}
+{}
+{%- endif -%}
 </script>
 <script type="application/json" id="mcs-lab-context">
 {

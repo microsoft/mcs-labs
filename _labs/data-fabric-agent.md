@@ -92,6 +92,9 @@ By mastering the techniques in this lab, you'll enable your organization to buil
 
 ## Prerequisites
 
+> [!NOTE]
+> If you are completing this lab as part of a CAT-led workshop or bootcamp, you do not need to complete these prerequisites: the CAT team has already prepared them in advance. These prerequisites apply only when completing the lab in a tenant that is not managed by CAT.
+
 - Access to Microsoft Copilot Studio with available message packs
 - A Fabric capacity (any tier) with access to the "Workshop Demo Workspace"
 - Basic familiarity with Microsoft Fabric workspaces and Copilot Studio
@@ -341,8 +344,6 @@ Create and configure a Fabric Data Agent that can intelligently query the e-comm
 
 ---
 
----
-
 ## Use Case #2: Connecting Fabric Agent to Copilot Studio
 
 Enable intelligent agent collaboration by connecting your Fabric Data Agent to Microsoft Copilot Studio.
@@ -379,9 +380,7 @@ In this section, you'll learn how to create a Copilot Studio agent, establish co
    **Agent Instructions:**
 
    ```
-   You are a research assistant that provides accurate, well-sourced 
-   information. Always cite your sources and include a confidence score 
-   for each response.
+   You are a research assistant that provides accurate, well-sourced information. Always cite your sources and include a confidence score for each response.
 
    Citation Requirements:
    Include a "Sources" section at the end of every response
@@ -398,8 +397,7 @@ In this section, you'll learn how to create a Copilot Studio agent, establish co
    End each response with: "Confidence Score: [X]%"
 
    Scoring guidelines:
-   90-100%: Verified from multiple authoritative sources or 
-            official documentation
+   90-100%: Verified from multiple authoritative sources or official documentation
    70-89%: Retrieved from reliable sources with minor uncertainties
    50-69%: Based on available data but with some limitations or gaps
    Below 50%: Limited data available; user should verify independently

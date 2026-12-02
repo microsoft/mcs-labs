@@ -9,7 +9,7 @@ lab_type: local
 section: core_learning_path
 journeys: ["developer"]
 bootcamp_order: "8"
-description: "Apply Module 9 concepts hands-on: explore how Copilot Studio's generative orchestration engine routes requests, see the impact of Instructions and Descriptions on the planner, use the New Orchestrator's Agentic Reasoning Loop in a new-type agent, and package behavior into a reusable Skill that chains custom MCP servers, knowledge, and weather."
+description: "Apply concepts from Orchestration and Dynamic Chaining Concepts hands-on: explore how Copilot Studio's generative orchestration engine routes requests, see the impact of Instructions and Descriptions on the planner, use the New Orchestrator's Agentic Reasoning Loop in a new-type agent, and package behavior into a reusable Skill that chains custom MCP servers, knowledge, and weather."
 
 ---
 
@@ -17,7 +17,7 @@ description: "Apply Module 9 concepts hands-on: explore how Copilot Studio's gen
 
 # Orchestration with Copilot Studio
 
-Apply Module 9 concepts hands-on: explore how Copilot Studio's generative orchestration engine routes requests, see the impact of Instructions and Descriptions on the planner, and use the New Orchestrator's Agentic Reasoning Loop in a new-type agent.
+Apply concepts from **Orchestration and Dynamic Chaining Concepts** hands-on: explore how Copilot Studio's generative orchestration engine routes requests, see the impact of Instructions and Descriptions on the planner, and use the New Orchestrator's Agentic Reasoning Loop in a new-type agent.
 
 ---
 
@@ -56,13 +56,13 @@ Apply Module 9 concepts hands-on: explore how Copilot Studio's generative orches
 - "I don't know how Instructions vs Descriptions affect routing"
 - "What does the New Orchestrator (Agentic Reasoning Loop) actually change?"
 
-**Pairs with:** Module 9 — Orchestration and Dynamic Chaining Concepts (the 45-minute session immediately preceding this lab).
+**Pairs with:** Orchestration and Dynamic Chaining Concepts.
 
 ---
 
 ## Introduction
 
-Welcome to the Copilot Studio Orchestration lab. This is the hands-on companion to **Module 9 — Orchestration and Dynamic Chaining Concepts**.
+Welcome to the Copilot Studio Orchestration lab. This is the hands-on companion to **Orchestration and Dynamic Chaining Concepts**.
 
 You'll start by ensuring a sample connected agent is configured and working in your environment, then walk through changing Instructions and Descriptions to see how the planner's choices shift, and finally build a new-type agent whose **New Orchestrator** (Agentic Reasoning Loop) completes multi-step tasks end to end.
 
@@ -96,6 +96,9 @@ You'll start by ensuring a sample connected agent is configured and working in y
 ---
 
 ## Prerequisites
+
+> [!NOTE]
+> If you are completing this lab as part of a CAT-led workshop or bootcamp, you do not need to complete these prerequisites: the CAT team has already prepared them in advance. These prerequisites apply only when completing the lab in a tenant that is not managed by CAT.
 
 - Access to Microsoft Copilot Studio
 - A Power Platform environment where you can edit Dataverse table views and toggle environment settings (System Administrator or System Customizer)
@@ -343,8 +346,6 @@ Confirm the environment is ready and the sample connected agent is published.
 
 * If Dataverse search returns no results, verify the Quick Find views have the correct columns added and the view is saved and published.
 * If the agent can't find account data, check that Dataverse Search is enabled in the Power Platform admin center for your environment.
-
----
 
 ---
 
@@ -617,8 +618,6 @@ Open the **Account Data Lookup Agent** in Copilot Studio and walk through each o
 * If the planner picks the wrong child agent, the **child's Description** is usually the place to fix it.
 * If a tool gets called with the wrong argument, it's almost always an **input Description** issue, not the user's wording.
 * If the planner re-searches when it should have used context, your tool descriptions may be unclear about which inputs are required vs. optional.
-
----
 
 ---
 

@@ -90,6 +90,9 @@ This lab teaches you to implement professional testing practices that ensure you
 
 ## Prerequisites
 
+> [!NOTE]
+> If you are completing this lab as part of a CAT-led workshop or bootcamp, you do not need to complete these prerequisites: the CAT team has already prepared them in advance. These prerequisites apply only when completing the lab in a tenant that is not managed by CAT.
+
 * Access to a Microsoft Copilot Studio environment with agent creation permissions.
 * Access to the Power CAT Copilot Studio Kit (installed from AppSource or GitHub).
 
@@ -214,8 +217,6 @@ Configure a Copilot Studio agent for external access and integrate it with the P
 
 ---
 
----
-
 ## Use Case #2: Execute and Analyze Test Results
 
 Run your configured tests and interpret the results to optimize agent performance and ensure quality.
@@ -290,8 +291,6 @@ In this section, you'll learn how to execute test runs, analyze detailed results
 * Set up a regular testing schedule that aligns with your agent development and deployment cycles
 * Create test scenarios that reflect your actual user conversations and business requirements
 * Establish key performance indicators (KPIs) based on test results that align with your business goals
-
----
 
 ---
 

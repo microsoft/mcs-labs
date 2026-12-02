@@ -102,6 +102,9 @@ The progressive approach ensures you understand core concepts before adding comp
 
 ## Prerequisites
 
+> [!NOTE]
+> If you are completing this lab as part of a CAT-led workshop or bootcamp, you do not need to complete these prerequisites: the CAT team has already prepared them in advance. These prerequisites apply only when completing the lab in a tenant that is not managed by CAT.
+
 - Access to Microsoft 365 Copilot or Copilot Chat
 - Ability to create and configure Copilot agents
 - Access to a SharePoint site with sample sales data (for Use Case #2)
@@ -703,7 +706,7 @@ Use the Analyst agent to perform a detailed ROI analysis with NPV, IRR, and disc
 
 #### Explore follow-up analysis (optional)
 
-6. If time permits, try one or both of these follow-up prompts to explore Analyst's capabilities further:
+6. Try one or both of these follow-up prompts to explore Analyst's capabilities further:
 
 ```text
 Now create a chart showing NPV vs. Investment Cost for all 10 recommendations, with bubble size representing IRR.

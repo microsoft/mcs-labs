@@ -102,6 +102,9 @@ This lab teaches you how to architect sophisticated agent solutions that scale w
 
 ## Prerequisites
 
+> [!NOTE]
+> If you are completing this lab as part of a CAT-led workshop or bootcamp, you do not need to complete these prerequisites: the CAT team has already prepared them in advance. These prerequisites apply only when completing the lab in a tenant that is not managed by CAT.
+
 * Completed [Build Intelligent Agents with Knowledge Sources, Tools, and Topics]({% link _labs/core-concepts-agent-knowledge-tools.md %}) lab - specifically the mailing list topic from Use Case #4, which is the foundation for the variables exercise
 * Access to Microsoft Copilot Studio with tool and channel configuration permissions
 * Access to Microsoft Teams (for Teams channel testing)
@@ -291,8 +294,6 @@ Understand variable types, properties, scope, and behavior by exploring the exis
 
 ---
 
----
-
 ## Use Case #2: Create and Orchestrate Child Agents
 
 Build specialized child agents with focused knowledge and instructions to create modular, scalable agent architectures.
@@ -462,8 +463,6 @@ Create a specialized child agent and configure the parent agent to orchestrate c
 * What specialized domains in your organization would benefit from dedicated child agents?
 * How would you organize knowledge across parent and child agents for optimal performance?
 * What orchestration rules would you write to ensure proper routing in a multi-agent system?
-
----
 
 ---
 

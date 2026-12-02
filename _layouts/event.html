@@ -302,6 +302,7 @@ layout: single
 {%- assign module_count = 0 -%}
 {%- assign levels_list = "" -%}
 {%- assign lab_slugs = "," -%}
+{%- assign module_slugs = "," -%}
 {%- for item in schedule -%}
   {%- if has_agenda -%}
     {%- if item.type == "lab" -%}
@@ -321,7 +322,12 @@ layout: single
     {%- elsif item.type == "module" -%}
       {%- assign mod = site.modules | where: "slug", item.slug | first -%}
       {%- if mod -%}
-        {%- assign module_count = module_count | plus: 1 -%}
+        {%- comment -%}A split module is one page, but each teaching block contributes its scheduled minutes.{%- endcomment -%}
+        {%- capture mod_key -%},{{ item.slug }},{%- endcapture -%}
+        {%- unless module_slugs contains mod_key -%}
+          {%- assign module_count = module_count | plus: 1 -%}
+          {%- assign module_slugs = module_slugs | append: item.slug | append: "," -%}
+        {%- endunless -%}
         {%- assign mod_dur = item.duration | default: mod.duration -%}
         {%- assign total_duration = total_duration | plus: mod_dur -%}
         {%- comment -%}
@@ -367,9 +373,11 @@ layout: single
     so plainly and points at what replaces it.
   {%- endcomment -%}
   {% if page.deprecated %}
-    {%- assign successor = site.events | where: "event_id", page.superseded_by | first -%}
-    <p style="margin:0 0 0.9em;"><span style="display:inline-block; background:#a32020; color:#fff; font-size:0.68em; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:0.3em 0.7em; border-radius:3px;">Deprecated</span>
+    {%- assign successor = site[page.collection] | where: "event_id", page.superseded_by | first -%}
+    <p class="event-status"><span class="event-status-badge">{{ page.deprecated_label | default: "Deprecated" }}</span>
     {% if successor %}<span style="margin-left:0.7em; font-size:0.86em; opacity:0.85;">Superseded by <a href="{{ successor.url | relative_url }}" style="color:#fff; text-decoration:underline;">{{ successor.title }}</a></span>{% endif %}</p>
+  {% elsif page.latest %}
+    <p class="event-status"><span class="event-status-badge event-status-badge--latest">LATEST</span></p>
   {% endif %}
   <p>{{ page.description }}</p>
   {% unless page.syndicated %}<a href="https://github.com/microsoft/mcs-labs/issues/new?template=bug_report.yml&type=Bug&labels=lab&title=%5B{{ page.event_id }}%5D+&lab={{ page.event_id }}" target="_blank" rel="noopener" style="display: inline-block; margin-top: 1em; font-size: 0.78em; font-weight: 600; color: rgba(255,255,255,0.7); text-decoration: none; border: 1px solid rgba(255,255,255,0.25); padding: 0.3em 0.8em; border-radius: 4px;">Report an issue</a>{% endunless %}
@@ -405,7 +413,7 @@ layout: single
           <div class="ws-agenda-title">
             <a href="{{ lab.url | relative_url }}?event={{ page.event_id }}">{% if item.label %}{{ item.label }}: {% endif %}{{ display_title }}</a>
           </div>
-          <p class="ws-agenda-desc">{{ lab.description | strip_html | truncate: 140 }}</p>
+          <p class="ws-agenda-desc">{{ item.description | default: lab.description | strip_html | truncate: 140 }}</p>
         </div>
         <div class="ws-agenda-meta">
           <span class="ws-agenda-pill ws-pill-level-{{ lab.difficulty }}">Level {{ lab.difficulty }}</span>

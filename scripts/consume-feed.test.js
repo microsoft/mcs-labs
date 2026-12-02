@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const consume = require('./consume-feed');
+const { labSlugFromSource } = require('./lab-files');
 
 test('resolveSubscriptions: empty/missing config yields a single self subscription', () => {
   assert.deepEqual(consume.resolveSubscriptions({}), [
@@ -94,7 +95,50 @@ test('relativizeImages: own-origin assets/ URLs become relative too', () => {
 });
 
 
+test('relativizeImages: own sibling images and downloads become sibling-relative links', () => {
+  const base = 'https://x.test/mcs-labs';
+  const md = '![a](https://x.test/mcs-labs/labs/shared-lab/images/a.png) <img src="https://x.test/mcs-labs/labs/shared-lab/images/b.png"> <img src=\'https://x.test/mcs-labs/labs/shared-lab/images/c.png\'> [zip](https://x.test/mcs-labs/labs/shared-lab/assets/demo.zip)';
+  assert.equal(consume.relativizeImages(md, base, 'labs', 'bootcamp-copy'),
+    '![a](../shared-lab/images/a.png) <img src="../shared-lab/images/b.png"> <img src=\'../shared-lab/images/c.png\'> [zip](../shared-lab/assets/demo.zip)');
+});
+
+test('relativizeImages: sibling rewriting preserves other origins, collections, and non-asset links', () => {
+  const md = '![a](https://partner.test/mcs-labs/labs/shared-lab/images/a.png) ![b](https://x.test.evil/mcs-labs/labs/shared-lab/images/b.png) ![c](https://x.test/mcs-labs/modules/shared-module/images/c.png) [overview](https://x.test/mcs-labs/labs/shared-lab/)';
+  assert.equal(consume.relativizeImages(md, 'https://x.test/mcs-labs', 'labs', 'demo'), md);
+  assert.equal(consume.relativizeImages(null, 'https://x.test/mcs-labs', 'labs', 'demo'), '');
+});
+
+test('relativizeImages: every srcset candidate becomes relative for own and sibling images', () => {
+  const md = '<source srcset="https://x.test/mcs-labs/labs/demo/images/a-dark.webp"> ' +
+    "<source srcset='https://x.test/mcs-labs/labs/demo/images/b.webp 1x, https://x.test/mcs-labs/labs/shared-lab/images/b@2x.webp 2x, https://partner.test/c.webp 3x'>";
+  assert.equal(consume.relativizeImages(md, 'https://x.test/mcs-labs', 'labs', 'demo'),
+    '<source srcset="images/a-dark.webp"> ' +
+    "<source srcset='images/b.webp 1x, ../shared-lab/images/b@2x.webp 2x, https://partner.test/c.webp 3x'>");
+});
+
 const matter = require('gray-matter');
+
+test('materializeDoc: shared sibling media round-trips through the producer and consumer', () => {
+  const feed = require('./build-feed');
+  const body = '![a](../shared-lab/images/a.png?size=2#preview) [zip](../shared-lab/assets/demo.zip) <img src="../shared-lab/images/b.png">';
+  const item = feed.buildItem({
+    collection: 'labs',
+    slug: 'bootcamp-copy',
+    frontMatter: { title: 'Copy' },
+    body,
+    baseUrl: 'https://x.test/mcs-labs',
+  });
+  assert.equal(matter(consume.materializeDoc(item, 'https://x.test/mcs-labs')).content.trim(), body);
+});
+
+test('materializeDoc: picture theme variants round-trip through the producer and consumer', () => {
+  const feed = require('./build-feed');
+  const body = '<picture><source media="(prefers-color-scheme: dark)" srcset="images/a-dark.webp"><img src="images/a.webp" alt="A"></picture> ' +
+    '<source srcset="../shared-lab/images/b.webp 1x, ../shared-lab/images/b@2x.webp 2x">';
+  const item = feed.buildItem({ collection: 'labs', slug: 'demo', frontMatter: { title: 'Demo' }, body, baseUrl: 'https://x.test/mcs-labs' });
+  assert.ok(item.images.some((url) => url === 'https://x.test/mcs-labs/labs/demo/images/a-dark.webp'));
+  assert.equal(matter(consume.materializeDoc(item, 'https://x.test/mcs-labs')).content.trim(), body);
+});
 
 test('renderFrontMatter: emits a YAML front-matter block', () => {
   const fm = consume.renderFrontMatter({ title: 'Demo', order: 10 });
@@ -109,13 +153,57 @@ test('materializeDoc: round-trips body and carries metadata', () => {
   const item = {
     collection: 'labs', slug: 'demo',
     metadata: { title: 'Demo', order: 5 },
+    last_modified: '2026-05-01T00:00:00Z',
     content_markdown: 'Intro ![a](https://x.test/mcs-labs/labs/demo/images/a.png)',
   };
   const doc = consume.materializeDoc(item, base);
   const parsed = matter(doc);
   assert.equal(parsed.data.title, 'Demo');
   assert.equal(parsed.data.order, 5);
+  assert.equal(parsed.data.content_last_updated, '2026-05-01T00:00:00Z');
   assert.equal(parsed.content.trim(), 'Intro ![a](images/a.png)');
+});
+
+test('materializeDoc: preserves an explicit lab content update date', () => {
+  const item = {
+    collection: 'labs',
+    slug: 'demo',
+    metadata: { title: 'Demo', content_last_updated: '2026-06-01T00:00:00Z' },
+    last_modified: '2026-05-01T00:00:00Z',
+    content_markdown: 'Body',
+  };
+
+  const parsed = matter(consume.materializeDoc(item, 'https://x.test'));
+
+  assert.equal(parsed.data.content_last_updated, '2026-06-01T00:00:00Z');
+});
+
+test('materializeDoc: carries source update metadata for modules', () => {
+  const item = {
+    collection: 'modules',
+    slug: 'demo',
+    metadata: { title: 'Demo' },
+    last_modified: '2026-05-01T00:00:00Z',
+    content_markdown: 'Body',
+  };
+
+  const parsed = matter(consume.materializeDoc(item, 'https://x.test'));
+
+  assert.equal(parsed.data.content_last_updated, '2026-05-01T00:00:00Z');
+});
+
+test('materializeDoc: does not add content update metadata to other collections', () => {
+  const item = {
+    collection: 'workshops',
+    slug: 'demo',
+    metadata: { title: 'Demo' },
+    last_modified: '2026-05-01T00:00:00Z',
+    content_markdown: 'Body',
+  };
+
+  const parsed = matter(consume.materializeDoc(item, 'https://x.test'));
+
+  assert.equal(parsed.data.content_last_updated, undefined);
 });
 
 const { execFileSync } = require('node:child_process');
@@ -207,13 +295,25 @@ test('round-trip: self-only materialized bodies equal committed collection bodie
         // to `images/`, so normalize the committed side before comparing. Same for `assets/`,
         // which the producer absolutizes alongside images so feed consumers can fetch the
         // PDFs and solution packages labs link to.
-        const committed = matter(fs.readFileSync(path.join(srcDir, f), 'utf8')).content
+        const committedDoc = matter(fs.readFileSync(path.join(srcDir, f), 'utf8'));
+        const committed = committedDoc.content
           .replace(/\]\(\.\/(images|assets)\//g, ']($1/')
           .replace(/src=(["'])\.\/(images|assets)\//g, 'src=$1$2/');
-        const materializedPath = path.join(out, `_${collection}`, f);
+        // Guided labs are committed as _labs/mission-<slug>.md but published, so materialized, as <slug>.md.
+        const name = collection === 'labs' ? `${labSlugFromSource(f)}.md` : f;
+        const materializedPath = path.join(out, `_${collection}`, name);
         assert.ok(fs.existsSync(materializedPath), `materialized ${collection}/${f} exists`);
-        const materialized = matter(fs.readFileSync(materializedPath, 'utf8')).content;
-        assert.equal(materialized.trim(), committed.trim(), `${collection}/${f} body round-trips`);
+        const materializedDoc = matter(fs.readFileSync(materializedPath, 'utf8'));
+        assert.equal(materializedDoc.content.trim(), committed.trim(), `${collection}/${f} body round-trips`);
+
+        // The deploy builds the site from these materialized docs, so any front matter key lost
+        // here silently changes the published page (e.g. `lab_format`, `unlisted`). `layout` is the
+        // one key the feed documents as stripped, which is why a page's rendering must never
+        // depend on it.
+        for (const [key, value] of Object.entries(committedDoc.data)) {
+          if (key === 'layout') continue;
+          assert.deepEqual(materializedDoc.data[key], value, `${collection}/${f} front matter \`${key}\` round-trips`);
+        }
       }
     }
   } finally {

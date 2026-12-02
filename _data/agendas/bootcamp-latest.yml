@@ -1,0 +1,342 @@
+event_id: bootcamp-latest
+
+# Architecture Bootcamp — Latest — 3-day agenda.
+#
+# Latest covers the Copilot, Standard, and Customer Conversation harnesses, followed
+# by workflows, integration, operations, coding agents, FinOps, and identity.
+#
+# Conventions:
+#   * "module" rows reference first-class entities in the _modules collection.
+#     `title:` and `duration:` on the row override the module's own values.
+#   * "lab" rows reference _labs/<slug>.md. `duration:` overrides the lab's own.
+#   * Modules run 1-16 and labs run 1-12, in chronological order. Active module
+#     numbers match their decks in `presentations/bootcamp-latest/`. Unused decks
+#     remain in that folder for other deliveries; their numbers are historical.
+#   * Labs use `mcs-<module-slug>`; the standalone Copilot Code lab uses
+#     `mcs-copilot-code`. Shared labs have Bootcamp-specific copies so other
+#     deliveries retain their existing content. Shared modules and their paired
+#     Bootcamp labs use `-latest` slugs, including `workflows-latest` and
+#     `mcs-workflows-latest`, to keep them separate from their shared originals.
+#   * `lab: false` on module rows keeps hero stats based on the explicit lab
+#     rows and their slot durations, rather than auto-counting companion labs.
+#   * Lab front matter and "Lab Details" show the agenda slot. When retained
+#     reference exercises take longer, the lab's pacing note says so; the
+#     shorter slot is not a claim that the full exercise set has been shortened.
+#   * Lab front-matter `bootcamp_order:` belongs to the *original* bootcamp event
+#     (see `bootcamp_lab_orders` in _data/lab-config.yml), not to Latest. Latest lab
+#     numbering lives here and in _events/bootcamp-latest.md only. Do not touch
+#     `bootcamp_order` when resequencing Latest.
+
+schedule:
+  # --- Day 1 — Personal productivity and the Copilot / Standard harnesses ---
+  - type: day
+    title: "Day 1 — Framing, On-ramp, Harnesses & Deep Dives"
+
+  - type: break
+    title: "Welcome"
+    time: "09:00"
+    duration: 15
+
+  - type: session
+    title: "Introduction to Hands-On Labs"
+    description: "Lab environment, tenant setup, and how the hands-on flow works across the three days."
+    label: "Intro"
+    time: "09:15"
+    duration: 15
+
+  - type: module
+    slug: agents-workflows-making-them-real-latest
+    label: "Module 1"
+    title: "Microsoft Copilot agent ecosystem"
+    time: "09:30"
+    duration: 45
+
+  - type: break
+    title: "Coffee break / Q&A"
+    time: "10:15"
+    duration: 15
+
+  - type: module
+    slug: m365-copilot-latest
+    label: "Module 2"
+    lab: false
+    companion_lab: mcs-m365-copilot-latest
+    title: "Microsoft Copilot Chat and Work IQ"
+    description: "Explore Copilot Chat in Microsoft Copilot: public-web grounding, work-context retrieval with Work IQ, response modes, model selection, Researcher, and Analyst."
+    time: "10:30"
+    duration: 30
+
+  - type: lab
+    slug: mcs-m365-copilot-latest
+    label: "Lab 1"
+    title: "M365 Copilot Chat and Work IQ"
+    time: "11:00"
+    duration: 15
+
+  - type: module
+    slug: cowork-latest
+    label: "Module 3"
+    lab: false
+    companion_lab: cowork-zava-sales
+    title: "Cowork: skills, plugins, and code"
+    time: "11:15"
+    duration: 30
+
+  - type: lab
+    slug: cowork-zava-sales
+    label: "Lab 2"
+    title: "Cowork: from insights to action"
+    time: "11:45"
+    duration: 30
+
+  - type: break
+    title: "Lunch break"
+    time: "12:15"
+    duration: 60
+
+  - type: lab
+    slug: mcs-copilot-code
+    label: "Lab 3"
+    title: "Copilot Code: build a simple web app"
+    time: "13:15"
+    duration: 30
+
+  - type: module
+    slug: copilot-harness-latest
+    label: "Module 4"
+    lab: false
+    companion_lab: mcs-copilot-harness-latest
+    title: "Copilot Chat harness: declarative agents"
+    time: "13:45"
+    duration: 30
+
+  - type: lab
+    slug: mcs-copilot-harness-latest
+    label: "Lab 4"
+    title: "Reuse a Cowork skill in a declarative agent"
+    time: "14:15"
+    duration: 30
+
+  - type: break
+    title: "Coffee break / Q&A"
+    time: "14:45"
+    duration: 15
+
+  - type: module
+    slug: standard-harness
+    label: "Module 5"
+    lab: false
+    companion_lab: mcs-standard-harness
+    title: "Standard harness: component model"
+    time: "15:00"
+    duration: 30
+
+  - type: lab
+    slug: mcs-standard-harness
+    label: "Lab 5"
+    title: "Standard harness — Component Model"
+    time: "15:30"
+    duration: 30
+
+  - type: break
+    title: "General Q&A"
+    time: "16:00"
+    duration: 60
+
+  # --- Day 2 — Copilot Studio deep dives and customer-facing experiences ---
+  - type: day
+    title: "Day 2 — Knowledge & Tools and the Dedicated Harnesses"
+
+  - type: break
+    title: "Re-Welcome / Re-cap"
+    time: "09:00"
+    duration: 15
+
+  - type: module
+    slug: harnesses-and-component-models-latest
+    label: "Module 6"
+    lab: false
+    companion_lab: false
+    title: "Microsoft Copilot Studio: harnesses, orchestration, and component models"
+    time: "09:15"
+    duration: 60
+
+  - type: break
+    title: "Coffee break / Q&A"
+    time: "10:15"
+    duration: 30
+
+  - type: module
+    slug: instructions-and-skills
+    label: "Module 7"
+    lab: false
+    companion_lab: mcs-skills-authoring
+    title: "Deep dive: instructions and skills"
+    time: "10:45"
+    duration: 45
+
+  - type: lab
+    slug: mcs-skills-authoring
+    label: "Lab 6"
+    title: "Instructions and Skills Authoring"
+    time: "11:30"
+    duration: 30
+
+  - type: break
+    title: "Lunch break"
+    time: "12:00"
+    duration: 60
+
+  - type: module
+    slug: knowledge-and-tools-deep-dive
+    label: "Module 8"
+    lab: false
+    companion_lab: mcs-hooks
+    title: "Deep dive: knowledge, tools, and hooks"
+    time: "13:00"
+    duration: 45
+
+  - type: lab
+    slug: mcs-hooks
+    label: "Lab 7"
+    title: "Hooks and Knowledge: Travel Policy Agent"
+    time: "13:45"
+    duration: 30
+
+  - type: break
+    title: "Coffee break / Q&A"
+    time: "14:15"
+    duration: 15
+
+  - type: module
+    slug: customer-conversation-harness
+    label: "Module 9"
+    lab: false
+    companion_lab: mcs-customer-conversation-harness
+    title: "Customer Conversation harness"
+    time: "14:30"
+    duration: 30
+
+  - type: lab
+    slug: mcs-customer-conversation-harness
+    label: "Lab 8"
+    title: "Customer Conversation Harness"
+    time: "15:00"
+    duration: 30
+
+  - type: module
+    slug: managed-apps
+    label: "Module 10"
+    lab: false
+    companion_lab: mcs-managed-apps
+    title: "Apps on Microsoft Copilot Managed Runtime"
+    time: "15:30"
+    duration: 30
+
+  - type: lab
+    slug: mcs-managed-apps
+    label: "Lab 9"
+    title: "Apps on Microsoft Copilot Managed Runtime"
+    time: "16:00"
+    duration: 30
+
+  - type: break
+    title: "Social / Networking"
+    time: "16:30"
+    duration: 90
+
+  # --- Day 3 — Workflows & operations -------------------------------------
+  - type: day
+    title: "Day 3 — Workflows & Operations"
+
+  - type: break
+    title: "Re-Welcome / Re-cap"
+    time: "09:00"
+    duration: 15
+
+  - type: module
+    slug: workflows-latest
+    label: "Module 11"
+    lab: false
+    companion_lab: mcs-workflows-latest
+    title: "Workflows"
+    time: "09:15"
+    duration: 45
+
+  - type: break
+    title: "Coffee break / Q&A"
+    time: "10:00"
+    duration: 15
+
+  - type: lab
+    slug: mcs-workflows-latest
+    label: "Lab 10"
+    title: "Workflows"
+    time: "10:15"
+    duration: 45
+
+  - type: module
+    slug: agent-integration
+    label: "Module 12"
+    lab: false
+    companion_lab: mcs-agent-integration
+    title: "Agent integration"
+    time: "11:00"
+    duration: 30
+
+  - type: lab
+    slug: mcs-agent-integration
+    label: "Lab 11"
+    title: "Agent integration"
+    time: "11:30"
+    duration: 30
+
+  - type: break
+    title: "Lunch break"
+    time: "12:00"
+    duration: 60
+
+  - type: module
+    slug: alm-and-analytics
+    label: "Module 13"
+    title: "Application lifecycle management, analytics, and evaluations"
+    time: "13:00"
+    duration: 30
+
+  - type: module
+    slug: coding-agents
+    label: "Module 14"
+    title: "Coding agents: plugins, migration, and creation"
+    time: "13:30"
+    duration: 30
+
+  - type: break
+    title: "Coffee break / Q&A"
+    time: "14:00"
+    duration: 15
+
+  - type: module
+    slug: ai-finops
+    label: "Module 15"
+    title: "AI FinOps"
+    time: "14:15"
+    duration: 30
+
+  - type: module
+    slug: agent-identity
+    label: "Module 16"
+    title: "Agent Account"
+    time: "14:45"
+    duration: 30
+
+  - type: module
+    slug: copilot-agent-kit
+    label: "Module 17"
+    title: "Copilot Agent Kit"
+    time: "15:15"
+    duration: 30
+
+  - type: break
+    title: "General Q&A"
+    time: "15:45"
+    duration: 15

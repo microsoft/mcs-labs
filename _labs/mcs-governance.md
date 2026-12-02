@@ -95,6 +95,9 @@ By completing this lab, you will build hands-on intuition for how governance zon
 
 ## Prerequisites
 
+> [!NOTE]
+> If you are completing this lab as part of a CAT-led workshop or bootcamp, you do not need to complete these prerequisites: the CAT team has already prepared them in advance. These prerequisites apply only when completing the lab in a tenant that is not managed by CAT.
+
 * Access to [Microsoft Copilot Studio](https://copilotstudio.microsoft.com).
 * Access to the **Bootcamp Green**, **Bootcamp Yellow**, and **Bootcamp Red** environments (pre-provisioned by the facilitator).
 * A SharePoint link provided by the facilitator containing the Microsoft Copilot Studio Implementation Guide.
@@ -432,8 +435,6 @@ Create a "Copilot Studio Advisor" agent in both the Green and Yellow zones, test
 * Which governance zone does your organization's default Copilot Studio environment belong to?
 * What knowledge sources does your team's agent need — and are they available in your assigned environment?
 * If you needed to request access to a higher zone, what business case would you make?
-
----
 
 ---
 

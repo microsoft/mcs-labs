@@ -1,0 +1,18 @@
+---
+layout: module
+title: "Cowork: skills, plugins, and code"
+order: 3021
+duration: 30
+difficulty: 100
+section: core_modules
+description: "Explore Cowork in Microsoft Copilot, how it differs from Copilot Chat, and how skills, plugins, and code support multi-step work."
+slides: "/presentations/bootcamp-latest/M03.%20Cowork%20Skills%20Plugins%20and%20Code.pptx"
+lab: "cowork-zava-sales"
+---
+
+## Deep dive in modern agents workshop
+
+Use the [Cowork + Plugins Hands-On Lab]({{ '/labs/cowork-plugins-hands-on/' | relative_url }}) for this workshop's Lab 1.
+Practice document-grounded email drafting and SharePoint sales dashboard creation in a 30-minute lab.
+The Bootcamp companion below uses the Zava Sales scenario and guided exercise format.
+The [classic Cowork hands-on lab]({{ '/labs/mcs-cowork-latest/' | relative_url }}) remains available for other deliveries.

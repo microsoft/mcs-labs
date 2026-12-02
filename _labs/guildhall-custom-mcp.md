@@ -78,6 +78,9 @@ Imagine an agent that can:
 
 ## Prerequisites (Your Adventuring Gear)
 
+> [!NOTE]
+> If you are completing this lab as part of a CAT-led workshop or bootcamp, you do not need to complete these prerequisites: the CAT team has already prepared them in advance. These prerequisites apply only when completing the lab in a tenant that is not managed by CAT.
+
 Before embarking on this quest, ensure you have:
 
 - **Node.js** installed (v18 or higher)
@@ -321,9 +324,7 @@ Your MCP server is running locally and accessible via Dev Tunnel. ✅
     - **Server description:**
 
       ```
-      A D&D-themed MCP server that manages guild operations including quests, 
-      adventuring parties, and treasury. Supports rank-based access control 
-      (Novice, Adept, Veteran, Mythic).
+      A D&D-themed MCP server that manages guild operations including quests, adventuring parties, and treasury. Supports rank-based access control (Novice, Adept, Veteran, Mythic).
       ```
     - **Server URL:** `https://your-tunnel-url-3000.devtunnels.ms/mcp`
       
@@ -953,9 +954,7 @@ You've mastered passing context via custom headers! ✅
     
     💰 **Treasury Balance:** 1,000 gold pieces
     
-    The vault stands ready to fund your most ambitious ventures, 
-    O champion! Shall we commission an adventuring party for a 
-    legendary quest?
+    The vault stands ready to fund your most ambitious ventures, O champion! Shall we commission an adventuring party for a legendary quest?
     ```
 
 58. Try hiring a party now that you have funds:

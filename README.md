@@ -9,7 +9,15 @@
 | Create your own web-based AI assistant with Agent Builder | [agent-builder-web](./labs/agent-builder-web) | Create a Copilot agent in Microsoft 365 Copilot Chat with Agent Builder. The agent acts as a learning companion grounded in official Microsoft documentation to assist users with questions about Copilot agents. |
 | Create a Monthly Business Review (MBR) Agent | [mbr-prep-sharepoint-agent](./labs/mbr-prep-sharepoint-agent) | Build a conversational MBR agent using Microsoft Copilot Studio and SharePoint. The agent streamlines MBR preparation by extracting key insights, surfacing trends, and answering questions directly from uploaded decks. |
 | Create AI Solutions with Standard Orchestrator in Copilot Studio | [standard-orchestrator](./labs/standard-orchestrator) | Create your first agent in Microsoft Copilot Studio. Learn the fundamentals including topic creation, message and question nodes, testing, and deployment. |
+| Standard harness — Component Model | [mcs-standard-harness](./labs/mcs-standard-harness) | Assemble an agent in the Standard harness from its component parts: topics, knowledge, tools, and variables, one piece at a time. |
+| GitHub Copilot Harness - Component Model | [mcs-github-harness](./labs/mcs-github-harness) | Assemble an agent on the GitHub Copilot harness using instructions, knowledge, tools, memory, skills, and the agent sandbox, then inspect how the orchestrator decides and recovers from failures. |
 | Build Progressive AI Assistants with Agent Builder in Microsoft 365 | [agent-builder-m365](./labs/agent-builder-m365) | Master agent creation from basic web-grounded assistants to advanced SharePoint-integrated agents with code interpreter and image generation capabilities. |
+| Build Progressive AI Assistants with Copilot Studio Lite in Microsoft 365 Copilot | [copilot-studio-lite](https://microsoft.github.io/mcs-labs/labs/copilot-studio-lite/) | Build progressively sophisticated agents grounded in web and SharePoint content, with code interpreter and image generation capabilities. |
+| Copilot Harness - Agent Builder | [copilot-harness-agent-builder](./labs/copilot-harness-agent-builder) | Build declarative agents in the Copilot harness with Agent Builder, grounded in web and SharePoint content, with code interpreter and image generation. |
+| Copilot Agent Ecosystem | [m365-copilot-frontier-agents](./labs/m365-copilot-frontier-agents) | Use Microsoft 365 Copilot chat, Work IQ, response modes, multiple AI models, and frontier agents to turn public and organizational information into decision-ready work. |
+| Cowork Hands-On | [cowork-hands-on](./labs/cowork-hands-on) | Delegate a document-grounded task to Copilot Cowork and have it draft real output in Microsoft 365 on your behalf. |
+| Cowork + Plugins Hands-On Lab | [cowork-plugins-hands-on](./labs/cowork-plugins-hands-on) | Use Copilot Cowork to draft emails and build a SharePoint sales dashboard, with optional exercises on reusable skills and shared plugins. |
+| Cowork: from insights to action | [cowork-zava-sales](./labs/cowork-zava-sales) | Four core exercises plus two optional extensions: prepare a Zava Sales review, create slides and Outlook drafts, update CRM, and save a reusable, scheduled skill. |
 | Proactive Contract Alerts in Teams with Azure AI Search and Speech-to-Text | [contract-alerts-azure-ai](./labs/contract-alerts-azure-ai) | Configure Copilot Studio agents to proactively notify users when new files are added to Azure Blob Storage, connect Azure AI Search as a knowledge source, and integrate Azure Speech-to-Text services to transcribe audio files. |
 | Copilot Studio Agent Academy - Recruit Level | [Agent Academy](https://microsoft.github.io/agent-academy/recruit/) | Comprehensive 13-lesson curriculum covering agents, LLMs, declarative and custom agents, Topics, Adaptive Cards, Agent Flows, and deployment to Teams and Microsoft 365 Copilot. |
 | Build Intelligent Agents with Knowledge Sources, Tools, and Topics | [core-concepts-agent-knowledge-tools](./labs/core-concepts-agent-knowledge-tools) | Learn how to create an AI agent from scratch in Copilot Studio, enhance it with knowledge sources, extend its capabilities with tools, and build custom topics for structured conversations. |
@@ -22,6 +30,11 @@
 | Expense Claims Agent with Approvals (Human-in-the-Loop) | [human-in-the-loop](./labs/human-in-the-loop) | Build an end-to-end expense claims solution. An employee submits an expense report through a conversational agent, which triggers an agent flow to extract key details and evaluate the claim against policy using Multistage and AI approvals. |
 | Using Multi-Agent in Copilot Studio | [mcs-multi-agent](./labs/mcs-multi-agent) | Learn how to leverage multi-agent configurations to build scalable, contextually-aware solutions. Understand when to use connected agents versus child agents, how to logically group tools and knowledge, and how to overcome limitations in tools and topics. |
 | Orchestration with Copilot Studio | [mcs-orchestration](./labs/mcs-orchestration) | Explore how Copilot Studio's generative orchestration engine works hands-on. Tune Instructions and Descriptions to guide the planner, debug routing decisions with the activity tracker and Get rationale, and enable Enhanced Task Completion to see the Reasoning Loop drive multi-step tasks to completion in a single turn. |
+| Workflows | [mcs-workflows](./labs/mcs-workflows) | Build event-driven workflows that combine deterministic routing with inline and referenced agents, Microsoft 365 actions, human review, and MCP tools. |
+| Deep Dive: Instructions & Descriptions | [mcs-instructions](./labs/mcs-instructions) | Explore how instructions, agent and tool descriptions, and input descriptions guide the generative orchestration planner, then inspect its routing decisions. |
+| Deep Dive: Skills | [mcs-skills](./labs/mcs-skills) | Package a repeatable procedure as a Skill, then run it across a Copilot Studio agent, a workflow, Copilot Cowork, and coding agents. |
+| Instructions and Skills Authoring | [mcs-skills-authoring](./labs/mcs-skills-authoring) | Build and test an RFP Response agent with an existing Skill in 30 minutes. Create and test your own Skill as optional extra credit. |
+| Hooks and Knowledge: Travel Policy Agent | [mcs-hooks](./labs/mcs-hooks) | Use hooks to load traveller context and redact personal data, ground policy answers in SharePoint Location metadata, and optionally block simulated bookings with unapproved airlines. |
 | Using Component Collections in Copilot Studio | [component-collections](./labs/component-collections) | Create, share, and manage reusable component collections to package topics and knowledge across multiple agents. Learn how to share components across agents with automatic sync and control access with primary agent settings. |
 | Copilot Studio Tools | [mcs-tools](./labs/mcs-tools) | Extend your agents with powerful tools including custom connectors, agent flows for deterministic business logic, MCP servers for live data access, custom prompts for structured responses, and Computer Using Agents (CUA) for legacy system automation. |
 | Governance Zones in Copilot Studio | [mcs-governance](./labs/mcs-governance) | Build the same agent across three governance zones (Green, Yellow, Red) to experience firsthand how DLP policies and environment settings control knowledge access in Microsoft Copilot Studio. |
@@ -37,7 +50,61 @@
 | Dataverse MCP Connector | [dataverse-mcp-connector](./labs/dataverse-mcp-connector) | Create and configure a Copilot Agent with Dataverse MCP Server integration to read and update account information from Dataverse using natural language queries. |
 | Model Context Protocol (MCP) & Copilot Studio | [MCS-MCP Lab](https://github.com/microsoft/mcsmcp) | Learn how to deploy an MCP Server and integrate it with Microsoft Copilot Studio for streamlined deployment and management. |
 
+## Copilot & Agents Bootcamp
+
+The [Copilot & Agents Bootcamp](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/) pairs 16 modules with 10 guided labs over three days. Follow the [agenda](./_data/agendas/architecture-bootcamp.yml) for the running order and start times.
+
+| Lab | Title | Slot |
+| --- | ----- | ---- |
+| 1 | [Microsoft Copilot Chat and Work IQ](./labs/copilot-chat-workiq) | 15 min |
+| 2 | [Cowork: from insights to action](./labs/cowork-zava-sales) | 30 min |
+| 3 | [Copilot Code: build a simple web app](./labs/copilot-code-web-app) | 30 min |
+| 4 | [Reuse a Cowork skill in a declarative agent](./labs/declarative-agent-skill-reuse) | 30 min |
+| 5 | [Instructions and Skills Authoring](./labs/instructions-skills-authoring) | 30 min |
+| 6 | [Hooks and Knowledge: Travel Policy Agent](./labs/hooks-knowledge-travel-policy) | 30 min |
+| 7 | [Customer Conversation Harness](./labs/customer-assist-agent) | 30 min |
+| 8 | [Apps on Microsoft Copilot Managed Runtime](./labs/managed-apps-build) | 30 min |
+| 9 | [Workflows](./labs/workflows-autonomous) | 30 min |
+| 10 | [Agent integration](./labs/agent-integration-team) | 30 min |
+
+In Lab 9, complete the first two Workflows exercises during the session and finish
+the rest of the 45-minute core lab afterward. The [Standard harness module](./_modules/standard-harness.md)
+and [guided lab](./labs/standard-harness-components) remain available for independent study.
+
+The [classic-format edition](https://microsoft.github.io/mcs-labs/events/architecture-bootcamp-classic/)
+and its labs remain available at their existing URLs. The classic event is listed
+as **ARCHIVED** and retains its own timetable. Module companion cards follow
+the active event, so modern attendees open modern labs and classic attendees
+retain their original exercises. External short links such as `aka.ms/MCSBootcamp`
+are managed separately; this repository change does not retarget them.
+Both editions distinguish proctor-led events with pre-provisioned user accounts
+(skip tenant setup) from self-paced setup. Lab-specific blockers and optional,
+unverified exercises are called out rather than presented as completed validation.
+
+Module 16, [Copilot Agent Kit](./_modules/copilot-agent-kit.md), runs on Day 3
+from 15:45 to 16:15, followed by General Q&A until 16:30. It introduces capabilities
+for developing, governing, and testing agents, validating AI-generated content,
+optimizing prompts, and tracking KPIs. See the [kit repository](https://github.com/microsoft/Power-CAT-Copilot-Studio-Kit).
+
+The [presentation decks](./presentations/bootcamp-latest) retain their classic filenames.
+Use the slides link on each agenda row rather than matching a filename to a module number.
+
+Legacy versioned Bootcamp event URLs and event-context links retain their classic
+destinations. Old presentation download URLs are not
+redirected; see the [compatibility notes](./_data/agendas/README.md#legacy-event-links).
+
 ## 📚 Documentation & Contributing
+
+### Zava Sales source
+
+The [Zava Sales example](./examples/zava-sales/) contains the editable Managed Runtime app, companion chat, Microsoft 365 declarative agent and Dataverse solution. Deployment settings and built packages stay local.
+
+### Workshop preparation
+
+Administrator skills for solution rollout, Copilot Credit allocation and
+create-only OneDrive provisioning are maintained in `.github/skills/`.
+See the [operator guide](./docs/WORKSHOP_PREPARATION.md) for safe preparation,
+canaries, verification and attendee handoff. Runtime tenant data stays outside Git.
 
 ### 🎯 Navigation System
 
@@ -105,6 +172,14 @@ This repository uses GitHub Actions to automatically convert lab markdown files 
 - **🔧 Architecture**: Automated workflows, dependency management, and troubleshooting  
 - **🚀 Getting started**: Just edit markdown files in `labs/` - documentation generates automatically!
 
+### Content Update Dates
+
+Each published lab and module page displays a **Content last updated** date.
+Modules use their local PowerPoint deck's latest Git commit, falling back to
+their `_modules/<slug>.md` file when no deck is linked. Labs use their parent
+module's deck date, falling back to their `_labs` site copy. The date is generated
+automatically; authors should not add or maintain a manual date in front matter.
+
 ### For Developers
 
 - **🚀 Quick Start**: See [Quick Start Guide](./docs/QUICK_START.md) for immediate development setup
@@ -148,6 +223,7 @@ scripts/consume-feed.js       # ← Consumer: renders the portal from the consum
 _data/feeds.yml               # ← Which feeds this instance publishes
 _data/feed_subscriptions.yml  # ← Which feeds this instance ingests
 _config.feed.yml              # ← Jekyll overlay used to render from the feed
+_plugins/                     # ← Build-time metadata, including lab update dates
 dist/                         # ← Generated HTML/PDF (auto-created)
 .github/                      # ← Workflows and technical documentation
 package.json                  # ← Dependencies for document generation

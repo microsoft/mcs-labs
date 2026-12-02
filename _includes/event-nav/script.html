@@ -7,6 +7,7 @@
   // --- DOM refs ---
   var manifestEl = document.getElementById('mcs-events-manifest');
   var contextEl = document.getElementById('mcs-lab-context');
+  var aliasesEl = document.getElementById('mcs-event-aliases');
   if (!manifestEl || !contextEl) return;
 
   var rail = document.getElementById('event-rail');
@@ -39,13 +40,20 @@
   // --- Parse payloads ---
   var events;
   var current;
+  var eventAliases;
   try {
     events = JSON.parse(manifestEl.textContent);
     current = JSON.parse(contextEl.textContent);
+    eventAliases = aliasesEl ? JSON.parse(aliasesEl.textContent) : {};
   } catch (e) {
+    console.error('Unable to parse event navigation metadata.', e);
     return;
   }
   if (!Array.isArray(events) || !current || !current.slug) return;
+  if (!eventAliases || typeof eventAliases !== 'object' || Array.isArray(eventAliases)) {
+    console.error('Event aliases must be an object.');
+    return;
+  }
 
   // The current page is either a lab or a module; the rail walks the matching
   // item type within the event so a module page gets "Module X of N" with
@@ -60,6 +68,24 @@
       if (events[i].event_id === eventId) return events[i];
     }
     return null;
+  }
+
+  function findEventAlias(eventId) {
+    if (!eventId || !Object.prototype.hasOwnProperty.call(eventAliases, eventId)) return null;
+    return eventAliases[eventId];
+  }
+
+  function saveEventContext(eventId) {
+    try {
+      var event = findEvent(eventId);
+      if (event && event.unlisted) {
+        sessionStorage.removeItem(STORAGE_KEY);
+      } else {
+        sessionStorage.setItem(STORAGE_KEY, eventId);
+      }
+    } catch (e) {
+      console.warn('Unable to save event navigation context.', e);
+    }
   }
 
   // --- URL construction helpers ---
@@ -115,19 +141,71 @@
   var stickyEventId = null;
   try { stickyEventId = sessionStorage.getItem(STORAGE_KEY); } catch (e) {}
 
+  // Legacy context must resolve the item too: copied modules/labs have new slugs.
+  var legacyEvent = findEventAlias(urlEventId);
+  if (legacyEvent) {
+    var canonicalEvent = findEvent(legacyEvent.event_id);
+    if (!canonicalEvent) {
+      console.error('Legacy event alias points to an unknown event.');
+      return;
+    }
+    var slugAliases = currentType === 'module' ? legacyEvent.modules : legacyEvent.labs;
+    var hasItemAlias = slugAliases && Object.prototype.hasOwnProperty.call(slugAliases, current.slug);
+    var targetSlug = hasItemAlias ? slugAliases[current.slug] : current.slug;
+    var targetItem = null;
+    for (var k = 0; k < canonicalEvent.schedule.length; k++) {
+      var candidate = canonicalEvent.schedule[k];
+      if (candidate.type === currentType && candidate.slug === targetSlug) {
+        targetItem = candidate;
+        break;
+      }
+    }
+    if (hasItemAlias && !targetItem) {
+      console.error('Legacy item alias points to an item outside the current agenda.');
+      return;
+    }
+    // Items removed from the curriculum land on the current agenda.
+    var redirectTarget = targetItem ? targetItem.url : canonicalEvent.url;
+    var redirectUrl = redirectTarget ? buildSameOriginUrl(redirectTarget) : null;
+    if (!redirectUrl) {
+      console.error('Legacy event redirect target must be an HTTP(S) URL on this site.');
+      return;
+    }
+    redirectUrl.search = window.location.search;
+    redirectUrl.searchParams.set('event', canonicalEvent.event_id);
+    redirectUrl.hash = window.location.hash;
+    if (redirectUrl.pathname !== window.location.pathname) {
+      saveEventContext(canonicalEvent.event_id);
+      window.location.replace(redirectUrl.href);
+      return;
+    }
+    history.replaceState(null, '', redirectUrl.href);
+    urlEventId = canonicalEvent.event_id;
+  }
+
+  var legacyStickyEvent = findEventAlias(stickyEventId);
+  if (legacyStickyEvent) stickyEventId = legacyStickyEvent.event_id;
+
   var activeEvent = null;
   if (urlEventId) {
     activeEvent = findEvent(urlEventId);
     if (activeEvent && eventContainsItem(activeEvent, currentType, current.slug)) {
-      try { sessionStorage.setItem(STORAGE_KEY, urlEventId); } catch (e) {}
+      // An unlisted preview event is only active while ?event= is in the URL;
+      // remembering it would carry the preview rail onto unrelated pages.
+      if (activeEvent.unlisted) {
+        try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      } else {
+        saveEventContext(urlEventId);
+      }
     } else {
       activeEvent = null; // URL param references an unknown event or an item
                           // not in that event — bail out silently.
     }
   } else if (stickyEventId) {
     var stickyEvent = findEvent(stickyEventId);
-    if (stickyEvent && eventContainsItem(stickyEvent, currentType, current.slug)) {
+    if (stickyEvent && !stickyEvent.unlisted && eventContainsItem(stickyEvent, currentType, current.slug)) {
       activeEvent = stickyEvent;
+      if (legacyStickyEvent) saveEventContext(stickyEventId);
     } else {
       try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
     }
@@ -135,13 +213,21 @@
 
   if (!activeEvent) return; // Leave the page neutral.
 
-  // --- Build item index within the event (over the current page's type) ---
-  var itemsInEvent = activeEvent.schedule.filter(function (item) { return item.type === currentType; });
-  var currentIdx = -1;
-  for (var i = 0; i < itemsInEvent.length; i++) {
-    if (itemsInEvent[i].slug === current.slug) { currentIdx = i; break; }
+  // The timetable keeps every teaching block; the rail visits each linked page once.
+  var blocksBySlug = new Map();
+  activeEvent.schedule.forEach(function (item) {
+    if (item.type !== currentType) return;
+    if (!blocksBySlug.has(item.slug)) blocksBySlug.set(item.slug, []);
+    blocksBySlug.get(item.slug).push(item);
+  });
+  var pageSlugs = Array.from(blocksBySlug.keys());
+  var currentIdx = pageSlugs.indexOf(current.slug);
+  var currentItem = blocksBySlug.get(current.slug)[0];
+  var labNote = document.getElementById('event-lab-note');
+  if (labNote && currentItem.description) {
+    labNote.textContent = currentItem.description;
+    labNote.hidden = false;
   }
-  if (currentIdx === -1) return; // Defensive; eventContainsItem already checked.
 
   // --- Event-specific deck override -------------------------------------
   // Module pages render their download from page.slides, which is the
@@ -150,15 +236,49 @@
   // context is active and its row overrides the deck, repoint the link so
   // following a V3 agenda link never hands the reader a V2 deck.
   if (currentType === 'module') {
-    var eventSlides = itemsInEvent[currentIdx] && itemsInEvent[currentIdx].slides;
+    var eventSlides = currentItem.slides;
     if (eventSlides) {
       var slidesLink = document.querySelector('a.mod-button[download]');
       if (slidesLink) { slidesLink.href = eventSlides; }
     }
   }
 
-  var prevItem = currentIdx > 0 ? itemsInEvent[currentIdx - 1] : null;
-  var nextItem = currentIdx < itemsInEvent.length - 1 ? itemsInEvent[currentIdx + 1] : null;
+  // Shared module pages must keep learners in the active event's lab edition.
+  // Preserve the server-rendered standalone card so Exit can restore it exactly.
+  var moduleLab = currentType === 'module' ? document.querySelector('.mod-lab') : null;
+  var originalModuleLab = moduleLab ? moduleLab.cloneNode(true) : null;
+  var companionLab = currentItem.companion_lab;
+  if (moduleLab && companionLab !== undefined) {
+    if (companionLab === false) {
+      moduleLab.hidden = true;
+    } else {
+      var companionUrl = companionLab && typeof companionLab.url === 'string'
+        ? buildItemUrl(companionLab.url, activeEvent.event_id) : null;
+      if (!companionUrl || typeof companionLab.title !== 'string') {
+        console.error('Module companion lab must have a title and a same-origin HTTP(S) URL.');
+        moduleLab.hidden = true;
+      } else {
+        moduleLab.hidden = false;
+        moduleLab.querySelector('.mod-lab-card').href = companionUrl.href;
+        moduleLab.querySelector('.mod-lab-title').textContent = companionLab.title;
+        var companionDescription = moduleLab.querySelector('.mod-lab-desc');
+        companionDescription.textContent = companionLab.description || '';
+        companionDescription.hidden = !companionLab.description;
+        var companionLevel = moduleLab.querySelector('[data-module-lab-level]');
+        companionLevel.hidden = !companionLab.difficulty;
+        var companionLevelText = moduleLab.querySelector('[data-module-lab-level-text]');
+        companionLevelText.className = 'mod-pill mod-pill-level-' + companionLab.difficulty;
+        companionLevelText.textContent = 'Level ' + companionLab.difficulty;
+        moduleLab.querySelector('[data-module-lab-duration]').hidden = !companionLab.duration;
+        moduleLab.querySelector('[data-module-lab-minutes]').textContent = companionLab.duration;
+      }
+    }
+  }
+
+  var prevBlocks = blocksBySlug.get(pageSlugs[currentIdx - 1]);
+  var nextBlocks = blocksBySlug.get(pageSlugs[currentIdx + 1]);
+  var prevItem = prevBlocks ? prevBlocks[prevBlocks.length - 1] : null;
+  var nextItem = nextBlocks ? nextBlocks[0] : null;
 
   var activeEventUrl = buildSameOriginUrl(activeEvent.url);
 
@@ -168,7 +288,7 @@
   if (kindLabelEl) kindLabelEl.textContent = kindLabel;
   railEventLink.href = urlHrefOr(activeEventUrl);
   railEventName.textContent = activeEvent.title;
-  railPosition.textContent = typeWord + ' ' + (currentIdx + 1) + ' of ' + itemsInEvent.length;
+  railPosition.textContent = typeWord + ' ' + (currentIdx + 1) + ' of ' + pageSlugs.length;
 
   var prevItemUrl = prevItem ? buildItemUrl(prevItem.url, activeEvent.event_id) : null;
   var nextItemUrl = nextItem ? buildItemUrl(nextItem.url, activeEvent.event_id) : null;
@@ -332,8 +452,12 @@
       history.replaceState(null, '', url.toString());
     } catch (e) {}
     rail.hidden = true;
+    if (labNote) labNote.hidden = true;
     if (navpair) navpair.hidden = true;
     delete document.documentElement.dataset.eventContext;
+    if (moduleLab && originalModuleLab) {
+      moduleLab.parentNode.replaceChild(originalModuleLab, moduleLab);
+    }
     restoreBreadcrumb();
   });
 
