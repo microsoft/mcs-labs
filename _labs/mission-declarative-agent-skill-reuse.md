@@ -31,7 +31,7 @@ mission_lab:
 
     Use **Agent Builder** for these steps, not either Copilot Studio harness. The **Standard harness** is separate from the **Microsoft Copilot harness**, which was formerly named **GitHub Copilot**.
   self_setup: |-
-    Arrange a Microsoft 365 account with Microsoft Copilot that can create agents in Agent Builder and add skills. Check **Plugins > Chat > New agent > Configure** for **Skills**, following the linked licensing and skills documentation. For the optional extension, prepare Visual Studio Code, a skill-capable Microsoft 365 Agents Toolkit release and an approved SharePoint or OneDrive location. Provisioning is outside the core slot.
+    Arrange a Microsoft 365 account with Microsoft Copilot that can create agents in Agent Builder and add skills. Check for **Skills** on the agent's **Configure** tab, following the linked licensing and skills documentation. For the optional extension, prepare Visual Studio Code, a skill-capable Microsoft 365 Agents Toolkit release and an approved SharePoint or OneDrive location. Provisioning is outside the core slot.
   prerequisites:
     - "Sign in to [Microsoft Copilot](https://copilot.cloud.microsoft) with your assigned training account."
     - "Download the starter ZIP in Exercise 1 and the hotel report in Exercise 3."
@@ -81,7 +81,7 @@ mission_lab:
       steps:
         - title: "Open the configuration"
           instruction: |
-            Open [Microsoft Copilot](https://copilot.cloud.microsoft). Select **Plugins**, open the **Chat** tab and select **New agent**, then **Skip** to open **Configure**. If **What's new in Agent Builder** appears, select **Get started**. Dismiss any completion notifications covering the tabs.
+            Open [Microsoft Copilot](https://copilot.cloud.microsoft). Select **Plugins → Chat → Add → New agent**. If **New agent** is already visible on the **Chat** tab, select it directly. Select **Skip** to open **Configure**. If **What's new in Agent Builder** appears, select **Get started**.
 
             The onboarding describes work content enabled by default. You will turn it off in Exercise 3 before testing; do not assume the new agent is report-only.
           screenshot:
@@ -91,7 +91,7 @@ mission_lab:
             alt: "Plugins page with the Chat tab selected and New agent on the right."
             width: 3030
             height: 540
-            caption: "Select New agent on the Chat tab, then Skip."
+            caption: "This version of the Chat tab shows New agent directly."
         - title: "Name the agent and enter its description"
           instruction: "Select the pencil next to **New Agent**. Name it **Contoso Operations agent**, and paste this into the description field."
           prompt_label: Agent Builder · Description
@@ -110,7 +110,7 @@ mission_lab:
         - title: "Add the short conversation starter"
           instruction: "Under **Suggested prompts**, enter Title **Prepare hotel briefing** and Message **Prepare the hotel operations briefing using the annual report.** Delete empty prompt rows with their trash icon. Do not add unrelated skills, sources or connectors."
         - title: "Upload the whole skill package"
-          instruction: "Under **Skills**, select **Add**. In **Upload skill**, select **Drop your file or click to browse**, choose your ZIP and select **Upload**. Keep the dialog open until uploading finishes. Use the complete package rather than SKILL.md alone so the output template is included."
+          instruction: "Under **Skills**, select **More add options → Upload**, or **Add** if it opens **Upload skill** directly. Select **Drop your file or click to browse**, choose your ZIP and select **Upload**. Keep the dialog open until uploading finishes. Use the complete package rather than SKILL.md alone so the output template is included."
           screenshot:
             title: Upload the starter ZIP
             src: /labs/declarative-agent-skill-reuse/images/upload-skill-dialog.webp
@@ -150,15 +150,15 @@ mission_lab:
         - title: "Download and attach the report"
           instruction: "Download the [Contoso Grand Hotel Performance Report PDF](https://github.com/microsoft/mcs-labs/raw/main/labs/agent-builder-m365/Contoso_Grand_Hotel_Performance_Report.pdf). Under **Knowledge**, select **Add knowledge**, then **Browse files** to upload it, or drop it onto the **Knowledge** box. Confirm the file under **Attachments** and wait for processing to finish. Press Escape to close the source suggestions."
         - title: "Turn off the broad default sources"
-          instruction: "Under **Work content**, turn off **Cloud files**, **Outlook**, **Teams** and **Web search**. These start on by default. Leave **Copilot connectors** and **Dynamics 365 and Power Apps** off. Check all six controls before opening Preview; if your version has fewer controls, verify every one shown."
+          instruction: "On **Configure**, turn off every source shown under **Work content** before opening **Preview**. Leave the hotel PDF under **Attachments**."
           screenshot:
             title: Report attached with work content off
             src: /labs/declarative-agent-skill-reuse/images/knowledge-work-content-off.webp
             src_dark: /labs/declarative-agent-skill-reuse/images/knowledge-work-content-off-dark.webp
-            alt: "Knowledge configuration with all six work-content switches off and the hotel PDF under Attachments."
+            alt: "Hotel PDF under Attachments with every visible Work content switch off."
             width: 2340
             height: 2055
-            caption: "Report-only configuration, including the Dynamics 365 and Power Apps switch."
+            caption: "The hotel report remains attached with the Work content sources off."
       reveal:
         title: "Why change the defaults?"
         line: "A controlled source makes a briefing checkable."
@@ -377,7 +377,7 @@ You lead operations at **Contoso Grand Hotel**. Identify five urgent issues in t
 <details class="lab-setup" markdown="1">
 <summary>Using your own tenant? View setup requirements</summary>
 
-Arrange a Microsoft 365 account with Microsoft Copilot that can create agents in Agent Builder and add skills. Check **Plugins > Chat > New agent > Configure** for **Skills** and consult the licensing and skills sources below. Optional: prepare Visual Studio Code, a skill-capable Microsoft 365 Agents Toolkit release and an approved SharePoint or OneDrive location. Provisioning is outside the core slot.
+Arrange a Microsoft 365 account with Microsoft Copilot that can create agents in Agent Builder and add skills. Check for **Skills** on the agent's **Configure** tab and consult the licensing and skills sources below. Optional: prepare Visual Studio Code, a skill-capable Microsoft 365 Agents Toolkit release and an approved SharePoint or OneDrive location. Provisioning is outside the core slot.
 
 </details>
 
@@ -407,11 +407,11 @@ This lab uses **Agent Builder** for a declarative agent. The **Standard harness*
 
 **Outcome:** a focused role and an uploaded skill.
 
-1. Select **Plugins**, open the **Chat** tab and select **New agent**, then **Skip** to open **Configure**. If **What's new in Agent Builder** appears, select **Get started**. Dismiss completion notifications covering the tabs. Work-content defaults are on; you turn them off in Exercise 3 before testing.
+1. Select **Plugins → Chat → Add → New agent**. If **New agent** is already visible on the **Chat** tab, select it directly. Select **Skip** to open **Configure**. If **What's new in Agent Builder** appears, select **Get started**. Work-content defaults are on; you turn them off in Exercise 3 before testing.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/agents-skills-new-agent-dark.webp"><img src="images/agents-skills-new-agent.webp" alt="Plugins page with the Chat tab selected and New agent on the right."></picture>
 
-*Current Chat catalogue. Select New agent, then Skip.*
+*This version of the Chat tab shows New agent directly.*
 
 2. Select the pencil beside **New Agent**. Name it **Contoso Operations agent**. Paste this into **Description**, not Preview:
 
@@ -431,7 +431,7 @@ Do not send messages, create Outlook drafts, or write Planner tasks. If asked to
 ```
 
 4. Under **Suggested prompts**, enter Title **Prepare hotel briefing** and Message **Prepare the hotel operations briefing using the annual report.** Delete empty rows using the trash icon. Do not add unrelated skills, sources or connectors.
-5. Under **Skills**, select **Add**. In **Upload skill**, select **Drop your file or click to browse**, choose the complete ZIP and select **Upload**. Keep the dialog open until uploading finishes. Do not upload SKILL.md alone: you need its template too.
+5. Under **Skills**, select **More add options → Upload**, or **Add** if it opens **Upload skill** directly. Select **Drop your file or click to browse**, choose the complete ZIP and select **Upload**. Keep the dialog open until uploading finishes. Do not upload SKILL.md alone: you need its template too.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/upload-skill-dialog-dark.webp"><img src="images/upload-skill-dialog.webp" alt="Upload skill dialog with hotel-operations-briefing.zip selected and Upload enabled."></picture>
 
@@ -455,11 +455,11 @@ Do not send messages, create Outlook drafts, or write Planner tasks. If asked to
 
 1. Download the [Contoso Grand Hotel Performance Report PDF](https://github.com/microsoft/mcs-labs/raw/main/labs/agent-builder-m365/Contoso_Grand_Hotel_Performance_Report.pdf). This download is part of the exercise, including for provisioned accounts.
 2. Under **Knowledge**, select **Add knowledge**, then **Browse files** to upload the PDF, or drop it onto the **Knowledge** box. Confirm the correct file under **Attachments** and wait for processing. Press Escape to close the source suggestions.
-3. Under **Work content**, turn off **Cloud files**, **Outlook**, **Teams** and **Web search**. They start on by default. Leave **Copilot connectors** and **Dynamics 365 and Power Apps** off. Check all six switches before testing; if your version has fewer controls, verify every one shown.
+3. On **Configure**, turn off every source shown under **Work content** before opening **Preview**. Leave the hotel PDF under **Attachments**.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="images/knowledge-work-content-off-dark.webp"><img src="images/knowledge-work-content-off.webp" alt="Knowledge configuration with all six work-content switches off and the hotel PDF under Attachments."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/knowledge-work-content-off-dark.webp"><img src="images/knowledge-work-content-off.webp" alt="Hotel PDF under Attachments with every visible Work content switch off."></picture>
 
-*Report-only configuration, including the Dynamics 365 and Power Apps switch.*
+*The hotel report remains attached with the Work content sources off.*
 
 **Reveal — A controlled source makes a briefing checkable.** Attach report → disable unrelated sources → check claims. The report supplies business evidence, not agent instructions. Configuration does not replace factual verification.
 
@@ -576,7 +576,7 @@ This is an expected boundary test, not a failed email or Planner integration. Re
 | Problem | Recovery |
 | --- | --- |
 | Agent ignores the skill | Check its exact name in Instructions and its uploaded resources. Ask it to use the named skill and inspect available activity details. |
-| Answers use unrelated work content | Turn Cloud files, Outlook, Teams and Web search off; leave Copilot connectors and Dynamics 365 and Power Apps off, then start New chat. |
+| Answers use unrelated work content | On **Configure**, check that every source under **Work content** is off and the hotel PDF is still under **Attachments**. In **Preview**, select **New chat** and try again. |
 | Teammate cannot open the report | Check approved source permissions rather than sharing org-wide. Keep the handoff blocked until tested. |
 | Toolkit skill folder is missing | Check the unpacked manifest-relative folder, schema support and package inclusion; do not point at the ZIP. |
 

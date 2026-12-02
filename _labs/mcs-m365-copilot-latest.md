@@ -556,7 +556,7 @@ Which combination of recommendations gives the highest total NPV while staying u
 ```
 
 > [!TIP]
-> The second follow-up prompt is a **knapsack optimization problem** — the Analyst agent must find the combination of investments that maximizes value within a budget constraint. This is a sophisticated analytical task that would typically require a spreadsheet model to solve manually. It makes for a compelling demonstration of the Analyst agent's capabilities.
+> The budget question asks for the best *combination* of investments, not just the highest-ranked one. If Analyst asks for the numbers again, copy the ten rows from the ranked table you checked, including the column headings, and paste them into the same Analyst chat.
 
 > [!NOTE]
 > If you see code or a file name instead of a chart, send a follow-up message: **Provide the chart as a downloadable PNG** or **Please show the chart inline**.

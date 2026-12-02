@@ -65,7 +65,7 @@ By the end, you will be able to:
 <details class="lab-setup" markdown="1">
 <summary>Using your own tenant? View setup requirements</summary>
 
-- A Microsoft 365 account with Microsoft Copilot that can create agents in Agent Builder and add skills to them. To check, open [Microsoft Copilot](https://m365.cloud.microsoft), select **Plugins**, open the **Chat** tab, select **New agent**, and look for a **Skills** section on the **Configure** tab.
+- A Microsoft 365 account with Microsoft Copilot that can create agents in Agent Builder and add skills to them. Look for **Skills** on the agent's **Configure** tab in [Microsoft Copilot](https://m365.cloud.microsoft).
 - For the optional pro-code exercise:
   - Visual Studio Code and a Microsoft 365 Agents Toolkit release that supports declarative agent skills.
   - A SharePoint or OneDrive location you can use for the hotel PDF.
@@ -116,7 +116,7 @@ The report is evidence, not a place to store agent instructions. The skill descr
 ### Step 2: Create Contoso Operations agent
 
 1. Open [Microsoft Copilot](https://m365.cloud.microsoft) and sign in with your lab account.
-2. In the left pane, select **Plugins**, open the **Chat** tab, and then select **New agent**.
+2. Select **Plugins → Chat → Add → New agent**. If **New agent** is already visible on the **Chat** tab, select it directly.
 
    ![The Plugins page in Microsoft Copilot, with the Chat tab selected and New agent on the right](images/agents-skills-new-agent.png)
 
@@ -148,7 +148,7 @@ The report is evidence, not a place to store agent instructions. The skill descr
 ### Step 3: Add the skill
 
 1. If you're using the starter, download the [ready-to-upload starter ZIP]({{ '/labs/mcs-copilot-harness-latest/materials/hotel-operations-briefing.zip' | relative_url }}). Keep your ZIP intact for upload.
-2. Under **Skills**, select **Add**.
+2. Under **Skills**, select **More add options → Upload**, or **Add** if it opens **Upload skill** directly.
 3. In **Upload skill**, select **Drop your file or click to browse**, choose the ZIP, and then select **Upload**.
 
    ![The Upload skill dialog, with its drop area, file requirements, and Upload button](images/upload-skill-dialog.png)
@@ -164,7 +164,7 @@ Configure the report once as agent knowledge so teammates can request briefings 
 1. Download the [Contoso Grand Hotel Performance Report PDF](https://github.com/microsoft/mcs-labs/raw/main/labs/agent-builder-m365/Contoso_Grand_Hotel_Performance_Report.pdf), also used in Labs 1 and 2.
 2. Under **Knowledge**, select **Add knowledge**, and then browse to the PDF and upload it. You can also drop the file onto the **Knowledge** box.
 3. Confirm the correct file appears under **Attachments**. Wait until the file finishes processing before asking the agent questions about it.
-4. Under **Work content**, turn off **Cloud files**, **Outlook**, **Teams**, and **Web search**. They're on by default, and they would let the agent use mail, chats, files, and web results that aren't part of this exercise. Leave **Copilot connectors** off.
+4. On **Configure**, turn off every source shown under **Work content**. Leave the hotel PDF under **Attachments** so the briefing uses the report rather than unrelated work content.
 
    ![The Knowledge section with Cloud files, Outlook, Teams, Copilot connectors, and Web search turned off, and the hotel PDF under Attachments](images/knowledge-work-content-off.png)
 
@@ -280,7 +280,7 @@ The toolkit uses an unpacked folder, not the Agent Builder ZIP. Each agent has i
 | --- | --- |
 | Package rejected | Check that `SKILL.md` is at the ZIP root and has a YAML name and description. Alternatively, download the starter and upload that ZIP without extracting it. |
 | Report still preparing or answer is generic | Wait for readiness, verify file identity and access, then rerun the source-check question. |
-| Agent uses email, chats, other files, or web results | Under **Work content**, turn off **Cloud files**, **Outlook**, **Teams**, and **Web search**, select **Update**, and then start a new chat with the agent and try again. |
+| Agent uses email, chats, other files, or web results | On **Configure**, check that every source under **Work content** is off and the hotel PDF is still under **Attachments**. Select **Update**, then start a new chat with the agent and try again. |
 | Agent cannot find the report in Attachments | Reference the report from SharePoint as an agent knowledge source instead. A copy is available in the training tenant's [Documents/Finance folder](https://copilotstudiotraining.sharepoint.com/Shared%20Documents/Forms/AllItems.aspx?id=%2FShared%20Documents%2FFinance&viewid=80e5d223%2Dbb2c%2D4c6a%2D8f86%2D6854957a257d&FolderCTID=0x012000A34AA7909A3DA3458CA7D0078E5DB6F7). Select the report file, not just the folder, and confirm your lab account can open it. Then prompt the agent again. |
 | Agent does not follow the skill | Confirm the skill is in the agent and that the agent instructions refer to its exact name. Ask the agent to use the skill by name and check any available activity details to see whether it was used. |
 | Toolkit cannot resolve the skill folder | Check manifest-relative paths, directory contents, schema v1.9 support, and package inclusion. Do not point the manifest at the ZIP. |

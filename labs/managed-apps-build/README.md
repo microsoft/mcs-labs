@@ -101,7 +101,9 @@ The app stays dark in both Studio themes. This is baseline evidence, not persist
 - The reference image. **Incorrect:** its data can be historical.
 - The live published agenda. **Correct:** check every day's scheduled labs, excluding Lunch from totals.
 
-**Stuck?** If the agenda cannot be read, stop and report it rather than inventing a schedule. Correct synchronization or outdated image-derived counts before adding storage.
+**If the preview shows a different timetable:** Compare the lab count and one lab's title and start time with the [published bootcamp agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/). In the same app-building chat, give Copilot that link and ask it to correct the preview's schedule. Recheck the count, title and time before connecting OneDrive.
+
+**Stuck?** If the agenda cannot be read, stop and report it rather than inventing a schedule. If the controls disagree, correct their synchronization before adding storage.
 
 ## 🧭 Prepare
 

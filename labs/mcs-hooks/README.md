@@ -243,7 +243,9 @@ Create the **Travel Policy Agent** with its full instructions, then add a **Star
     Load traveler profile
     ```
 
-1. Open the **Workflow** dropdown and select **New workflow**. On a fresh agent it says *No compatible workflows for this event*; if it lists existing workflows instead, still create a new one. If **You have unsaved changes** appears, select **Save draft**.
+1. Open the **Workflow** dropdown and select **New workflow**. On a fresh agent it says *No compatible workflows for this event*. If **You have unsaved changes** appears, select **Save draft**.
+
+    If **Save draft** says **You're not on the latest version** and your only unsaved change is the hook you haven't connected yet, discard just that edit and sync the latest agent version. Check **Hooks** and **Workflows** for **Load traveler profile** before retrying; create only what's missing.
 
     The workflow designer opens in the same tab, with the breadcrumb **Travel Policy Agent** > **Untitled workflow**. The starter workflow is ready: **When an agent calls the flow** already carries the `event`, `timestamp` and `metadata` inputs, and **Respond to the agent** already carries the `additionalContext` output.
 
@@ -547,9 +549,9 @@ Add a **User prompt submitted** hook whose workflow classifies every prompt. Pro
 
 1. Select the starter **Respond to the agent** node, select its name at the top of the panel and rename it to `Return original prompt`.
 
-1. Remove the leftover connection. When Classify was inserted, the old trigger → **Respond to the agent** connection stayed behind as a *generic* **Classify** → **Return original prompt** connection. It is drawn from the top branch, **No PII**, so it looks wired, but the workflow never follows it: **Return original prompt** is **Skipped** and the hook fails. Select that connection and press **Delete**. **Return original prompt** now shows **Not connected**.
+1. Check where the connection to **Return original prompt** starts. Keep it if it starts at the **No PII** category point. If it comes from **Classify** rather than a category, select just that connection, press **Delete**, and drag from **No PII** to the input of **Return original prompt**.
 
-1. Drag from the **No PII** connection point to the input connection point of **Return original prompt**, then do the same from **Other**. You can also select a branch's connection point, then the node's input point. Both branches can share this one node. Leave **Contains PII** for the redaction step below.
+1. Connect **Other** to the same **Return original prompt** input. Leave **Contains PII** for the redaction step below.
 
     ![The No PII and Other branches connected to Return original prompt, with Contains PII not yet connected](images/uc2-clean-prompt-branches.png)
 
@@ -745,7 +747,7 @@ A **Pre tool use** hook needs a tool call to intercept. The tool you add here is
 
 1. Select the starter **Respond to the agent** node and rename it to `Allow tool call`. Leave **every output empty**. Empty means *allow*: the tool runs with its original parameters.
 
-1. As in Use Case #3, make sure the connection to **Allow tool call** starts from the **Approved airline** connection point: select the connection that was carried over from the trigger, press **Delete**, then drag from **Approved airline** to the input connection point of **Allow tool call**.
+1. Check that the connection to **Allow tool call** starts at **Approved airline**. Keep it if it does. Replace only a generic connection carried over from the trigger: delete it, then drag from **Approved airline** to the input of **Allow tool call**.
 
 1. Right-click **Allow tool call** → **Copy**, then right-click an empty area of the canvas → **Paste**. Rename the copy, **Allow tool call 2**, to `Deny tool call` and drag the **Else** connection point of the If/Else onto it. As in Use Case #3, each decision gets its own Respond node because each returns different values.
 

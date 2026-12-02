@@ -550,7 +550,7 @@ Plan 30 minutes for Build, Route and Speak; Extend is optional.
 - [Exercise inputs](#exercise-inputs)
 - [Build: Give the primary agent a clear job](#build-give-the-primary-agent-a-clear-job)
 - [Route: Give cancellation to a specialist](#route-give-cancellation-to-a-specialist)
-- [Speak: Try the voice experience](#speak-test-voice-without-overstating-the-result)
+- [Speak: Try the voice experience](#speak-try-the-voice-experience)
 - [Extend: Add three optional specialists (optional)](#extend-add-three-optional-specialists-optional)
 - [Take it with you](#take-it-with-you)
 - [Product guidance](#product-guidance)
