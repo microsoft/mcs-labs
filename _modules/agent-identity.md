@@ -6,7 +6,7 @@ duration: 30
 difficulty: 200
 section: intermediate_modules
 description: "Understand agent identities, authentication, and access in Microsoft Copilot Studio. Distinguish the agent's identity from the user or connection used to access a resource."
-slides: "/presentations/bootcamp-latest/M16.%20Agent%20Identity.pptx"
+slides: "/presentations/bootcamp-latest/M15.%20Agent%20Identity.pptx"
 ---
 
 ## Topics covered

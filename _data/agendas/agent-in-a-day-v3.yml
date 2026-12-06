@@ -133,7 +133,7 @@ schedule:
     label: "Module 7"
     # Keep this workshop on the existing Workflows deck after its V3 renumbering.
     # Bootcamp Latest now uses its own `workflows-latest` module and companion lab.
-    slides: "/presentations/bootcamp-latest/M11.%20Workflows.pptx"
+    slides: "/presentations/bootcamp-latest/M10.%20Workflows.pptx"
     time: "15:30"
 
   - type: lab

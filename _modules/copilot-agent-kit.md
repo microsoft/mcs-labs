@@ -6,7 +6,7 @@ duration: 30
 difficulty: 200
 section: intermediate_modules
 description: "Develop, govern, and test Microsoft Copilot Studio agents with the Copilot Agent Kit: validate AI-generated content, optimize prompts, and track key performance indicators."
-slides: "/presentations/bootcamp-latest/Copilot%20Studio%20Kit.pptx"
+slides: "/presentations/bootcamp-latest/M16.%20Copilot%20Studio%20Kit.pptx"
 ---
 
 ## Overview

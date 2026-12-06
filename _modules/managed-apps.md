@@ -6,7 +6,7 @@ duration: 30
 difficulty: 200
 section: intermediate_modules
 description: "Build apps in Microsoft Copilot Studio for Microsoft Copilot Managed Runtime. Explore generated interfaces, connector-backed data, previews, and persistence."
-slides: "/presentations/bootcamp-latest/M10.%20Managed%20Apps.pptx"
+slides: "/presentations/bootcamp-latest/M09.%20Managed%20Apps.pptx"
 lab: "mcs-managed-apps"
 ---
 
