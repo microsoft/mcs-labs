@@ -28,7 +28,6 @@ const bootcampLabs = [
   ['mcs-workflows-latest', 'workflows-autonomous', 342],
   ['mcs-agent-integration', 'agent-integration-team', 124],
 ];
-const bootcampAgenda = yaml.load(fs.readFileSync(path.join(root, '_data', 'agendas', 'bootcamp-latest.yml'), 'utf8'));
 const guidedAgenda = yaml.load(fs.readFileSync(path.join(root, '_data', 'agendas', 'architecture-bootcamp.yml'), 'utf8'));
 const normalizeCopy = text => text.replace(/\r\n/g, '\n')
   .replace(/^(#{1,6})\s+[\p{Extended_Pictographic}\uFE0F\u200D]+\s+/gmu, '$1 ')
@@ -492,8 +491,8 @@ for (const [classic, modern, order] of bootcampLabs) {
     }
     assert.equal(page.content.match(/^# (.+)$/m)?.[1], page.data.title);
     assert.equal(github.match(/^# (.+)$/m)?.[1], page.data.title);
-    // Shared guided cores keep their published duration, independent of delivery slots.
-    assert.equal(page.data.duration, bootcampAgenda.schedule.find(row => row.type === 'lab' && row.slug === classic).duration);
+    // Guided labs set their own duration from their core exercises (checked below); event slots can differ.
+    assert.ok(Number.isInteger(page.data.duration) && page.data.duration > 0, `${modern}: duration`);
     assert.notEqual(page.data.unlisted, true);
     assert.notEqual(page.data.search, false);
     assert.notEqual(page.data.sitemap, false);
