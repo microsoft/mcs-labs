@@ -109,6 +109,8 @@ Never claim that a real reservation or payment has occurred.
 Load traveler profile
 ```
 
+If **Save draft** says **You're not on the latest version** and your only unsaved change is the hook you haven't connected yet, discard just that edit and sync the latest agent version. Check **Hooks** and **Workflows** for **Load traveler profile** before retrying; create only what's missing.
+
 Keep the starter `event`, `timestamp`, `metadata` inputs and `additionalContext` output unchanged; matching field names make the workflow compatible with this event.
 
 4. Select **+** between **When an agent calls the flow** and **Respond to the agent**. Enter this in the **Add** dialog's **Search** box, then select **Get my profile** under **Office 365 Users**:
@@ -291,9 +293,7 @@ My passport number is 18AB12345 and you can reach me at jan.devries@outlook.com.
 
 ### Wire the category paths explicitly
 
-6. Rename the starter **Respond to the agent** to **Return original prompt**. Delete the leftover generic **Classify → Return original prompt** edge: it looks like it comes from **No PII**, but was not followed in the failed run. Confirm **Not connected**, then explicitly connect **No PII** and **Other** from their category points to the **SAME shared Return original prompt** input. Set `modifiedPrompt` to the trigger's **prompt** using **/**; leave `suppressOutput` empty.
-
-**The verified fix is removal of that generic edge and explicit category connections.** Sharing one return node works; separate return nodes for No PII and Other are not the fix.
+6. Rename the starter **Respond to the agent** to **Return original prompt**. Check where its incoming connection starts. Keep it if it starts at the **No PII** category point. If it comes from **Classify** rather than a category, delete just that connection and connect **No PII** to **Return original prompt**. Connect **Other** to the same return input. Set `modifiedPrompt` to the trigger's **prompt** using **/**; leave `suppressOutput` empty.
 
 7. Select **Contains PII → + → Agent**, keep **New agent for this workflow**, rename the node **Redact PII** and paste the **Instructions**. After `Text:`, insert the trigger's **prompt** with **Insert dynamic content**.
 
@@ -342,16 +342,16 @@ In `modifiedPrompt`, check `[PASSPORT NUMBER REDACTED]`, `[CARD NUMBER REDACTED]
 
 **Redaction is not deletion.** It changes what the agent uses next; it does not erase the original received prompt from workflow inputs or transcripts. Manage access and retention separately. Model classification and rewriting also need evaluation beyond these two examples.
 
-**Reveal — why did a succeeded run once fail the hook?** A workflow run status does not prove a Respond node executed. The leftover generic edge left every response Skipped. Explicit No PII and Other category edges to one shared node fixed it. Clean text returns unchanged; only Contains PII runs the inline redactor. Validate modifiedPrompt and the executed path, not an undocumented diagnostic flag.
+**Reveal — why can a workflow succeed without returning a prompt?** If the selected category has no path to a response, the workflow can finish with the response node skipped. No PII and Other return the original prompt through the same node; only Contains PII uses the redactor. Check the path that ran and the value of `modifiedPrompt`.
 
 **Flow:** User message → Classify → Original or redacted text → modifiedPrompt.
 
-**Knowledge check:** A clean prompt fails the hook although Activity says Succeeded and the response was Skipped. What is the verified correction?
+**Knowledge check:** A clean prompt fails the hook although Activity says Succeeded and the response was Skipped. Which connection should you check?
 
-- **Delete the generic Classify-to-return edge and explicitly connect No PII and Other to the shared return — correct.** Category-specific edges fixed the run; sharing the return node is valid.
-- **Create separate return nodes for No PII and Other without changing their edges — incorrect.** That did not solve the observed problem. The wrong edge was the cause.
+- **Check that No PII and Other each connect from their own category point to the shared return — correct.** Keep a category connection that is already correct. Replace a generic connection from Classify.
+- **Create separate return nodes for No PII and Other without changing their edges — incorrect.** Separate nodes are not needed: both branches return the original prompt.
 
-**Stuck?** For **The hook flow returned an error**, open **… → Hooks → … → Edit → Go to workflow** (new tab), then **Activity** and the run. Check Skipped response nodes, remove the generic edge, verify every category connection and `modifiedPrompt`, then **Publish** and retest. Do not infer success or failure from `isContinue` alone.
+**Stuck?** For **The hook flow returned an error**, open **… → Hooks → … → Edit → Go to workflow** (new tab), then **Activity** and the run. If a response was skipped, check the selected category's connection to its return node and the value of `modifiedPrompt`. Correct any missing or generic connection, then **Publish** and retest. Do not infer success or failure from `isContinue` alone.
 
 ## 🔬 Exercise 4: Guard the booking tool — optional
 
@@ -376,7 +376,7 @@ On **Respond to the agent**, add a Text output `result` and paste this response 
 Flight booking simulated. No real reservation or payment was made.
 ```
 
-2. Select **Publish**, then return through the **Travel Policy Agent** breadcrumb to open **Workflow details**. Select the pencil beside **Description for Intelligence**, paste and save. If details are closed, select the **Book flight** tool card:
+2. Select **Publish**, then return through the **Travel Policy Agent** breadcrumb to open **Workflow details**. Select the pencil beside **Description for AI**, paste and save. If details are closed, select the **Book flight** tool card:
 
 ```text
 Simulates booking a flight for a traveler. Use it once you have the airline, origin, destination and departure date.

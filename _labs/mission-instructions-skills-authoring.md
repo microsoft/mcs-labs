@@ -44,7 +44,7 @@ mission_lab:
       steps:
         - title: "Create and name the RFP agent"
           id: configure-2
-          instruction: "Open [Copilot Studio](https://copilotstudio.microsoft.com/). On **Home**, select **Agent** to create an agent on the **Microsoft Copilot harness**, not the **Standard harness**. On **Build**, replace **Untitled Agent** with the name below."
+          instruction: "Open [Copilot Studio](https://copilotstudio.microsoft.com/). If a welcome notice appears, review the **Terms of use**. If you agree, select the checkbox and then **Close**. Select your assigned environment. On **Home**, select **Agent** to create an agent on the **Microsoft Copilot harness**, not the **Standard harness**. On **Build**, replace **Untitled Agent** with the name below."
           prompt_label: Agent name field
           prompt: "RFP Response Agent"
           help: "Alternatively, open **Agents → More create options** beside **New agent**, then choose the **Agent** option for the Microsoft Copilot harness. Avoid the plain **New agent** button for this lab. Check the **Agent harness** or **Powered by** column in the list. Older badges can retain the former harness name; a **New name, same harness** notice explains the rename. **Running in your own tenant?** Complete the [classic lab prerequisites](https://microsoft.github.io/mcs-labs/labs/mcs-skills-authoring/#prerequisites) separately, including harness access, permissions, credits, Work IQ, and sandbox capabilities. These are not attendee setup tasks."
@@ -95,12 +95,12 @@ mission_lab:
       steps:
         - title: "Download, upload and save the sample Skill"
           id: inspect-2
-          instruction: "Download [rfp-response.zip](assets/rfp-response.zip?raw=true), then open **Build → Skills → + → Upload a skill** and choose the ZIP. Wait for **Saving skill...** to finish and confirm **rfp-response** appears above Work IQ."
+          instruction: "Download [rfp-response.zip](assets/rfp-response.zip?raw=true), then open **Build → Skills → + → Upload a skill** and choose the ZIP. After **Saving skill...**, look for **rfp-response** under **Skills**.\n\nIf Studio says **Skill may not be fully saved**, check the agent before uploading again. Open **rfp-response** if it is listed. If its file tree contains `SKILL.md`, `references/answer-library.md` and `scripts/check_proposal.py`, continue with that copy."
           help: "An upload accepts `SKILL.md` or a ZIP containing it. The file needs YAML **name** and **description** fields. **Create from blank** is a separate, editable-in-place authoring option."
           notice: "The references describe fictional **Aventra Software Group**, so Aventra appears in the output despite the instructions saying “our organization.” Replace these files with approved company material in a real deployment.\n\nUploading gives the agent a permanent ID and makes **Evaluate** and **Monitor** available, but this alone does not confirm that all configuration is saved. Select **Save** if enabled and wait for **Your agent has been saved.** before opening Preview. The **Draft** badge can remain on a saved, unpublished agent."
         - title: "Read the Skill and its reference files"
           id: inspect-4
-          instruction: "Select **rfp-response** to open its files. In `SKILL.md`, read **Name**, **Description**, and **Instructions**. Notice how phrases such as “respond to this RFP” match likely user requests.\n\nIn the file tree, open **references/answer-library.md** and review the approved answers. Use the **…** button beside **X** to find **Download** and **Replace**, then close the viewer with **X**."
+          instruction: "In **rfp-response**, open `SKILL.md` and read **Name**, **Description**, and **Instructions**. Notice how phrases such as “respond to this RFP” match likely user requests.\n\nIn the file tree, open **references/answer-library.md** and review the approved answers. Use the **…** button beside **X** to find **Download** and **Replace**, then close the viewer with **X**."
           notice: "Uploaded Skills are **Read-only**: edit the downloaded package and use **Replace** to upload changes. A Skill made with **Create from blank** can be edited in place. You do not need to replace this sample."
           screenshot:
             title: the Skill viewer
@@ -124,7 +124,7 @@ mission_lab:
             correct: true
             feedback: "Replacement uploads the revised package; an authoring chat does not synchronize it automatically."
       stuck:
-        - problem: "The package will not upload."
+        - problem: "Studio rejects the ZIP with a validation error."
           solution: "Read the exact validation error and check for `SKILL.md` with YAML name and description. Keep the error and ask the facilitator rather than treating a failed upload as attached."
 
     - id: test
@@ -143,7 +143,7 @@ mission_lab:
           notice: "The sample's fixed submission date has passed. A deadline warning is careful behavior, not a failed run. "
         - title: "Inspect the Skill-load trace"
           id: test-3
-          instruction: "Expand the `rfp-response` card in the activity trace. Look for `skill: rfp-response` under **Input**. It shows which skill the agent selected."
+          instruction: "Expand the `rfp-response` card in the activity trace. Look for `skill: rfp-response` under **Input**. It shows which skill the agent selected. If the trace marks the run as incomplete, selection does not mean the skill finished. Check which files the agent returned."
           screenshot:
             title: the expanded Skill trace
             src: /labs/instructions-skills-authoring/images/skill-load-trace.webp
@@ -156,7 +156,7 @@ mission_lab:
           instruction: |-
             Read the summary for the proposed approach and anything the agent needs from you.
 
-            Download and open the Markdown proposal, the PDF, and `proposal-checks.csv`. Check that the proposed fee is the same in the PDF and the Markdown. If the CSV lists a line number, find that line in the Markdown.
+            Download and open the Markdown proposal, the PDF, and `proposal-checks.csv`. Check that the proposed fee is the same in the PDF and the Markdown. If both quote only Westbrook's budget, Aventra's fee is still missing. If the CSV lists a line number, find that line in the Markdown.
 
             Pick one claim in the Markdown, such as a certification, and check it against the approved references.
           notice: "The CSV points to gaps. It doesn't verify claims."
@@ -182,6 +182,8 @@ mission_lab:
             correct: false
             feedback: "Polished wording alone does not establish that the Skill loaded or the facts are supported."
       stuck:
+        - problem: "Studio says “We couldn't create your agent”."
+          solution: "Look in **Agents** for **RFP Response Agent** before creating another agent. If you find it, reopen it and check the original **Preview** conversation. Send the RFP prompt only if it wasn't posted."
         - problem: "The Skill does not load."
           solution: "Inspect its description first."
         - problem: "The CSV is missing."
@@ -473,7 +475,7 @@ Configure, Inspect, Test and Verify take about 30 minutes; Author and Explore ar
 
 **Outcome:** An RFP Response Agent with reviewed Work IQ access and concise base instructions.
 
-1. Open [Copilot Studio](https://copilotstudio.microsoft.com/). On **Home**, select **Agent** to create an agent on the **Microsoft Copilot harness**, not the **Standard harness**. On **Build**, replace **Untitled Agent** with:
+1. Open [Copilot Studio](https://copilotstudio.microsoft.com/). If a welcome notice appears, review the **Terms of use**. If you agree, select the checkbox and then **Close**. Select your assigned environment. On **Home**, select **Agent** to create an agent on the **Microsoft Copilot harness**, not the **Standard harness**. On **Build**, replace **Untitled Agent** with:
 
 ```text
 RFP Response Agent
@@ -518,13 +520,15 @@ Ask a clarifying question when the request is ambiguous. Keep answers concise un
 
 **Outcome:** The rfp-response Skill attached, with its description and answer library inspected.
 
-1. Download [rfp-response.zip](assets/rfp-response.zip?raw=true), then open **Build → Skills → + → Upload a skill** and choose the ZIP. Wait for **Saving skill...** to finish and confirm **rfp-response** appears above Work IQ.
+1. Download [rfp-response.zip](assets/rfp-response.zip?raw=true), then open **Build → Skills → + → Upload a skill** and choose the ZIP. After **Saving skill...**, look for **rfp-response** under **Skills**.
+
+   If Studio says **Skill may not be fully saved**, check the agent before uploading again. Open **rfp-response** if it is listed. If its file tree contains `SKILL.md`, `references/answer-library.md` and `scripts/check_proposal.py`, continue with that copy.
 
 The package describes fictional **Aventra Software Group**, so Aventra appears in output despite the instructions saying “our organization.” Replace those references with approved company material for real deployment. Uploads accept `SKILL.md` or a ZIP containing it, with YAML **name** and **description** fields. **Create from blank** is a separate authoring option.
 
 Uploading gives the agent a permanent ID and makes **Evaluate** and **Monitor** available, but this alone does not confirm that all configuration is saved. Select **Save** if enabled and wait for **Your agent has been saved.** before opening Preview. The **Draft** badge can remain on a saved, unpublished agent.
 
-2. Select **rfp-response** to open its files. In `SKILL.md`, read **Name**, **Description**, and **Instructions**. Notice how phrases such as “respond to this RFP” match likely user requests.
+2. In **rfp-response**, open `SKILL.md` and read **Name**, **Description**, and **Instructions**. Notice how phrases such as “respond to this RFP” match likely user requests.
 
    In the file tree, open **references/answer-library.md** and review the approved answers. Use the **…** button beside **X** to find **Download** and **Replace**, then close the viewer with **X**.
 
@@ -538,7 +542,7 @@ Uploading gives the agent a permanent ID and makes **Evaluate** and **Monitor** 
 - Edit its read-only Name and Instructions fields directly. — Uploaded fields are read-only; blank-authored Skills are the editable-in-place case.
 - **Download, edit the package, then use Replace. — Correct.** An authoring chat does not synchronize the installed package automatically.
 
-**If upload fails:** Keep the exact validation error. Check for `SKILL.md` with YAML name and description and ask your facilitator; a failed upload is not an attached Skill.
+**If Studio rejects the ZIP with a validation error:** Keep the exact error. Check for `SKILL.md` with YAML name and description and ask your facilitator; a failed upload is not an attached Skill.
 
 ## Test: Test the Skill with an RFP
 
@@ -554,12 +558,12 @@ We are bidding on this RFP. Draft our response.
 
 The sample's fixed submission date has passed; a deadline warning is careful behavior, not a failed run.
 
-2. Expand the `rfp-response` card in the activity trace. Look for `skill: rfp-response` under **Input**. It shows which skill the agent selected.
+2. Expand the `rfp-response` card in the activity trace. Look for `skill: rfp-response` under **Input**. It shows which skill the agent selected. If the trace marks the run as incomplete, selection does not mean the skill finished. Check which files the agent returned.
 
    <picture><img src="images/skill-load-trace.webp" alt="Expanded Using skill: rfp-response trace showing the matched description and skill input."></picture>
 
 3. Read the summary for the proposed approach and anything the agent needs from you.
-4. Download and open the Markdown proposal, the PDF, and `proposal-checks.csv`. Check that the proposed fee is the same in the PDF and the Markdown. If the CSV lists a line number, find that line in the Markdown.
+4. Download and open the Markdown proposal, the PDF, and `proposal-checks.csv`. Check that the proposed fee is the same in the PDF and the Markdown. If both quote only Westbrook's budget, Aventra's fee is still missing. If the CSV lists a line number, find that line in the Markdown.
 
    <picture><img src="images/uc1-output-files.webp" alt="Preview reply listing the Markdown proposal, PDF proposal, and CSV checklist, with download cards for all three."></picture>
 
@@ -572,6 +576,8 @@ The sample's fixed submission date has passed; a deadline warning is careful beh
 **Quick check:** What shows that the agent selected the Skill?
 - **The trace lists rfp-response under Input. — Correct.** Check the reply for the files it produced.
 - The answer sounds professional. — Polished wording does not establish that the Skill loaded or facts are supported.
+
+**If Studio says “We couldn't create your agent”:** Look in **Agents** for **RFP Response Agent** before creating another agent. If you find it, reopen it and check the original **Preview** conversation. Send the RFP prompt only if it wasn't posted.
 
 **If the Skill does not load:** Inspect its description first. **If the CSV is missing:** Ask the agent to run the bundled checker on the existing Markdown proposal and attach the CSV.
 

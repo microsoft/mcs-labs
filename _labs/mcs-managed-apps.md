@@ -211,7 +211,9 @@ If activity starts **App publish** before you authorize publishing, select **Sto
 
 The Studio shell is shown in light mode; the app itself uses the dark theme requested in Prompt 1. Your generated layout and current agenda totals may differ.
 
-Once the in-memory checks pass, continue in the same app-building conversation to add saved progress. If the preview copies outdated counts from the image or loses synchronization, correct that behavior before requesting storage.
+**If the preview shows a different timetable:** Compare the lab count and one lab's title and start time with the [published bootcamp agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/). In the same app-building chat, give Copilot that link and ask it to correct the preview's schedule. Recheck the count, title and time before connecting OneDrive.
+
+Continue in the same conversation once the schedule and progress controls pass the in-memory checks.
 
 > **Connection gate:** If the OneDrive for Business connection is in an error state, stop and report it before taking any other action. Do not treat a failed file read as proof that the file is missing.
 

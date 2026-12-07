@@ -147,7 +147,7 @@ These are planning timeboxes for a prepared tenant, not measured execution guara
 
 #### Create the agent
 
-1. Open [Copilot Studio](https://copilotstudio.microsoft.com/). On **Home**, select the **Agent** card. It creates an agent on the **Microsoft Copilot** harness. The harness was previously named GitHub Copilot, so the card's badge may still read **GitHub Copilot** in some environments, as in the screenshot below.
+1. Open [Copilot Studio](https://copilotstudio.microsoft.com/). If a welcome notice appears, review the **Terms of use**. If you agree, select the checkbox and then **Close**. Select your assigned environment. On **Home**, select the **Agent** card. It creates an agent on the **Microsoft Copilot** harness. The harness was previously named GitHub Copilot, so the card's badge may still read **GitHub Copilot** in some environments, as in the screenshot below.
 
     ![The Home page cards, with the Agent card carrying its harness badge (captured before the rename, so it reads GitHub Copilot)](images/uc1-home-agent-card.png)
 
@@ -235,19 +235,20 @@ These are planning timeboxes for a prepared tenant, not measured execution guara
     > A skill file must be a `SKILL.md`, or a `.zip` package that contains one. The `SKILL.md` must carry a **name** and **description** in YAML frontmatter - that description is what the orchestrator matches a user's request against when deciding whether to load the skill.
 
 1. Select the upload area and choose the `rfp-response.zip` you downloaded. Wait for
-    **Saving skill...** to finish (about 10 seconds). The dialog closes on its own.
+    **Saving skill...** to finish.
 
-1. **rfp-response** now appears under **Skills** in the rail, above the
-    **Work IQ** tool.
+1. Look for **rfp-response** under **Skills** in the rail. If Studio says **Skill may not be fully saved**, check the agent before uploading again. Open **rfp-response** if it is listed. If its file tree contains `SKILL.md`, `references/answer-library.md` and `scripts/check_proposal.py`, continue with that copy.
+
+    If Studio rejects the ZIP with a validation error instead, check the package against that error before retrying.
 
     ![The rfp-response skill attached under the Skills section](images/uc1-skill-attached.png)
 
     > [!IMPORTANT]
-    > Uploading the skill saves the agent. The URL changes from `/agents/new` to the agent's permanent ID, and the **Evaluate** and **Monitor** tabs become available. You can still select **Save** in the toolbar after later changes.
+    > The URL can change from `/agents/new` to the agent's permanent ID and the **Evaluate** and **Monitor** tabs can appear before all changes are saved. If **Save** is enabled, select it and wait for **Your agent has been saved.** before opening **Preview**.
 
 #### Inspect what you uploaded
 
-1. In the **Skills** section of the rail, select the **rfp-response** chip to open the skill.
+1. If the viewer isn't already open, select **rfp-response** under **Skills**.
 
 1. The viewer shows the package in a file tree, with the size of the selected file
     at the top right. `SKILL.md` opens first - its **Name** and **Description** come from the YAML
@@ -292,6 +293,8 @@ These are planning timeboxes for a prepared tenant, not measured execution guara
 
     ![The Preview message box with the RFP attached and the prompt typed](images/uc1-preview-attach.png)
 
+    If Studio says **We couldn't create your agent**, look in **Agents** for **RFP Response Agent** before creating another agent. If you find it, reopen it and check the original **Preview** conversation. Send the RFP prompt only if it wasn't posted.
+
 1. Look for the `rfp-response` card in the activity trace.
 
     ![The orchestrator using the rfp-response skill, with its reasoning about deadline, price and gaps](images/uc1-skill-loading.png)
@@ -299,7 +302,7 @@ These are planning timeboxes for a prepared tenant, not measured execution guara
     You didn't name the skill in the prompt. The agent selected it by matching your request to its description.
 
 1. Expand the `rfp-response` card in the activity trace. Look for `skill: rfp-response` under
-    **Input**. It shows which skill the agent selected.
+    **Input**. It shows which skill the agent selected. If the trace marks the run as incomplete, selection does not mean the skill finished. Check which files the agent returned.
 
     ![Expanded Using skill: rfp-response trace showing the matched description and skill input.](../instructions-skills-authoring/images/skill-load-trace.webp)
 
@@ -309,7 +312,8 @@ These are planning timeboxes for a prepared tenant, not measured execution guara
 1. Read the summary for the proposed approach and anything the agent needs from you.
 
 1. Download and open the Markdown proposal, the PDF, and `proposal-checks.csv`. Check that the
-   proposed fee is the same in the PDF and the Markdown. If the CSV lists a line number, find
+   proposed fee is the same in the PDF and the Markdown. If both quote only Westbrook's budget,
+   Aventra's fee is still missing. If the CSV lists a line number, find
    that line in the Markdown.
 
    ![Preview reply listing the Markdown proposal, PDF proposal, and CSV checklist, with download cards for all three.](../instructions-skills-authoring/images/uc1-output-files.webp)
