@@ -553,8 +553,9 @@ for (const [classic, modern, order] of bootcampLabs) {
     // Preserve every original block occurrence; the sequence contract also covers optional missions.
     const remainingBlocks = [...guidedPrompts, ...guidedOutputs];
     for (const prompt of [...indentedPrompts(original.content), ...indentedBlocks(original.content, '')]) {
-      // Retain the guided edition's agenda URL and the existing explicit export-format clarification.
-      const editionPrompt = prompt.replaceAll('/events/architecture-bootcamp-classic/', '/events/copilot-agents-bootcamp/')
+      // Retain the guided edition's agenda URL, the explicit export-format clarification and the Workflows quote template's
+      // own-address recipient, which stops the price-quote skill from mailing a placeholder address.
+      const editionPrompt = prompt.replaceAll('/events/architecture-bootcamp-classic/', '/events/copilot-agents-bootcamp/').replace(/^We have received this customer email: \[\]$/, 'We have received this customer email:\nCustomer email: [your lab email]\nRequest: [email body]')
         .replace(/^Export the latest snapshot\.$/, 'Export the latest snapshot as JSON and Markdown.');
       const index = remainingBlocks.indexOf(editionPrompt);
       assert.ok(index >= 0, `${modern}: missing or changed classic block: ${prompt.slice(0, 80)}`);
