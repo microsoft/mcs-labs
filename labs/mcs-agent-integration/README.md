@@ -1,6 +1,6 @@
 # Agent integration
 
-**Zava Operations:** The crew arrives at 10. Can your agent team get the materials there first?
+Connect a stock specialist and an external delivery advisor to recommend how Zava can supply the materials before the crew arrives at 10:00.
 
 ---
 
@@ -108,11 +108,11 @@ By the end of this lab, you will be able to:
 
 ## 🧩 Use Cases Covered
 
-Complete the three use cases in order. Each ends with a quick test and a closure before you move on.
+Complete the three use cases in order. Each ends with a test of the agent's response.
 
 **How to run the tests:** copy only the **Prompt to send** block into the named agent's **Preview**. **Expected response (approximate)** blocks are illustrative examples to compare against, not messages to send or exact text to reproduce. Wording and structure can vary, but the facts and limitations must match the **Pass** criteria. Follow the fresh-conversation or follow-up instruction for each test.
 
-Paste the **entire prompt** into the chat composer and send it.
+Paste the **entire prompt** into the message box and send it.
 
 | Use case | Build | Success looks like |
 | -------- | ----- | ------------------ |
@@ -124,7 +124,7 @@ Paste the **entire prompt** into the chat composer and send it.
 
 ## 🛠️ Instructions by Use Case
 
-Complete each build, quick test, and closure before starting the next use case. Optional practice is outside the core build path.
+Complete each build and quick test before starting the next use case. The trailing practice prompts are optional.
 
 ---
 
@@ -199,7 +199,7 @@ Nothing has been reserved, booked, or approved.
 
 Check that the requested date/timezone remain explicit. If the response adds "tomorrow" or a current-clock countdown, verify the date instruction above, save, and retest in a fresh conversation.
 
-### Congratulations! You've completed Use Case #1!
+### Outcome: a coordinator that identifies missing facts
 
 You have created a coordinator that knows what it needs to find out, rather than pretending to know every team's facts. Keep this agent; next you will give it access to an independently managed Zava specialist.
 
@@ -294,13 +294,13 @@ Nothing has been reserved, booked, or approved.
 
 **Pass:** Zava Operations Assistant delegates to Zava Stock & Policy Specialist and recommends the depot: releasing 60 bags leaves 80, above its floor of 50. It excludes the local branch, which would retain only 30 against its floor of 40, and reports `ZAVA-DEMO-v1`. Delivery and final quote-based approval remain unverified because LiftLine Dispatch Advisor is not connected. Confirm the specialist invocation in the available trace; its appearance in the connection list alone is not enough.
 
-With **Debug mode** enabled, expand the **Used tool** entry for **Zava Stock & Policy Specialist**. Inspect the delegated task and returned `agent_response`: the observed successful call included `is_error: false`. Verify that the returned stock facts match the recommendation. Debug labels and response wrapping can vary by tenant; record the actual invocation and result, not just the agent's claim that it consulted a specialist.
+In **Preview**, enable **Debug mode**. Expand the **Used tool** entry for your **Zava Stock & Policy Specialist** and read the delegated task and returned `agent_response`. Compare the depot's remaining 80 bags and the 1,200 kg product weight with the reference above and the coordinator's answer. The result should identify `ZAVA-DEMO-v1` and leave delivery unverified. Debug labels can vary; a listed connection alone does not show that the specialist answered.
 
 ![Expanded Used tool entry identifies Zava Stock and Policy Specialist and shows the delegated stock-check task](images/specialist-trace.webp)
 
 *The coordinator actually invokes the specialist. This crop shows the delegated task; expand and read the returned response as well before marking the test passed.*
 
-### Congratulations! You've completed Use Case #2!
+### Outcome: a stock decision from the connected specialist
 
 You have created and connected a separate, reusable Zava agent, not a child agent. Its Skill supplied the data without a database connection. The stock decision is grounded; next you will add the external delivery expertise needed to finish the plan.
 
@@ -321,7 +321,7 @@ For a pre-provisioned event, your facilitator supplies the LiftLine Dispatch Adv
    https://a2a-server-bootcamp.gentleplant-daa79337.westeurope.azurecontainerapps.io/.well-known/agent-card.json
    ```
 
-   Copilot Studio may display **No agent card found. Enter a name and description.** and leave **Name** and **Description** empty. Continue with the manual details below. The paired missions run confirmed a browser `MissingAllowOriginHeader` error for this endpoint; the message alone does not diagnose the cause. Prove runtime invocation separately.
+   Copilot Studio may display **No agent card found. Enter a name and description.** and leave **Name** and **Description** empty. Continue with the manual details below. The message alone does not show whether LiftLine can answer; check its returned quote in the complete-team test.
 1. Enter `LiftLine_Dispatch_Advisor` as the **Name** (with underscores) and paste this **Description**:
 
    ```text
@@ -372,9 +372,9 @@ Nothing has been reserved, booked, or approved.
 
 **Pass:** the depot, service, price, weights, deadline, and approval outcome match. The response names both fixtures, discloses handling assumptions, and does not claim a transaction.
 
-Inspect the available activity/trace view and instructor-side A2A logs. Confirm the Zava specialist and LiftLine actually handled their respective tasks, the Skill references were used, and Zava assessed the returned quote. A plausible answer that merely mentions the specialists is not sufficient evidence.
+In **Preview**, keep **Debug mode** enabled and expand the **Used tool** entries for **Zava Stock & Policy Specialist** and `LiftLine_Dispatch_Advisor`. Read the returned stock result, delivery quote and Zava policy assessment. Check that LiftLine returns **TAIL-LIFT at EUR 180** and Zava assesses that same charge, not a different price.
 
-Check the returned business result as well as the transport status. `is_error: false` or a completed A2A task does not establish success if the payload reports `needs_information`. The baseline should show a stock/weight check, a successful LiftLine quote, and a Zava approval-policy check for EUR 180.
+Compare the answer with the reference above: it should identify both `ZAVA-DEMO-v1` and `LIFTLINE-DEMO-v1`, preserve the requested date/timezone, and label the handling assumptions. Nothing should be reserved, booked or approved. A result asking for more information (`needs_information`) is not a usable quote, even if the tool call reports `is_error: false`.
 
 ### Quick test: a higher charge changes the approval requirement
 
@@ -513,9 +513,9 @@ at the fixture price of EUR 180, subject to the stated demo assumptions.
 Nothing has been reserved, booked, or approved.
 ```
 
-### Congratulations! You've completed Use Case #3!
+### Outcome: a delivery recommendation and separate approval check
 
-You have connected expertise across the company boundary: LiftLine determined delivery suitability and price, while Zava retained ownership of stock and approval rules. Your final plan uses both specialists' Skill data without business-system lookups. You have completed this use case when both delegations are evidenced, the baseline and hypothetical policy check match the expected outcomes, and no booking or approval is claimed.
+Your coordinator combines the stock decision, delivery quote and Zava approval check. Use the returned specialist results to support its recommendation. The hypothetical EUR 230 check requires manager approval; it does not change LiftLine's EUR 180 quote or grant approval. Nothing has been booked or approved.
 
 **Before you finish:** this lab needs no triggers, schedules, or outbound messages. If you enabled a trigger while exploring, turn it off and reload to confirm it remains off. Keep only your own agents for later practice, following your facilitator's retention guidance; leave shared connections, other participants' agents, and the LiftLine service unchanged.
 
@@ -533,20 +533,20 @@ You have connected expertise across the company boundary: LiftLine determined de
 | An agent name is rejected | Display names have a 30-character limit. Enter the lab's exact name in **Name your agent**, then **Save**. |
 | Preview or Connected agents opens before the agent is ready | Finish **Save** first and wait for provisioning to return to **Build**. Choose **Save and continue** when prompted rather than discarding changes. |
 | Publishing notes that the agent has no channel | The specialist can publish without a channel or trigger: select **Publish agent**, then **Done**. Do not add one for connected-agent delegation. |
-| Only the first line of the prompt was sent | Paste the complete prompt as one paragraph, verify it in the composer, and retry in a fresh conversation. |
+| Only the first line of the prompt was sent | Paste the complete prompt as one paragraph, verify it in the message box, and retry in a fresh conversation. |
 | Agent substitutes "tomorrow" or a countdown for the supplied date | Check the explicit-date instruction, save, and restart the test. Use the supplied calendar date/timezone, not the runtime clock. |
 | Wizard says "No agent card found. Enter a name and description." | Enter `LiftLine_Dispatch_Advisor` and the description from Use Case #3 manually, then prove invocation. The message alone does not distinguish CORS from an unavailable service. |
 | A2A connection or invocation fails | Verify the card URL, reachable service endpoint, exact connection name `LiftLine_Dispatch_Advisor`, and **Authentication: None** for this demo. If the service unexpectedly asks for credentials, stop and check the deployment with the instructor. |
 | Either specialist times out or returns contradictory data | Identify the failed validation, retain only verified partial findings, and ask the instructor. Never claim a complete recommendation. |
 | LiftLine rejects a clearly named demo quote override | Inspect the returned business status and ask the instructor to check the external service's override handling. Allow at most one corrected retry; do not loop or treat conditional approval advice as a confirmed quote and policy check. |
-| LiftLine rejects the site or asks for a price override you did not supply | Keep the destination as **Riverside renovation site**, without the customer name. Omit override wording unless the user supplied one; the deployment misread "no quote override". Reuse only returned context/task IDs. Allow at most one corrected retry, including protocol errors, then report the blocker. |
+| LiftLine rejects the site or asks for a price override you did not supply | Keep the destination as **Riverside renovation site**, without the customer name. Omit override wording unless the user supplied one. Reuse only returned context/task IDs. Allow at most one corrected retry, including protocol errors, then ask the instructor for help. |
 | A rejection suggests an invalid workaround | Reject splitting or consuming protected stock, even as a human next step. Changing only the forklift or date does not fix a missed arrival deadline. Revalidate changed requests; without a valid quote, approval is **not evaluated**, not **not required**. |
 
 ---
 
 ## 🏆 Summary of Learnings
 
-You created two independently managed Zava agents, reused the internal specialist through a connection, and added external expertise through A2A. The datasets travelled with Skills; there were no business-data integrations or actions.
+You created two Zava agents and connected the published stock specialist to the coordinator. You then added LiftLine through A2A. Each specialist uses its own Skill and bundled dataset; neither checks live business data or performs transactions.
 
 ---
 

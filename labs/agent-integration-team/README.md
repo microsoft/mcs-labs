@@ -48,6 +48,8 @@ Arrange access to create two **Microsoft Copilot harness** agents in the same en
 
 Arrange the hosted LiftLine service with its bundled `LIFTLINE-DEMO-v1` Skill, **Authentication: None**, and verified invocation **from Studio** before the exercise. Follow the [instructor preparation reference](https://microsoft.github.io/mcs-labs/labs/mcs-agent-integration/#appendix-instructor-preparation-and-liftline-build-prompt). Hosting is not a learner exercise.
 
+If you enabled a trigger while exploring in your own tenant, turn it off when finished. Keep or remove your own agents according to your tenant's requirements; leave shared connections and LiftLine unchanged.
+
 </details>
 
 **Exercise readiness for everyone:** sign in to [Copilot Studio](https://copilotstudio.microsoft.com/) with your assigned lab account, and select the assigned environment. You download the Skill ZIP in Exercise 2 and confirm the card URL in Exercise 3.
@@ -218,7 +220,7 @@ quote-based approval remain unverified. This is not yet a complete plan.
 Nothing has been reserved, booked, or approved.
 ```
 
-Enable **Debug mode**, expand **Used tool** for your specialist's actual display name, and read the delegated task and returned `agent_response`. The verified live call returned `is_error: false`; also verify that its business facts match the recommendation. Debug labels can vary. A connection-list entry or an agent's claim that it consulted a specialist is not sufficient.
+In **Preview**, enable **Debug mode**. Expand the **Used tool** entry for your **Zava Stock & Policy Specialist** and read the delegated task and returned `agent_response`. Compare the depot's remaining 80 bags and the 1,200 kg product weight with the reference above and the coordinator's answer. The result should identify `ZAVA-DEMO-v1` and leave delivery unverified. Debug labels can vary; a listed connection alone does not show that the specialist answered.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/specialist-trace-dark.webp"><img src="images/specialist-trace.webp" alt="Expanded Used tool entry for Zava Stock and Policy Specialist shows the delegated stock-check task."></picture>
 
@@ -274,7 +276,7 @@ Evaluate fictional LiftLine delivery from Zava Regional depot to Riverside: load
 
 If credentials are unexpectedly requested, stop and check with the instructor.
 
-**Reveal — When Studio can't read the card, your description is the routing contract.** The coordinator picks a connected agent from its name and description, so the description must say what LiftLine does, when to use it and what it doesn't own. A saved connection is still not proof: Exercise 4 checks that LiftLine is actually invoked and returns a usable quote.
+**Reveal — The description tells the coordinator when to call LiftLine.** The coordinator picks a connected agent from its name and description, so the description must say what LiftLine does, when to use it and what it doesn't own. A saved connection is still not proof: Exercise 4 checks that LiftLine is actually invoked and returns a usable quote.
 
 Card URL → Name and description → A2A connection → A2A invocation.
 
@@ -289,7 +291,7 @@ Card URL → Name and description → A2A connection → A2A invocation.
 
 **Exercise 4 · 7 minutes · Coordinator Preview and debug trace**
 
-Continue after `LiftLine_Dispatch_Advisor` is added. Verify both delegations and distinguish a quote from approval. **Outcome:** an evidenced delivery recommendation and a separate hypothetical policy assessment, with no transaction.
+Continue after `LiftLine_Dispatch_Advisor` is added. Verify both delegations and distinguish a quote from approval. **Outcome:** a delivery recommendation supported by returned specialist results, plus a separate hypothetical approval check.
 
 ### Run the complete-team baseline
 
@@ -322,7 +324,9 @@ An operations colleague must confirm real availability and any booking.
 Nothing has been reserved, booked, or approved.
 ```
 
-Inspect the activity/debug trace and ask the instructor to inspect A2A logs. Confirm a Zava stock/weight check, a LiftLine quote using its Skill reference, then a Zava policy check of EUR 180. Read the business payload: `is_error: false` or a completed A2A task is not success if it says `needs_information`. Both fixture IDs, the preserved date/timezone, handling assumptions and no-transaction ending must be present.
+In **Preview**, keep **Debug mode** enabled and expand the **Used tool** entries for **Zava Stock & Policy Specialist** and `LiftLine_Dispatch_Advisor`. Read the returned stock result, delivery quote and Zava policy assessment. Check that LiftLine returns **TAIL-LIFT at EUR 180** and Zava assesses that same charge, not a different price.
+
+Compare the answer with the reference above: it should identify both `ZAVA-DEMO-v1` and `LIFTLINE-DEMO-v1`, preserve the requested date/timezone, and label the handling assumptions. Nothing should be reserved, booked or approved. A result asking for more information (`needs_information`) is not a usable quote, even if the tool call reports `is_error: false`.
 
 ### Separate a hypothetical charge from the quote
 
@@ -359,7 +363,7 @@ Zava stock check → LiftLine quote → Zava approval check → Human next step.
 
 **Answer: B.** Neither a new quote nor an approval was requested or granted. Zava owns the policy and the assessment is hypothetical.
 
-**Stuck?** Inspect the task and returned business status. This deployment rejected a destination containing the customer name and misread "no quote override" as a price-change request. Keep the site name alone and omit override wording unless supplied. Reuse only returned context/task IDs. Allow at most one corrected retry, including protocol errors, then report the blocker to the instructor; do not keep rephrasing or invent a plan.
+**Stuck?** Inspect the delegated task and returned result. Keep the destination as Riverside renovation site, without the customer name, and omit quote-override wording unless supplied. Reuse only returned context/task IDs. Allow at most one corrected retry, including protocol errors, then ask the instructor for help; do not keep rephrasing or invent a plan.
 
 **Check your result:** Your trace contains returned Zava stock and policy results and a usable LiftLine quote—not just a connected card or plausible answer. The separate EUR 230 assessment requires approval, without changing the quote or granting approval; unresolved delegation remains a blocker.
 
@@ -503,17 +507,14 @@ Changed constraint → Responsible specialist → Trace and result → Accept or
 
 ## 🏁 Finish and cleanup
 
-Finish only when your trace supports the stock, dispatch and policy findings. If LiftLine doesn't answer, you have a verified internal team, not a completed full-team exercise.
+Your coordinator now combines the stock decision, delivery quote and Zava approval check. Use the returned specialist results to support its recommendation. If LiftLine doesn't answer, only the stock decision is verified; delivery and quote-based approval remain unavailable.
 
 - **Separate responsibilities:** you own both Studio agents. The connected specialist is separately created and published and holds the stock/policy Skill; this is not a different-owner permission test.
 - **Evidence before confidence:** a public card, connection-list entry or fluent answer does not prove successful delegation. Inspect the returned business result.
 - **Advisory boundary:** a quote is not approval; approval required is not approval granted. Nothing is reserved, booked, sent or approved.
+- **Production readiness:** production would require separate authentication, authorization, data-freshness checks, deterministic validation and human approval; these demo instructions are not security controls.
 
 **Reflect:** Which decisions in your work belong to another team, and what trace evidence would you require before relying on its agent?
-
-This lab needs no triggers, schedules or outbound messages. If you enabled a trigger while exploring, turn it off and reload to confirm it remains off. Retain only your own agents according to facilitator guidance; leave shared connections, others' agents and LiftLine unchanged.
-
-Production would require separate authentication, authorization, data-freshness checks, deterministic validation and human approval; these demo instructions are not security controls.
 
 ## 📚 Sources and instructor reference
 
