@@ -225,9 +225,10 @@
   .aha-content { padding: 0 24px 24px; }
   .aha-line { font: 700 clamp(28px, 3vw, 38px)/1.12 var(--font-display); letter-spacing: -.025em; margin: 6px 0 16px; }
   .aha-content > p:not(.aha-line) { color: var(--muted); }
-  .flow { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 20px 0 0; padding: 0; }
-  .flow li { border: 1px solid var(--border-strong); border-radius: 999px; padding: 5px 13px; color: var(--accent-text); font-size: 14px; }
-  .flow li:last-child { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; list-style: none; margin: 20px 0 0; padding: 0; }
+  .flow li { position: relative; border: 1px solid var(--border-strong); border-radius: 999px; padding: 5px 13px; color: var(--accent-text); font-size: 14px; }
+  /* Every step looks the same so the last one doesn't read as the "correct answer"; arrows show the order. */
+  .flow li:not(:last-child)::after { content: "→"; content: "→" / ""; position: absolute; right: -21px; top: 50%; transform: translateY(-50%); color: var(--muted); }
   .aha[open] .aha-content { animation: mission-reveal .45s cubic-bezier(.16, 1, .3, 1); }
   .knowledge-check { min-width: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--success-bg); margin: 24px 0 0; padding: 16px 20px 20px; }
   .knowledge-check legend { color: var(--success); font-size: 14px; font-weight: 650; padding: 0 8px; }
