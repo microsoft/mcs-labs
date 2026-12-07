@@ -9,9 +9,10 @@ event_id: bootcamp-latest
 #   * "module" rows reference first-class entities in the _modules collection.
 #     `title:` and `duration:` on the row override the module's own values.
 #   * "lab" rows reference _labs/<slug>.md. `duration:` overrides the lab's own.
-#   * Modules run 1-16 and labs run 1-12, in chronological order. Active module
-#     numbers match their decks in `presentations/bootcamp-latest/`. Unused decks
-#     remain in that folder for other deliveries; their numbers are historical.
+#   * Modules run 1-17 and labs run 1-12, in chronological order. Decks in
+#     `presentations/bootcamp-latest/` are numbered for the Copilot & Agents
+#     Bootcamp (architecture-bootcamp.yml), so from Module 6 onward this archived
+#     agenda's module numbers are one higher than its deck numbers.
 #   * Labs use `mcs-<module-slug>`; the standalone Copilot Code lab uses
 #     `mcs-copilot-code`. Shared labs have Bootcamp-specific copies so other
 #     deliveries retain their existing content. Shared modules and their paired
