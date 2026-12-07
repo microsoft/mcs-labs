@@ -35,7 +35,7 @@ mission_lab:
   prerequisites:
     - "Sign in to [Copilot Studio](https://copilotstudio.microsoft.com/) with your provided training account and select its assigned environment."
     - "Open [Outlook](https://outlook.office.com/) with the same account."
-  pacing: "Automate tasks, Inspect routing, Classify email and Review replies take about 45 minutes, or up to 60 minutes if you are new to the workflow designer; Handle inventory and Generate quotes are optional."
+  pacing: "Exercises Automate tasks, Inspect routing, Classify email and Review replies take about 45 minutes, or up to 60 minutes if you are new to the workflow designer; exercises Handle inventory and Generate quotes are optional."
   missions:
     - id: time-block
       verb: Automate tasks
@@ -52,9 +52,11 @@ mission_lab:
             In Copilot Studio, select **Workflows → New workflow**. It opens as **Untitled workflow** in **Draft**. Rename it **To Do Time Block**: select the name in the designer header (*Click to rename*), type it, and press **Enter**.
         - title: "Switch to a To Do trigger and add an agent"
           instruction: |
+            Use the **Microsoft To-Do (Business)** connector, not the Consumer one, which is for personal Microsoft accounts.
+
             Select the **Start** node and switch **Trigger type** from **Manual** to **Connector**. Select **Select trigger...**, search `to-do`, and under **Microsoft To-Do (Business)** select **When a new to-do in a specific folder is created**. In **Connection**, wait for your training-account connection to resolve and reuse it. Only if it is missing or incorrect, select **Create new connection → Create** and sign in with your training account. In **To-do list**, select **Tasks**; the **Needs setup** badge clears.
 
-            Select **+ → Agent** after the trigger, reuse the connected training identity, and choose the option to create a new agent in this workflow. Configure its **Instructions** and **Tools** in the agent settings.
+            Select **+ → Agent** after the trigger, reuse your training-account connection, and choose **New agent for this workflow**.
           screenshot:
             title: the To Do trigger on your Tasks list
             src: /labs/workflows-autonomous/images/uc1-trigger-tasks-list.webp
@@ -64,12 +66,12 @@ mission_lab:
             height: 355
             caption: "Pick the Business trigger; the Consumer one targets personal Microsoft accounts."
         - title: "Start the goal in Instructions"
-          instruction: "Paste this first fragment into the agent's **Instructions**. Add a space, type **/**, and insert the trigger's **Title** dynamic token before the next fragment. An **Apply to each** loop can appear when this array-item token is inserted."
+          instruction: "Paste this first fragment into the agent's **Instructions**. Add a space, type **/**, and insert the trigger's **Title** dynamic token before the next fragment. An **Apply to each** loop can appear on the canvas when you insert this token; that's expected."
           prompt_label: Agent · Instructions · Before Title token
           prompt: |-
             Find a time that is appropriate for this task
         - title: "Complete the goal after the Title token"
-          instruction: "Add a separating space after the actual **Title** token and continue with this exact fragment. Do not leave a literal placeholder instead of the token."
+          instruction: "Add a space after the **Title** token and paste this second fragment."
           prompt_label: Agent · Instructions · After Title token
           prompt: |-
             on my calendar in the next couple of business days and block that time on my calendar to work on this task. Then update the to-do with a due date a week out from the time block we created. Add appropriate notes and suggestions in the notes on key things I might want to consider. Also set a reminder 2 days before the due date. Make sure that the format of the Calendar notes and To-Do are formatted properly for the user to be able to read them well. Only schedule the time block within my normal working hours of 8:00 AM to 5:00 PM.
@@ -81,11 +83,17 @@ mission_lab:
             width: 1240
             height: 465
             caption: "The Title chip can display its expression instead of the word Title."
-        - title: "Grant the specific tools and publish deliberately"
+        - title: "Add the agent's tools and publish"
           instruction: |
-            Select the **Agent** node on the workflow canvas to open its settings. In that agent's **Tools** section, select **+** and add **Find meeting times** and **Create event** from **Office 365 Outlook**, plus **Update to-do** from **Microsoft To-Do (Business)**. These tools must appear in the agent's **Tools** list; do not add them as separate connector nodes on the workflow canvas. Check connector names; similarly named Eventbrite actions are not calendar tools. Reuse your training-account connections and enable **Web search** in the same agent settings.
+            Select the **Agent** node on the workflow canvas to open its settings. In that agent's **Tools** section, select **+** and add these three tools:
 
-            **Save → Publish** and verify **Enabled** before adding the task.
+            - **Find meeting times** from **Office 365 Outlook**
+            - **Create event** from **Office 365 Outlook**
+            - **Update to-do** from **Microsoft To-Do (Business)**
+
+            These tools must appear in the agent's **Tools** list; do not add them as separate connector nodes on the workflow canvas. Reuse your training-account connections. Then scroll down in the agent settings and turn on **Web search**.
+
+            Select **Save → Publish**, then check that the workflow shows **Enabled** before adding the task.
           screenshot:
             title: the published To Do Time Block workflow
             src: /labs/workflows-autonomous/images/uc1-workflow-published.webp
@@ -95,7 +103,7 @@ mission_lab:
             height: 820
             caption: "Apply to each appears automatically when the Title token is inserted."
         - title: "Create the original sample task"
-          instruction: "Open the [Microsoft To Do app](https://to-do.office.com/), select your **Tasks** list and add the task title below. It requests a personal planning block, not a booking or invitation to a venue. Do not authorize external reservations or outreach."
+          instruction: "Open the [Microsoft To Do app](https://to-do.office.com/), select your **Tasks** list and add the task title below. The agent only blocks time on your calendar to work on this task; it doesn't book the venue."
           prompt_label: Microsoft To Do · Tasks · Task title
           prompt: |-
             Book Skull's Rainbow Room in Nashville for Next Friday
@@ -105,10 +113,10 @@ mission_lab:
 
             In the run diagram, follow **Trigger → Apply to each → Agent**. Select the **Agent** node to read its tool calls and output. Look for **Find meeting times**, **Create event** and **Update to-do**.
 
-            Open the task in [Microsoft To Do](https://to-do.office.com/) and the event in [Outlook Calendar](https://outlook.office.com/calendar/). Check for a calendar block within **8:00 AM–5:00 PM**, a task due date one week after that block, a reminder two days before the due date and readable notes. Check displayed timezones and the actual date chosen for **Next Friday**; relative-date interpretation can vary. Verify the saved task and event, not only what the agent says it did.
+            Open the task in [Microsoft To Do](https://to-do.office.com/) and the event in [Outlook Calendar](https://outlook.office.com/calendar/). Check that your calendar has a new time block during working hours and that the task now has a due date, a reminder and notes. Don't worry if the agent reads **Next Friday** differently than you expect or if times look shifted because of timezones. Verify the saved task and event, not only what the agent says it did.
       reveal:
         title: "Dynamic data turns a goal into a per-item action"
-        line: "Title supplies the task; tools supply the capabilities; verification supplies the evidence."
+        line: "The Title token tells the agent which task to plan; its tools let it update your calendar and the task."
         explanation: "An agent can choose how to satisfy a goal rather than replay one fixed action. Calendar and task checks remain necessary."
         flow: ["New task → Title token", "Agent → calendar and task tools", "Calendar block + updated task"]
       check:
@@ -130,11 +138,11 @@ mission_lab:
       steps:
         - title: "Open the starter and set up node connections"
           instruction: |
-            Select **Workflows → Order Management Workflow → Build** in your assigned environment.
+            Select **Workflows → Order Management Workflow → Build**.
 
-            Select each node on the canvas, including nodes in every branch. Where a **Connection** field is shown, select a connection for your training account. Reuse an existing working connection; if none is available, select **Create new connection**, complete the setup and select the new connection.
+            Select each node on the canvas, including nodes in every branch. Where a **Connection** field is shown, select your training-account connection, or select **Create new connection** if there isn't one.
 
-            The **Human review** connection is not created by default. Open that node and create its connection manually using **Create new connection** in **Connection**. Complete the setup, then select the new connection. If you already created it, reuse it. Resolve missing-connection warnings on all nodes before publishing; an unconnected node can block publication even if your next test uses another branch.
+            The **Human review** connection may not be created by default. If it isn't, open that node, select **Create new connection** in **Connection**, complete the setup and select the new connection. If you already created it, reuse it. Resolve missing-connection warnings on all nodes before publishing; an unconnected node can block publication even if your next test uses another branch.
 
             **If your Outlook isn't in English:** the workflow is set to the English folder names *Inbox* and *Archive*, so it can't find your folders. Choose them yourself:
 
@@ -142,7 +150,7 @@ mission_lab:
             - Open **Archive email** in the **Other** branch, select **Folder**, and choose your archive folder.
         - title: "Follow the email through the workflow"
           instruction: |
-            Use **When a new email arrives** from **Office 365 Outlook**, not **Outlook.com**. Open the trigger and select its **Connection** for your training account. Keep the **Subject filter** matching emails containing **Order Management**.
+            Open the trigger: **When a new email arrives** from **Office 365 Outlook**, not **Outlook.com**. Leave its **Subject filter** as it is: only emails whose subject contains **Order Management** start the workflow.
 
             Follow the canvas to **Classify**, then explore the **Quote Request**, **Supplier Delay**, **Customer Inquiry**, and **Other** branches. Notice that each branch handles a different kind of email.
       reveal:
@@ -164,7 +172,7 @@ mission_lab:
       title: "Classify a quote and route an unrelated email"
       minutes: 5
       tool: Classify · Outlook · Activity
-      brief: "Classify a quote without dispatching it, then prove the Other branch archives one test."
+      brief: "Test how Classify labels a quote request, then send an email that the Other branch archives."
       outcome: "Quote Request node output plus a separate successful Other run and actual archived message."
       steps:
         - id: route-configure
@@ -201,17 +209,17 @@ mission_lab:
         - id: route-2
           title: "Publish the workflow"
           instruction: |
-            Confirm every node that requires a connection has one selected, including **Human review**. Select **Save** (or **Ctrl+S**) then **Publish**. Wait for **Published**, then return to **Workflows** and confirm **Enabled**. If publishing reports a missing connection, open the named node, create or select its connection, then save and publish again.
-          help: "If **Publish** is unavailable after the node test, open **Classify** → **Configure**. Reselect an available model next to **Input to classify**, then **Save** and try **Publish** again."
+            Confirm every node that requires a connection has one selected, including **Human review**. Select **Save** (or **Ctrl+S**) then **Publish**. Wait for **Published**, then return to **Workflows** and confirm **Enabled**.
+          help: "If publishing reports a missing connection, open the named node, create or select its connection, then save and publish again. If **Publish** is unavailable after the node test, open **Classify** → **Configure**. Reselect an available model next to **Input to classify**, then **Save** and try **Publish** again."
         - id: route-3
           title: "Address the Other test to yourself"
           instruction: |
-            Open Outlook. If **Your privacy matters** appears, read it and select **Continue**. Compose a message to your own training account and use **Check names** if necessary. Paste this subject; do not send until the next step supplies the body.
+            Open Outlook. If **Your privacy matters** appears, read it and select **Continue**. Compose a new message, enter your own email address in **To** and paste this subject. Don't send it yet; you'll add the body in the next step.
           prompt_label: Outlook · Other test · Subject
           prompt: |-
             Order Management - Congratulations! Your order desk has been selected
         - id: route-4
-          title: "Send the synthetic Other sample"
+          title: "Send the promotional test email"
           instruction: "Paste this sample promotional message and select **Send**."
           prompt_label: Outlook · Other test · Body
           prompt: |-
@@ -242,18 +250,18 @@ mission_lab:
             caption: "The Other branch archives the promotional email."
       reveal:
         title: "Classification is not delivery"
-        line: "A node test proves routing output; an end-to-end test proves an action."
-        explanation: "Quote Request was a node-only result. The separate Other email exercised the connector trigger and Archive action. A green run does not replace checking the destination mailbox."
+        line: "Run node only shows the category; a real email runs the whole workflow, including Archive email."
+        explanation: "The Quote Request test ran only Classify. The promotional email started the workflow from Outlook and ran Archive email. You also checked your archive folder, because a successful run alone doesn't show where the email ended up."
         flow: ["Body sample → category", "Self-email → trigger", "Other → Archive → mailbox verification"]
       check:
-        question: "Does the Quote Request result prove the Price Quote Agent sent mail?"
+        question: "Does the Quote Request test mean a quote email was sent?"
         options:
-          - text: "No. Run node tested classification only; downstream delivery needs a separate verified test."
+          - text: "No. Run node only ran Classify; nothing after it ran."
             correct: true
-            feedback: "Correct. Keep node output, executed workflow paths, and received messages distinct."
+            feedback: "Correct. To see an action happen, send a real email, as you did for Other."
           - text: "Yes. A successful category test executes every action in that branch."
             correct: false
-            feedback: "Run node did not execute the specialist or send a quote."
+            feedback: "Run node ran only Classify; no quote was sent."
     - id: review
       verb: Review replies
       title: "Approve a grounded reply, then verify delivery"
@@ -265,16 +273,16 @@ mission_lab:
       steps:
         - title: "Inspect the grounded drafting step"
           instruction: |
-            In your workflow, open **Classify → Customer Inquiry → Copilot**. Confirm **Customer question** uses the incoming email **Body**. Read the supplied prompt in place: it searches the connection owner's earlier email threads, drafts an answer when evidence exists, and otherwise drafts a holding reply without invented facts, addressed **Dear Customer,** and signed **Contoso Electronics Order Management**.
+            In Copilot Studio, go back to **Workflows → Order Management Workflow → Build** and open **Classify → Customer Inquiry → Copilot**. **Customer question** uses the incoming email **Body**. Read the prompt that's already there and keep it as it is. It searches your earlier emails for an answer. If it finds one, it drafts a reply; if not, it drafts a holding reply without invented facts.
 
-            Keep the supplied prompt; this summary is not a replacement. The Copilot node provides read-only Microsoft 365 retrieval/drafting; the downstream reply node performs dispatch.
+            The Copilot node only reads and drafts. The **Reply to email** node later sends the reply.
         - title: "Inspect the human decision and reply fields"
           instruction: |
-            In **Human review**, confirm the connection you created earlier is selected. If it is missing, use **Connection → Create new connection**, complete the setup and select it before publishing. Confirm the message includes the Copilot draft, delivery is **Outlook**, reviewer is incoming **From**, and the single **Yes/No** input is **Approve**, question **Send proposed reply?**.
+            Open **Human review**. It sends the Copilot draft through **Outlook** to the sender of the incoming email (**From**); because you email yourself, you are the reviewer. It asks **Send proposed reply?** with one **Yes/No** input named **Approve**.
 
-            Follow **If/Else → Approve Equals Yes** to **Reply to email**. The Else branch leads to **Flag email** instead.
+            Next, the **If/Else** node checks your answer: **Yes** leads to **Reply to email** and **No** leads to **Flag email**.
         - title: "Prepare the inquiry subject"
-          instruction: "Compose a new Outlook message addressed only to your resolved training account. Paste this subject; add the body in the next step before sending."
+          instruction: "Compose a new Outlook message to your own email address. Paste this subject; add the body in the next step before sending."
           prompt_label: Outlook · Customer Inquiry · Subject
           prompt: |-
             Order Management - Question about iPad Air warranty and MDM
@@ -291,9 +299,9 @@ mission_lab:
             IT, Alpine Ski House
         - title: "Wait for the draft, then review it"
           instruction: |
-            In Copilot Studio, open **Workflows → Order Management Workflow**, then select **Activity**. Select **Refresh** and open the run that started after you sent the test email. If it has not appeared, wait a few minutes and refresh before sending another email. In the run diagram, follow **Classify → Customer Inquiry**. **Copilot** drafts first; **Human review** then waits for your response. Trigger pickup, drafting, and approval-email delivery are separate waits.
+            In Copilot Studio, open **Workflows → Order Management Workflow**, then select **Activity**. Select **Refresh** and open the run that started after you sent the test email. If it has not appeared, wait a few minutes and refresh before sending another email. In the run diagram, follow **Classify → Customer Inquiry**. **Copilot** drafts first; **Human review** then waits for your response.
 
-            In Outlook, open **Action Needed: Review Customer Enquiry Reply** and read the proposed response. A holding reply is valid when the mailbox lacks warranty/MDM information.
+            In Outlook, open **Action Needed: Review Customer Enquiry Reply** and read the proposed response.
 
             Choose **Yes** under **Approve**, then **Submit** to send the reply. If it contains unsupported facts, choose **No → Submit** instead: the original email is flagged and **Reply to email** is skipped.
         - title: "Verify the reply and the completed route"
@@ -301,8 +309,7 @@ mission_lab:
             Open the received reply in Outlook and compare it with the draft you approved.
 
             Return to the same run in **Order Management Workflow → Activity**. In the run diagram, confirm **Succeeded** and that **Copilot → Human review → If → Reply to email** executed. **Flag email** and **Archive email** are skipped on this approved route; that is expected.
-
-            If the approval is missing, inspect whether Copilot is still drafting or Human review is waiting, then check reviewer and Connection. Repair only an unresolved/incorrect connection and republish. Check the original run before sending another message to avoid duplicate approvals.
+          help: "If the approval email doesn't arrive, open the run and check whether **Copilot** is still drafting or **Human review** is waiting. If **Human review** is waiting, check its connection. Don't send the test email again; each new email starts another approval."
           screenshot:
             src: /labs/workflows-autonomous/images/inquiry-path-succeeded.webp
             src_dark: /labs/workflows-autonomous/images/inquiry-path-succeeded-dark.webp
@@ -313,8 +320,8 @@ mission_lab:
             caption: "The approved inquiry follows the Reply to email branch."
       reveal:
         title: "Grounding and approval solve different problems"
-        line: "Evidence constrains the draft; a person authorizes the send."
-        explanation: "The Copilot node retrieves and drafts but does not send. Human review pauses the workflow, and the If branch allows the reply only after Yes is submitted. Sparse training data can correctly produce a holding response."
+        line: "Copilot drafts the reply from your mailbox; you decide whether it is sent."
+        explanation: "The Copilot node retrieves and drafts but does not send. Human review pauses the workflow, and the If branch allows the reply only after Yes is submitted. When the mailbox has no answer, a holding reply is the right result."
         flow: ["Question → grounded draft", "Human review → Yes + Submit", "Reply → received message + successful run"]
       check:
         question: "The mailbox has no evidence about the warranty. What is an acceptable draft?"
@@ -340,7 +347,7 @@ mission_lab:
 
             In your Order Management workflow, select **Classify → Supplier Delay → + → Agent**. Keep **New agent for this workflow** and the default available model. Select **Expand** and name the node **Inventory Task Agent**.
 
-            In the **Inventory Task Agent** settings, under **Tools → Model Context Protocol (MCP servers)**, add **Microsoft Dataverse MCP Server** and **Warehouse MCP Server** (detail title **Warehouse MCP**). Verify **Get restock date** and Dataverse operations as well as Connection. Reuse working connections. Only for **No tools found**, remove the affected tool from this agent, re-add it, save/publish safely, and recheck operations. If still absent, stop and ask the proctor.
+            In the **Inventory Task Agent** settings, under **Tools → Model Context Protocol (MCP servers)**, add **Microsoft Dataverse MCP Server** and **Warehouse MCP Server** (detail title **Warehouse MCP**). Open each MCP server and check its list of tools: Warehouse MCP should list **Get restock date**, and Dataverse should list its operations. Check that **Connection** shows your account. If a server shows **No tools found**, remove it from this agent, add it again, save and publish, then check again. If the tools are still missing, ask the proctor.
         - title: "Set the inventory agent's instructions"
           instruction: "Paste the complete original block into **Instructions**. It limits the lookup and the columns written. Replace its two input placeholders with real dynamic content in the next step."
           prompt_label: Inventory Task Agent · Instructions
@@ -384,17 +391,15 @@ mission_lab:
             addDays(triggerOutputs()?['body/receivedDateTime'], 3)
             ```
 
-            This is a generated-expression reference, not a message to send. The Task due date is independent of the shipment ETA. If tool data has a past ETA, flag it for reconfirmation; do not invent a future date or warehouse location.
-
-            Set **Output → Structured output**: `sku` **Text** (the SKU named in the delay notice), `stock` **Number** (current warehouse stock for that SKU), and `risk` **Yes/No** (true if stock is zero). If offered, inspect **Request human assistance when unsure** as an ambiguity mechanism, not a substitute for tool verification.
+            Set **Output → Structured output**: `sku` **Text** (the SKU named in the delay notice), `stock` **Number** (current warehouse stock for that SKU), and `risk` **Yes/No** (true if stock is zero).
         - title: "Prepare the supplier delay subject"
           instruction: |
-            Select **Save → Publish** and confirm **Enabled**. In Outlook, address a new message only to yourself and paste this subject.
+            Select **Save → Publish** and confirm **Enabled**. In Outlook, compose a new message to your own email address and paste this subject.
           prompt_label: Outlook · Supplier Delay · Subject
           prompt: |-
             Order Management - Shipment delay - LumiRead E-Reader
         - title: "Send the supplier delay body"
-          instruction: "Paste the body and **Send** after checking the self-recipient. Use the existing run if one is already processing; repeated samples can create duplicate Tasks."
+          instruction: "Paste the body and select **Send**. Send it only once; each new email creates another Task."
           prompt_label: Outlook · Supplier Delay · Body
           prompt: |-
             Hello Contoso,
@@ -407,15 +412,15 @@ mission_lab:
             LumiRead Supply Team
         - title: "Check the tool calls and the created Task"
           instruction: |
-            In Copilot Studio, open **Workflows → Order Management Workflow**, then select **Activity**. Select **Refresh** and open the run that started after you sent the test email. If it has not appeared, wait a few minutes and refresh before sending another email. In the run diagram, select **Classify → Supplier Delay → Inventory Task Agent** and inspect the warehouse lookup, Dataverse describe/create operations, and structured output. Expected sample values are `sku = SKU-LUMI`, `stock = 0`, `risk = true` only if the actual lookup still returns zero stock. Preserve actual tool data rather than manufacturing the expected sample.
+            In Copilot Studio, open **Workflows → Order Management Workflow**, then select **Activity**. Select **Refresh** and open the run that started after you sent the test email. If it has not appeared, wait a few minutes and refresh before sending another email. In the run diagram, select **Classify → Supplier Delay → Inventory Task Agent** and inspect the warehouse lookup, Dataverse describe/create operations, and structured output. With the current sample data, expect `sku = SKU-LUMI`, `stock = 0` and `risk = true`. If the lookup returns different values, that's fine; check the Task against what the lookup returned.
 
-            Open [Power Apps](https://make.powerapps.com/) in the same environment, **Tables → Task**. Find your new **Restock delay - LumiRead E-Reader (16GB) (SKU-LUMI)** row. Use Subject **Filter by** and **Created On** to distinguish duplicates; **+N more** exposes columns, not more rows.
+            Open [Power Apps](https://make.powerapps.com/) in the same environment, **Tables → Task**. Find your new **Restock delay - LumiRead E-Reader (16GB) (SKU-LUMI)** row. Use Subject **Filter by** and **Created On** to distinguish duplicates.
 
-            Verify Description against the lookup, Priority **High** only for zero stock, and **Due Date = trigger arrival + three days** (accounting for displayed timezone). A blank due date or missing row is not a pass even if the run succeeded.
+            Check three things: the Description matches the lookup, Priority is **High** if stock is zero, and **Due Date** is three days after the email arrived (times can look shifted by timezone). If the row is missing or the due date is blank, the Task wasn't saved correctly, even if the run succeeded.
       reveal:
         title: "Structured output is not proof of persistence"
         line: "The tool result, typed output, and actual Task must agree."
-        explanation: "A sample warehouse can return stale dates. Preserve that limitation, keep the arrival-derived review date separate, and verify the actual Dataverse write rather than accepting a completion message."
+        explanation: "The warehouse is sample data, so its shipment date can be out of date. The Task's due date comes from when the email arrived, not from the shipment date. Check the saved Task row, not just the agent's completion message."
         flow: ["Delay → exact SKU lookup", "Stock → urgency + typed output", "Create one Task → inspect its fields"]
       check:
         question: "Which date should the Task's Due Date use?"
@@ -437,11 +442,11 @@ mission_lab:
       steps:
         - title: "Inspect the assigned specialist, not another attendee's agent"
           instruction: |
-            The earlier **Run node** test did not run this agent; this extension is a separate end-to-end test. Use only your assigned **Price Quote Agent** under **Agents → Build**. Self-paced users must provide the SharePoint Sales & Pricing Guide and Dataverse Adventure Works/Fabrikam account records; these are not in the solution package. Ask the proctor for missing event assets.
+            Open **Agents** and select your assigned **Price Quote Agent**. Self-paced users must provide the SharePoint Sales & Pricing Guide and Dataverse Adventure Works/Fabrikam account records; these are not in the solution package. Ask the proctor for missing event assets.
 
-            Inspect **Tools: Microsoft Dataverse MCP Server and Mail**, **Knowledge: Order Management** (SharePoint), and **Skills: price-quote**. The broad instructions describe the role; the skill defines account/employee lookup, tier, SKU/list price, discounts, terms, lead time, and sending. Read it before running because it can send mail.
+            Inspect **Tools: Microsoft Dataverse MCP Server and Mail**, **Knowledge: Order Management** (SharePoint), and **Skills: price-quote**. The broad instructions describe the role; the skill defines account/employee lookup, tier, SKU/list price, discounts, terms, lead time, and sending.
 
-            Verify operation lists as well as connections: the current **Mail** tool includes **Send draft message**, **Reply to message**, and **Search messages**; labels can differ by connector version. Dataverse should expose **Read query**, **Create record**, **Update record**. Reuse healthy connections. For **Not Connected**, connect your account and wait for operations to load before choosing **Done**. Only for **No tools found**, re-add that affected tool from MCP, save/publish, and recheck. Stop if operations remain absent; Succeeded with an inability explanation is not quote completion.
+            Check each tool's operations and connection. **Mail** should list **Send draft message**, **Reply to message** and **Search messages** (labels can differ slightly by connector version). Dataverse should list **Read query**, **Create record** and **Update record**. If a tool shows **Not Connected**, connect your account and wait for its operations to load before selecting **Done**. If a tool shows **No tools found**, remove it, add it again from MCP, then save and publish. If operations are still missing, ask the proctor.
 
             Keep the agent **Published**; save/publish changes if needed. Only published agents appear in the workflow selector.
         - title: "Pass the request to the published agent"
@@ -455,7 +460,7 @@ mission_lab:
             Customer email: [email sender]
             Request: [email body]
         - title: "Prepare the quote request subject"
-          instruction: "Compose an Outlook message only to your resolved training account. Paste this subject before adding the body."
+          instruction: "Compose a new Outlook message to your own email address. Paste this subject before adding the body."
           prompt_label: Outlook · Quote Request · Subject
           prompt: |-
             Order Management - Quote request - Adventure Works
@@ -481,16 +486,18 @@ mission_lab:
             Open Outlook to confirm the actual quote arrived at your account. A claimed send or a green run with missing operations is insufficient. If required knowledge or tools are unavailable, record the blocker instead of claiming success.
         - title: "Optionally inspect the Fabrikam pricing answer"
           instruction: |
-            In the assigned agent's **Preview**, ask this original bonus question. Inspect Dataverse `read_query` for Fabrikam employee count and the SharePoint tier/discount evidence. The classic sample expects **Mid** tier, but verify current data rather than assuming it. Keep tool recipients constrained; do not authorize mail to real customers.
+            Go to **Agents**, open **Price Quote Agent** and ask this question in its **Preview**. Inspect Dataverse `read_query` for Fabrikam employee count and the SharePoint tier/discount evidence. The classic sample expects **Mid** tier, but verify current data rather than assuming it.
           prompt_label: Price Quote Agent · Preview · Pricing question
           prompt: |-
             What are the iPad Air prices applicable to Fabrikam?
         - title: "Optionally reuse the sample email"
           instruction: |
-            This original template can invoke the sending skill. Replace the brackets with the sample quote request above in Preview. Inspect whether **price-quote** loads and verify any real outcome; do not infer completion from narration.
+            In the same **Preview**, paste this template. Replace **[your lab email]** with your own email address and **[email body]** with the quote request you sent earlier. The **price-quote** skill sends the quote by email, so it goes to you. Check that **price-quote** loads and that the quote arrives in your inbox.
           prompt_label: Price Quote Agent · Preview · Customer email template
           prompt: |-
-            We have received this customer email: []
+            We have received this customer email:
+            Customer email: [your lab email]
+            Request: [email body]
       reveal:
         title: "Reuse the capability, verify the result"
         line: "Publication exposes the specialist; its knowledge and tools still need evidence."
@@ -508,10 +515,10 @@ mission_lab:
   stuck:
     - problem: "A prepared workflow or optional asset is missing or inaccessible."
       solution: "Ask the proctor to check the training environment."
-    - problem: "No new email-triggered run appears."
+    - problem: "No run appears after you send a test email."
       solution: "Check Enabled and that the subject contains Order Management, then refresh Activity."
-    - problem: "The inquiry appears paused."
-      solution: "Inspect whether Copilot is drafting or Human review is waiting. Check reviewer/connection and Outlook; approve a safe draft with Yes then Submit. Never send duplicate tests just to bypass a waiting approval."
+    - problem: "The Customer Inquiry run seems stuck."
+      solution: "Open the run and check whether Copilot is still drafting or Human review is waiting. If Human review is waiting, find the approval email in Outlook, choose Yes, then Submit; if no email arrives, check the Human review connection. Don't send the test email again."
   finish:
     title: "A verified action is more than a green run"
     message: "You automated task planning, explored email classification, archived a promotional message, and reviewed an AI-drafted reply. Optional extensions add inventory tasks and a price-quote specialist."
@@ -519,7 +526,7 @@ mission_lab:
       - label: "Route"
         text: "Classify chooses a branch; its node-only test does not execute downstream actions."
       - label: "Review"
-        text: "Read-only grounding and human authorization precede the reply action."
+        text: "Copilot only drafts the reply; a person approves it before it is sent."
       - label: "Verify"
         text: "Check Activity and the resulting calendar event, task, mailbox, or record."
       - label: "Extend"
@@ -554,7 +561,7 @@ You'll start with a workflow that plans a To Do task. Then you'll classify email
 | --- | --- | --- | --- |
 | 300 | Maker / Developer | 45 minutes core | A planned task, classified email, and a reviewed reply |
 
-Automate tasks, Inspect routing, Classify email and Review replies take about 45 minutes, or up to 60 minutes if you are new to the workflow designer; Handle inventory and Generate quotes are optional.
+Exercises Automate tasks, Inspect routing, Classify email and Review replies take about 45 minutes, or up to 60 minutes if you are new to the workflow designer; exercises Handle inventory and Generate quotes are optional.
 
 **Scenario:** First, automate planning a new To Do task. Then work with an order desk that receives unrelated promotions, customer questions, supplier delays, and quote requests. A workflow classifies the message; a grounded draft and human decision protect the customer-facing reply.
 
@@ -599,10 +606,15 @@ Task planning also needs Microsoft To Do. Optional extensions need [Warehouse MC
 
 1. In [Microsoft To Do](https://to-do.office.com/), sign in with the same training account. The workflow watches your default **Tasks** list; no new list is needed.
 2. In Copilot Studio, select **Workflows → New workflow**; it opens as **Untitled workflow** in **Draft**. Rename it **To Do Time Block**: select the name in the designer header (*Click to rename*), type it, and press **Enter**.
-3. In the **Start** node, switch **Trigger type** from **Manual** to **Connector**, select **Select trigger...**, search `to-do`, and under **Microsoft To-Do (Business)** select **When a new to-do in a specific folder is created**. In **Connection**, wait for your training-account connection to resolve and reuse it. Only if it is missing or incorrect, select **Create new connection → Create** with your training account. Select **To-do list → Tasks**; the **Needs setup** badge clears. Select **+ → Agent** after the trigger, reuse the training identity, and choose the option to create a new agent in this workflow. Configure its **Instructions** and **Tools** in the agent settings.
+3. Use the **Microsoft To-Do (Business)** connector, not the Consumer one, which is for personal Microsoft accounts.
+
+   In the **Start** node, switch **Trigger type** from **Manual** to **Connector**, select **Select trigger...**, search `to-do`, and under **Microsoft To-Do (Business)** select **When a new to-do in a specific folder is created**. In **Connection**, wait for your training-account connection to resolve and reuse it. Only if it is missing or incorrect, select **Create new connection → Create** with your training account. Select **To-do list → Tasks**; the **Needs setup** badge clears.
+
+   Select **+ → Agent** after the trigger, reuse your training-account connection, and choose **New agent for this workflow**.
+
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/uc1-trigger-tasks-list-dark.webp"><img src="images/uc1-trigger-tasks-list.webp" alt="Trigger When a new to-do in a specific folder is created under Microsoft To-Do (Business), with To-do list set to Tasks."></picture>
-4. Paste the first Instructions fragment, add a space, type **/** and insert trigger **Title**. An **Apply to each** can appear when this array-item token is inserted.
+4. Paste the first Instructions fragment, add a space, type **/** and insert trigger **Title**. An **Apply to each** loop can appear on the canvas when you insert this token; that's expected.
 
 **Agent · Instructions · Before Title token**
 
@@ -610,7 +622,7 @@ Task planning also needs Microsoft To Do. Optional extensions need [Warehouse MC
 Find a time that is appropriate for this task
 ```
 
-5. Add a separating space after the actual Title token, then paste the second fragment. Do not leave a literal placeholder.
+5. Add a space after the **Title** token and paste this second fragment.
 
 **Agent · Instructions · After Title token**
 
@@ -620,11 +632,19 @@ on my calendar in the next couple of business days and block that time on my cal
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/uc1-agent-instructions-dark.webp"><img src="images/uc1-agent-instructions.webp" alt="Agent Instructions with the trigger Title token between the two fragments."></picture>
 
-6. Select the **Agent** node on the workflow canvas to open its settings. In that agent's **Tools** section, select **+** and add **Find meeting times** and **Create event** from **Office 365 Outlook**, plus **Update to-do** from **Microsoft To-Do (Business)**. These tools must appear in the agent's **Tools** list; do not add them as separate connector nodes on the workflow canvas. Check connector names; similarly named Eventbrite actions are not calendar tools. Reuse your training-account connections and enable **Web search** in the same agent settings. **Save → Publish** and verify **Enabled** before creating the task.
+6. Select the **Agent** node on the workflow canvas to open its settings. In that agent's **Tools** section, select **+** and add these three tools:
+
+   - **Find meeting times** from **Office 365 Outlook**
+   - **Create event** from **Office 365 Outlook**
+   - **Update to-do** from **Microsoft To-Do (Business)**
+
+   These tools must appear in the agent's **Tools** list; do not add them as separate connector nodes on the workflow canvas. Reuse your training-account connections. Then scroll down in the agent settings and turn on **Web search**.
+
+   Select **Save → Publish**, then check that the workflow shows **Enabled** before adding the task.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/uc1-workflow-published-dark.webp"><img src="images/uc1-workflow-published.webp" alt="Published To Do Time Block workflow with Trigger, Apply to each and Agent nodes."></picture>
 
-7. Open the [Microsoft To Do app](https://to-do.office.com/), select your **Tasks** list and add the task title below. It requests a personal planning block, not a reservation or invitation to a venue; do not authorize external booking/outreach.
+7. Open the [Microsoft To Do app](https://to-do.office.com/), select your **Tasks** list and add the task title below. The agent only blocks time on your calendar to work on this task; it doesn't book the venue.
 
 **Microsoft To Do · Tasks · Task title**
 
@@ -634,9 +654,9 @@ Book Skull's Rainbow Room in Nashville for Next Friday
 
 8. In Copilot Studio, open **Workflows → To Do Time Block**, then select **Activity**. Select **Refresh** and open the run that started after you created the test task. The To Do trigger checks for new tasks periodically, so a run can take a few minutes to appear; wait and refresh rather than adding the task again.
 
-In the run diagram, follow **Trigger → Apply to each → Agent**. Select the **Agent** node to read its tool calls and output. Look for **Find meeting times**, **Create event** and **Update to-do**.
+   In the run diagram, follow **Trigger → Apply to each → Agent**. Select the **Agent** node to read its tool calls and output. Look for **Find meeting times**, **Create event** and **Update to-do**.
 
-Open the task in [Microsoft To Do](https://to-do.office.com/) and the event in [Outlook Calendar](https://outlook.office.com/calendar/). Check for a calendar block within **8:00 AM–5:00 PM**, a task due date one week after that block, a reminder two days before the due date and readable notes. Check displayed timezones and the actual date chosen for **Next Friday**; relative-date interpretation can vary. Verify the saved task and event, not only what the agent says it did.
+   Open the task in [Microsoft To Do](https://to-do.office.com/) and the event in [Outlook Calendar](https://outlook.office.com/calendar/). Check that your calendar has a new time block during working hours and that the task now has a due date, a reminder and notes. Don't worry if the agent reads **Next Friday** differently than you expect or if times look shifted because of timezones. Verify the saved task and event, not only what the agent says it did.
 
 **Reveal — Dynamic data makes the goal per-item:** **New task → Title token → agent/tools → calendar block + updated task.**
 
@@ -650,18 +670,18 @@ Open the task in [Microsoft To Do](https://to-do.office.com/) and the event in [
 
 **Outcome:** you can explain what starts the workflow and how it chooses an action.
 
-1. Select **Workflows → Order Management Workflow → Build** in your assigned environment.
+1. Select **Workflows → Order Management Workflow → Build**.
 
-   Select each node on the canvas, including nodes in every branch. Where a **Connection** field is shown, select a connection for your training account. Reuse an existing working connection; if none is available, select **Create new connection**, complete the setup and select the new connection.
+   Select each node on the canvas, including nodes in every branch. Where a **Connection** field is shown, select your training-account connection, or select **Create new connection** if there isn't one.
 
-   The **Human review** connection is not created by default. Open that node and create its connection manually using **Create new connection** in **Connection**. Complete the setup, then select the new connection. If you already created it, reuse it. Resolve missing-connection warnings on all nodes before publishing; an unconnected node can block publication even if your next test uses another branch.
+   The **Human review** connection may not be created by default. If it isn't, open that node, select **Create new connection** in **Connection**, complete the setup and select the new connection. If you already created it, reuse it. Resolve missing-connection warnings on all nodes before publishing; an unconnected node can block publication even if your next test uses another branch.
 
    **If your Outlook isn't in English:** the workflow is set to the English folder names *Inbox* and *Archive*, so it can't find your folders. Choose them yourself:
 
    - Open **When a new email arrives**, select **Folder**, and choose your inbox.
    - Open **Archive email** in the **Other** branch, select **Folder**, and choose your archive folder.
 
-2. Use **When a new email arrives** from **Office 365 Outlook**, not **Outlook.com**. Open the trigger and select its **Connection** for your training account. Keep the **Subject filter** matching emails containing **Order Management**. Follow the canvas to **Classify**, then explore the **Quote Request**, **Supplier Delay**, **Customer Inquiry**, and **Other** branches. Notice that each branch handles a different kind of email.
+2. Open the trigger: **When a new email arrives** from **Office 365 Outlook**, not **Outlook.com**. Leave its **Subject filter** as it is: only emails whose subject contains **Order Management** start the workflow. Follow the canvas to **Classify**, then explore the **Quote Request**, **Supplier Delay**, **Customer Inquiry**, and **Other** branches. Notice that each branch handles a different kind of email.
 
 **Reveal — One trigger, different actions:** The trigger starts the workflow; classification chooses the branch. The subject filter selects relevant messages. Classify uses the email content to choose what happens next. **Incoming email → Classify → selected branch.**
 
@@ -697,11 +717,11 @@ Open the task in [Microsoft To Do](https://to-do.office.com/) and the event in [
 
    Under **Output**, look for **category: Quote Request**. Only **Classify** ran; no email was sent.
 
-3. Confirm every node that requires a connection has one selected, including **Human review**. Select **Save** (or **Ctrl+S**) then **Publish**. Wait for **Published**, then return to **Workflows** and confirm **Enabled**. If publishing reports a missing connection, open the named node, create or select its connection, then save and publish again.
+3. Confirm every node that requires a connection has one selected, including **Human review**. Select **Save** (or **Ctrl+S**) then **Publish**. Wait for **Published**, then return to **Workflows** and confirm **Enabled**.
 
-   If **Publish** is unavailable after the node test, open **Classify** → **Configure**. Reselect an available model next to **Input to classify**, then **Save** and try **Publish** again.
+   If publishing reports a missing connection, open the named node, create or select its connection, then save and publish again. If **Publish** is unavailable after the node test, open **Classify** → **Configure**. Reselect an available model next to **Input to classify**, then **Save** and try **Publish** again.
 
-4. In Outlook, review **Your privacy matters → Continue** if shown. Compose to your training account, using **Check names** if needed. Paste the subject, then the body before sending.
+4. Open Outlook. If **Your privacy matters** appears, read it and select **Continue**. Compose a new message, enter your own email address in **To** and paste this subject. Don't send it yet; you'll add the body in the next step.
 
    **Outlook · Other test · Subject**
 
@@ -733,11 +753,11 @@ Open the task in [Microsoft To Do](https://to-do.office.com/) and the event in [
 
 *The Other branch archives the promotional email.*
 
-**Reveal — Classification is not delivery:** Node output proves a category; an end-to-end test proves an action. **Body → category; self-email → trigger → Other → Archive → mailbox verification.**
+**Reveal — Classification is not delivery:** Run node only shows the category; a real email runs the whole workflow, including Archive email. **Body → category; self-email → trigger → Other → Archive → mailbox verification.**
 
-**Knowledge check:** Does Quote Request output prove the specialist sent mail?
-- **Correct:** No; Run node tested classification only. Downstream delivery needs a separate verified test.
-- **Incorrect:** Yes; a category test executes every branch action. No specialist or quote dispatch ran here.
+**Knowledge check:** Does the Quote Request test mean a quote email was sent?
+- **Correct:** No. Run node only ran Classify; nothing after it ran.
+- **Incorrect:** Yes; a category test executes every branch action. Run node ran only Classify; no quote was sent.
 
 ## Exercise 4: Review replies
 
@@ -745,9 +765,9 @@ Open the task in [Microsoft To Do](https://to-do.office.com/) and the event in [
 
 **Outcome:** a reviewed answer or holding reply, a successful approved run, and its received email.
 
-1. In your workflow, open **Classify → Customer Inquiry → Copilot**. Confirm **Customer question** uses trigger **Body**. Read the supplied prompt in place: search the connection owner's earlier email threads, answer when evidence exists, otherwise write a holding reply without invented facts, addressed **Dear Customer,** and signed **Contoso Electronics Order Management**. Keep the supplied prompt; this summary is not a replacement. Copilot retrieves/drafts read-only; the reply node dispatches.
-2. In **Human review**, confirm the connection you created earlier is selected. If it is missing, use **Connection → Create new connection**, complete the setup and select it before publishing. Inspect the Copilot draft, **Outlook** delivery, incoming **From** reviewer, and **Approve** question **Send proposed reply?**. Follow **If/Else → Approve Equals Yes** to **Reply to email**. The Else branch leads to **Flag email** instead.
-3. Compose a message to your training account with this subject and body.
+1. In Copilot Studio, go back to **Workflows → Order Management Workflow → Build** and open **Classify → Customer Inquiry → Copilot**. **Customer question** uses the incoming email **Body**. Read the prompt that's already there and keep it as it is. It searches your earlier emails for an answer. If it finds one, it drafts a reply; if not, it drafts a holding reply without invented facts. The Copilot node only reads and drafts. The **Reply to email** node later sends the reply.
+2. Open **Human review**. It sends the Copilot draft through **Outlook** to the sender of the incoming email (**From**); because you email yourself, you are the reviewer. It asks **Send proposed reply?** with one **Yes/No** input named **Approve**. Next, the **If/Else** node checks your answer: **Yes** leads to **Reply to email** and **No** leads to **Flag email**.
+3. Compose a new Outlook message to your own email address with this subject and body.
 
 **Outlook · Customer Inquiry · Subject**
 
@@ -768,16 +788,16 @@ IT, Alpine Ski House
 ```
 
 4. Select **Send**. In Copilot Studio, open **Workflows → Order Management Workflow**, then select **Activity**. Select **Refresh** and open the run that started after you sent the test email. If it has not appeared, wait a few minutes and refresh before sending another email. In the run diagram, follow **Classify → Customer Inquiry**. **Copilot** drafts first; **Human review** then waits for your response.
-5. In Outlook, open **Action Needed: Review Customer Enquiry Reply** and read the proposed response. A holding reply is valid when the mailbox lacks warranty/MDM information. Choose **Yes** under **Approve**, then **Submit** to send the reply. If it contains unsupported facts, choose **No → Submit** instead: the original email is flagged and **Reply to email** is skipped.
+5. In Outlook, open **Action Needed: Review Customer Enquiry Reply** and read the proposed response. Choose **Yes** under **Approve**, then **Submit** to send the reply. If it contains unsupported facts, choose **No → Submit** instead: the original email is flagged and **Reply to email** is skipped.
 6. Open the received reply in Outlook and compare it with the draft you approved. Return to the same run in **Order Management Workflow → Activity**. In the run diagram, confirm **Succeeded** and that **Copilot → Human review → If → Reply to email** executed. **Flag email** and **Archive email** are expected skipped nodes on this path.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/inquiry-path-succeeded-dark.webp"><img src="images/inquiry-path-succeeded.webp" alt="Successful Copilot, Human review, If, and Reply to email steps; Flag email and Archive email are skipped."></picture>
 
 *The approved inquiry follows the Reply to email branch.*
 
-If approval is missing, inspect whether Copilot is drafting or Human review is waiting, then check reviewer and Connection. Repair only an unresolved/incorrect connection and republish. Check the original run before resending to avoid duplicate approvals.
+If the approval email doesn't arrive, open the run and check whether **Copilot** is still drafting or **Human review** is waiting. If **Human review** is waiting, check its connection. Don't send the test email again; each new email starts another approval.
 
-**Reveal — Grounding and approval solve different problems:** Evidence constrains the draft; a person authorizes the send. **Question → grounded draft → Human review → Yes + Submit → reply → received message and successful run.**
+**Reveal — Grounding and approval solve different problems:** Copilot drafts the reply from your mailbox; you decide whether it is sent. **Question → grounded draft → Human review → Yes + Submit → reply → received message and successful run.**
 
 **Knowledge check:** What is acceptable when the mailbox lacks warranty evidence?
 - **Correct:** A holding reply without invented warranty/MDM facts. Grounding matters more than specificity.
@@ -794,7 +814,7 @@ If approval is missing, inspect whether Copilot is drafting or Human review is w
 > Event attendees use installed assets. Self-paced users import [Enhanced Task Completion](../mcs-workflows/assets/mcp-servers/EnhancedTaskCompletion_1_0_0_2.zip) for Warehouse MCP and ensure Dataverse MCP can create **Task** rows.
 
 1. In your Order Management workflow, **Classify → Supplier Delay → + → Agent**. Keep **New agent for this workflow**, default available model, **Expand**, and name it **Inventory Task Agent**.
-2. In the **Inventory Task Agent** settings, under **Tools → Model Context Protocol (MCP servers)** add **Microsoft Dataverse MCP Server** and **Warehouse MCP Server** (detail title **Warehouse MCP**). Verify **Get restock date**, Dataverse operations, and Connection. Reuse working connections. Only for **No tools found**, remove the affected tool from this agent, re-add it, save/publish safely, and recheck. If still missing, stop and ask the proctor.
+2. In the **Inventory Task Agent** settings, under **Tools → Model Context Protocol (MCP servers)** add **Microsoft Dataverse MCP Server** and **Warehouse MCP Server** (detail title **Warehouse MCP**). Open each MCP server and check its list of tools: Warehouse MCP should list **Get restock date**, and Dataverse should list its operations. Check that **Connection** shows your account. If a server shows **No tools found**, remove it from this agent, add it again, save and publish, then check again. If the tools are still missing, ask the proctor.
 3. Paste these exact instructions; replace its two input placeholders next.
 
 **Inventory Task Agent · Instructions**
@@ -835,16 +855,14 @@ If the product is not found in the Warehouse, record it as unrecognised for a pe
 Add 3 days to the date and time of arrival of the trigger email
 ```
 
-5. Compare the returned expression with this **reference output**, then **Insert** only if it represents trigger arrival plus three days. This is not a message to send:
+5. Compare the returned expression with this **reference output**, then **Insert** only if it represents trigger arrival plus three days:
 
 ```output
 addDays(triggerOutputs()?['body/receivedDateTime'], 3)
 ```
 
-The Task due date is independent of shipment ETA. Flag a past tool-data ETA for reconfirmation; never invent future dates or locations.
-
-6. Set **Output → Structured output**: `sku` **Text** (SKU named in notice), `stock` **Number** (current warehouse stock for that SKU), `risk` **Yes/No** (true when zero stock). If offered, inspect **Request human assistance when unsure** as an ambiguity mechanism, not a substitute for tool verification.
-7. Select **Save → Publish** and confirm **Enabled**. In Outlook, address yourself and paste the subject/body. Send after checking the recipient; repeated tests can create duplicate Tasks.
+6. Set **Output → Structured output**: `sku` **Text** (SKU named in notice), `stock` **Number** (current warehouse stock for that SKU), `risk` **Yes/No** (true when zero stock).
+7. Select **Save → Publish** and confirm **Enabled**. In Outlook, compose a new message to your own email address, paste the subject and body, and select **Send**. Send it only once; each new email creates another Task.
 
 **Outlook · Supplier Delay · Subject**
 
@@ -865,10 +883,10 @@ Regards,
 LumiRead Supply Team
 ```
 
-8. In Copilot Studio, open **Workflows → Order Management Workflow**, then select **Activity**. Select **Refresh** and open the run that started after you sent the test email. If it has not appeared, wait a few minutes and refresh before sending another email. In the run diagram, select **Classify → Supplier Delay → Inventory Task Agent** and inspect warehouse lookup, Dataverse describe/create operations, and structured output. Expected sample values `sku = SKU-LUMI`, `stock = 0`, `risk = true` apply only if the actual lookup still returns zero. Preserve real tool data, not a manufactured expected result.
-9. In [Power Apps](https://make.powerapps.com/) / same environment, **Tables → Task**, find your new **Restock delay - LumiRead E-Reader (16GB) (SKU-LUMI)** row. Use Subject **Filter by** and **Created On** to distinguish duplicates; **+N more** exposes columns, not rows. Check Description against lookup, High priority only for zero stock, and **Due Date = trigger arrival + three days**, accounting for displayed timezone. A blank date or missing row is not a pass even if the run succeeded.
+8. In Copilot Studio, open **Workflows → Order Management Workflow**, then select **Activity**. Select **Refresh** and open the run that started after you sent the test email. If it has not appeared, wait a few minutes and refresh before sending another email. In the run diagram, select **Classify → Supplier Delay → Inventory Task Agent** and inspect warehouse lookup, Dataverse describe/create operations, and structured output. With the current sample data, expect `sku = SKU-LUMI`, `stock = 0` and `risk = true`. If the lookup returns different values, that's fine; check the Task against what the lookup returned.
+9. In [Power Apps](https://make.powerapps.com/) / same environment, **Tables → Task**, find your new **Restock delay - LumiRead E-Reader (16GB) (SKU-LUMI)** row. Use Subject **Filter by** and **Created On** to distinguish duplicates. Check three things: the Description matches the lookup, Priority is **High** if stock is zero, and **Due Date** is three days after the email arrived (times can look shifted by timezone). If the row is missing or the due date is blank, the Task wasn't saved correctly, even if the run succeeded.
 
-**Reveal — Typed output is not proof of persistence:** **Exact SKU lookup → stock/urgency/typed output → create one Task → inspect fields.** Preserve stale-data limitations and keep review date separate.
+**Reveal — Typed output is not proof of persistence:** **Exact SKU lookup → stock/urgency/typed output → create one Task → inspect fields.** The due date comes from when the email arrived, not from the warehouse's shipment date.
 
 **Knowledge check:** Which date belongs in Due Date?
 - **Correct:** Trigger arrival plus three days, independent of shipment ETA.
@@ -880,10 +898,10 @@ LumiRead Supply Team
 
 **Outcome:** if prerequisites work, a real self-received quote with traceable pricing and account lookup.
 
-> The earlier **Run node** test did not run this agent; this extension is a separate end-to-end test. Use only your assigned Price Quote Agent. Self-paced users provide the SharePoint Sales & Pricing Guide and Dataverse Adventure Works/Fabrikam accounts; the solution does not contain them. Event attendees ask the proctor for missing assets.
+> Use your assigned **Price Quote Agent**. Self-paced users provide the SharePoint Sales & Pricing Guide and Dataverse Adventure Works/Fabrikam accounts; the solution does not contain them. Event attendees ask the proctor for missing assets.
 
-1. Open **Agents → Price Quote Agent → Build**. Inspect **Tools: Microsoft Dataverse MCP Server and Mail**, **Knowledge: Order Management** (SharePoint), **Skills: price-quote**. Read the skill: account/employee lookup, tier, SKU/list price, discounts, terms, lead time, and sending. It can send mail. Broad instructions describe the role; procedural logic belongs to the skill.
-2. Verify operations and connections. The current **Mail** tool includes **Send draft message**, **Reply to message**, and **Search messages**; labels can differ by connector version. Dataverse should expose **Read query**, **Create record**, **Update record**. For **Not Connected**, connect your account and wait for operations to load before choosing **Done**. Only for **No tools found**, re-add that affected MCP tool, save/publish, and recheck. Preserve healthy tools/connections. Stop if operations stay absent; Succeeded with an inability explanation is not quote completion.
+1. Open **Agents** and select **Price Quote Agent**. Inspect **Tools: Microsoft Dataverse MCP Server and Mail**, **Knowledge: Order Management** (SharePoint), **Skills: price-quote**. Read the skill: account/employee lookup, tier, SKU/list price, discounts, terms, lead time, and sending. Broad instructions describe the role; procedural logic belongs to the skill.
+2. Check each tool's operations and connection. **Mail** should list **Send draft message**, **Reply to message** and **Search messages** (labels can differ slightly by connector version). Dataverse should list **Read query**, **Create record** and **Update record**. If a tool shows **Not Connected**, connect your account and wait for its operations to load before selecting **Done**. If a tool shows **No tools found**, remove it, add it again from MCP, then save and publish. If operations are still missing, ask the proctor.
 3. Verify the agent is **Published**; save/publish changes if needed. In your workflow, **Classify → Quote Request → + → Agent**, choose **Price Quote Agent**. Only published agents appear. Paste into **Message**:
 
 **Quote Request · Agent · Message template**
@@ -895,7 +913,7 @@ Request: [email body]
 ```
 
 4. Replace **[email sender]** using arrow **>** / **lightning** with trigger **From**, and **[email body]** with **Body**. Delete leftover literal placeholders, not tokens. Confirm the resolved quote recipient is your training account before **Save → Publish**, which enables the trigger.
-5. Compose in Outlook only to your resolved training account. Paste subject and body, recheck, and **Send**. The fictional signature/location does not authorize outreach elsewhere.
+5. Compose a new Outlook message to your own email address, paste the subject and body, and select **Send**.
 
 **Outlook · Quote Request · Subject**
 
@@ -920,7 +938,7 @@ Procurement, Adventure Works
 ```
 
 6. In Copilot Studio, open **Workflows → Order Management Workflow**, then select **Activity**. Select **Refresh** and open the run that started after you sent the test email. If it has not appeared, wait a few minutes and refresh before sending another email. In the run diagram, select **Classify → Quote Request → Agent** and inspect actual tool calls, and output. Verify account/employee lookup, knowledge-backed tier/prices, quantities, line totals, subtotal, discounts, terms, lead time; no estimates or invented handbook facts. Confirm the actual quote in your Outlook inbox.
-7. Optional bonus: in the assigned agent's **Preview**, ask the original question. Inspect Dataverse `read_query` for Fabrikam employee count and SharePoint tier/discount evidence. The classic sample expects **Mid** tier, but verify current data. Keep tool recipients constrained; do not authorize mail to real customers.
+7. Optional bonus: go to **Agents**, open **Price Quote Agent** and ask this question in its **Preview**. Inspect Dataverse `read_query` for Fabrikam employee count and SharePoint tier/discount evidence. The classic sample expects **Mid** tier, but verify current data.
 
 **Price Quote Agent · Preview · Pricing question**
 
@@ -928,12 +946,14 @@ Procurement, Adventure Works
 What are the iPad Air prices applicable to Fabrikam?
 ```
 
-8. This original template can invoke the sending skill. Replace the brackets with the sample quote request above in Preview. Inspect whether **price-quote** loads and verify any real outcome; narration alone is insufficient.
+8. In the same **Preview**, paste this template. Replace **[your lab email]** with your own email address and **[email body]** with the quote request you sent earlier. The **price-quote** skill sends the quote by email, so it goes to you. Check that **price-quote** loads and that the quote arrives in your inbox.
 
 **Price Quote Agent · Preview · Customer email template**
 
 ```text
-We have received this customer email: []
+We have received this customer email:
+Customer email: [your lab email]
+Request: [email body]
 ```
 
 
@@ -947,16 +967,16 @@ We have received this customer email: []
 
 | Problem | Next check |
 | --- | --- |
-| Event workflow or optional asset missing | Ask the proctor. Do not import into the shared environment, edit another attendee's asset, or count blocked work complete. |
-| No email-triggered run | Check publication/Enabled, resolved From, subject token, identity, and existing Activity before resending. |
-| Inquiry paused | Distinguish Copilot drafting from Human review waiting; check reviewer/connection and Outlook. Safe approval requires Yes then Submit. |
+| Event workflow or optional asset missing | Ask the proctor to check the training environment. |
+| No run after you send a test email | Check that the workflow is **Enabled** and the subject contains **Order Management**, then refresh **Activity**. |
+| Customer Inquiry run seems stuck | Open the run and check whether Copilot is still drafting or Human review is waiting. If Human review is waiting, find the approval email in Outlook, choose Yes, then Submit; if no email arrives, check the Human review connection. Don't send the test email again. |
 
 ## Finish
 
 **Core complete:** you automated task planning, explored email classification, archived a promotional message, and reviewed an AI-drafted reply. Optional extensions add inventory tasks and a price-quote specialist.
 
 - **Route:** Classify picks a branch; its node-only test does not execute downstream actions.
-- **Review:** Read-only grounding and human authorization precede dispatch.
+- **Review:** Copilot only drafts the reply; a person approves it before it is sent.
 - **Verify:** Check Activity and the resulting calendar event, task, mailbox, or record.
 - **Extend:** Use MCP tools and a published specialist to add inventory and price-quote capabilities.
 

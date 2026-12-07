@@ -26,7 +26,9 @@ const blocks = text => [...text.matchAll(/^([ \t]*)```([^\n`]*)\n([\s\S]*?)^\1``
   }));
 const normalize = text => text.replaceAll('/events/architecture-bootcamp-classic/', '/events/copilot-agents-bootcamp/')
   // The guided lab already explicitly requests both formats after the live-run fix.
-  .replace(/^Export the latest snapshot\.$/, 'Export the latest snapshot as JSON and Markdown.');
+  .replace(/^Export the latest snapshot\.$/, 'Export the latest snapshot as JSON and Markdown.')
+  // The Workflows quote template names the learner as recipient so the price-quote skill can't mail a placeholder address.
+  .replace(/^We have received this customer email: \[\]$/, 'We have received this customer email:\nCustomer email: [your lab email]\nRequest: [email body]');
 
 for (const [classic, guided, order] of pairs) {
   test(`${guided}: retains creator sequence, including optional material`, () => {

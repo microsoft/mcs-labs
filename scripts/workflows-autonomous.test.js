@@ -42,7 +42,7 @@ test('prepared workflow includes required connections without runner-specific se
   assert.match(explore.steps[1].instruction, /Classify/);
   assert.doesNotMatch(JSON.stringify(explore), /owner|restriction/i);
   assert.match(explore.steps[0].instruction, /Select each node on the canvas, including nodes in every branch/);
-  assert.match(explore.steps[0].instruction, /Human review\*\* connection is not created by default/);
+  assert.match(explore.steps[0].instruction, /Human review\*\* connection may not be created by default/);
   assert.match(document.data.mission_lab.self_setup, /Import/);
 });
 
@@ -50,11 +50,12 @@ test('email trigger and approval connections are configured before first publica
   for (const copy of [...modern, classic, classicReadme]) {
     assert.match(copy, /When a new email arrives\*\* from \*\*Office 365 Outlook\*\*, not \*\*Outlook\.com\*\*/);
     assert.match(copy, /Where a \*\*Connection\*\* field is shown/);
-    assert.match(copy, /create its connection manually using \*\*Create new connection\*\* in \*\*Connection\*\*/);
+    const humanReview = modern.includes(copy) ? 'select **Create new connection** in **Connection**, complete the setup' : 'create its connection manually';
+    assert.ok(copy.includes(humanReview), 'Explain how to create the Human review connection');
     assert.match(copy, /Resolve missing-connection warnings on all nodes before publishing/);
     assert.match(copy, /an unconnected node can block publication even if your next test uses another branch/);
     assert.match(copy, /If publishing reports a missing connection, open the named node, create or select its connection/);
-    assert.ok(copy.indexOf('create its connection manually') < copy.indexOf('Confirm every node that requires a connection'),
+    assert.ok(copy.indexOf(humanReview) < copy.indexOf('Confirm every node that requires a connection'),
       'Create the Human review connection before the first email workflow publication');
   }
 });
@@ -89,7 +90,7 @@ test('model configuration, sample test and publication keep distinct controls an
 test('workflow agent and tool instructions identify the correct editing surface', () => {
   for (const copy of [...modern, classic, classicReadme]) {
     assert.doesNotMatch(copy, /inline agent|Confirm calendar writes target/i);
-    assert.match(copy, /choose the option to create a new agent in this workflow/);
+    assert.match(copy, modern.includes(copy) ? /choose \*\*New agent for this workflow\*\*/ : /choose the option to create a new agent in this workflow/);
     assert.match(copy, /agent's \*\*Tools\*\* (?:section|list)/);
     assert.match(copy, /not (?:add them )?as separate connector nodes/);
     assert.match(copy, /Open the \[Microsoft To Do app\]\(https:\/\/to-do\.office\.com\/\), (?:select your|go to the) \*\*Tasks\*\* list/);
@@ -129,7 +130,7 @@ test('connections are reused and approval reflects the actual Outlook card', () 
 test('the core teaches approval and outcomes without training-environment cleanup chores', () => {
   for (const copy of modern) {
     assert.match(copy, /Subject filter/);
-    assert.match(copy, /Approve Equals Yes/);
+    assert.match(copy, /\*\*If\/Else\*\* node checks your answer: \*\*Yes\*\* leads to \*\*Reply to email\*\*/);
     assert.match(copy, /Run node/);
     assert.match(copy, /received reply/i);
     assert.doesNotMatch(copy, /Check ownership|CC\/BCC|consume.*credits|self-only|sender restriction|Workflow disabled|Disable\/reload|then disable|Running\/Waiting|Credit usage|with the workflow disabled afterwards/i);
