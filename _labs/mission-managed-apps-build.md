@@ -30,7 +30,7 @@ mission_lab:
     Arrange access to **Copilot Studio Apps**, image upload, preview, and reading the public agenda. You need your own OneDrive for Business with permission to read, create and update files, and permission to use or create a OneDrive for Business connection in the environment. No prepared CSV, SharePoint list, database or VS Code setup is required.
   prerequisites:
     - "Open the [live agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/) to check lab names and times."
-    - "Save the [provided reference image](assets/actual-app.png), or a screenshot of your earlier Copilot Code app, to attach during Build."
+    - "Save the [provided reference image](https://github.com/microsoft/mcs-labs/raw/refs/heads/main/labs/managed-apps-build/assets/actual-app.png), or a screenshot of your earlier Copilot Code app, to attach during Build."
     - "Sign in to [Copilot Studio](https://copilotstudio.microsoft.com/) with your assigned training account, and select the assigned environment."
     - "Keep the app in preview."
   pacing: "Build, Prepare and Prove take about 30 minutes."
@@ -45,7 +45,7 @@ mission_lab:
       steps:
         - title: "Save and attach your design reference"
           instruction: |
-            Save the [provided reference screenshot](assets/actual-app.png), or use a screenshot of your own earlier Copilot Code app. Use the image for appearance and the live agenda for lab names and times.
+            Save the [provided reference screenshot](https://github.com/microsoft/mcs-labs/raw/refs/heads/main/labs/managed-apps-build/assets/actual-app.png), or use a screenshot of your own earlier Copilot Code app. Use the image for appearance and the live agenda for lab names and times.
 
             Open [Copilot Studio](https://copilotstudio.microsoft.com/) in your assigned environment.
 
@@ -328,7 +328,7 @@ You still download/upload the reference and create or verify your own connection
 **Attendee readiness:**
 
 - Open the [live agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/) to check lab names and times.
-- Save the [provided reference image](assets/actual-app.png), or a screenshot of your earlier Copilot Code app, to attach during Build.
+- Save the [provided reference image](https://github.com/microsoft/mcs-labs/raw/refs/heads/main/labs/managed-apps-build/assets/actual-app.png), or a screenshot of your earlier Copilot Code app, to attach during Build.
 - Sign in to [Copilot Studio](https://copilotstudio.microsoft.com/) with your assigned training account, and select the assigned environment.
 - Keep the app in preview.
 
@@ -340,7 +340,7 @@ You still download/upload the reference and create or verify your own connection
 
 ### Save and attach your design reference
 
-Save the [provided reference screenshot](assets/actual-app.png), or use a screenshot of your earlier Copilot Code app. Use the image for appearance and the live agenda for lab names and times.
+Save the [provided reference screenshot](https://github.com/microsoft/mcs-labs/raw/refs/heads/main/labs/managed-apps-build/assets/actual-app.png), or use a screenshot of your earlier Copilot Code app. Use the image for appearance and the live agenda for lab names and times.
 
 ![Design reference for the bootcamp tracker](images/design-reference.webp)
 
