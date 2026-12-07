@@ -122,7 +122,7 @@ schedule:
   - type: session
     title: "Product Pulse: Updates from the Product Team"
     time: "10:30"
-    duration: 15
+    duration: 30
 
   - type: module
     slug: instructions-and-skills
@@ -130,8 +130,8 @@ schedule:
     lab: false
     companion_lab: instructions-skills-authoring
     title: "Deep dive: instructions and skills"
-    time: "10:45"
-    duration: 45
+    time: "11:00"
+    duration: 30
 
   - type: lab
     slug: instructions-skills-authoring
