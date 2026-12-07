@@ -58,14 +58,14 @@ test('customer conversation steps use the corrected controls and explain where t
   for (const copy of [JSON.stringify(lab), document.content, readme, classic.content, classicReadme]) {
     assert.doesNotMatch(copy, /Expand instructions|Start new test session|Save name|checkmark labeled/);
     assert.match(copy, /Select \*\*Instructions\*\*\. On the \*\*General\*\* tab, paste the instructions below\./);
-    assert.match(copy, /In \*\*Build\*\*, on the agent designer surface, select \*\*Add a sub-agent\*\*\./);
+    assert.match(copy, /In \*\*Build\*\*, (?:on the agent designer surface, )?select \*\*Add a sub-agent\*\*\./);
     assert.match(copy, /click the \*\*Save\*\* button/);
     assert.match(copy, /Keep the (?:\*\*)?Demo Mode(?:\*\*)? section in the instructions/);
     assert.match(copy, /\*\*New test session\*\*/);
   }
   assert.match(step('Observe the primary without a specialist').instruction,
-    /^Use the prompt below to send a cancellation request to the agent, then view \*\*Activity map\*\*\./);
-  assert.match(step('Begin the original four-message test').instruction,
+    /^Send the cancellation request below, then view \*\*Activity map\*\*\./);
+  assert.match(step('Begin the four-message test').instruction,
     /^Select \*\*Preview\*\* → \*\*Web Chat\*\*, then \*\*New test session\*\* at the top right\./);
   assert.match(step('Compare with a delivery request').instruction,
     /^Select \*\*New test session\*\* and send the delivery question below\./);
@@ -77,7 +77,7 @@ test('core mission minutes match the page and the Architecture Bootcamp slot', (
   const core = missions.filter(mission => !mission.optional).reduce((sum, mission) => sum + mission.minutes, 0);
   assert.equal(core, document.data.duration);
   assert.equal(row.duration, document.data.duration);
-  assert.match(lab.pacing, new RegExp(`Plan ${core} minutes`));
+  assert.match(lab.pacing, new RegExp(`about ${core} minutes`));
 });
 
 test('skill steps use the observed Add skill field label', () => {
@@ -99,7 +99,7 @@ test('skill steps use the observed Add skill field label', () => {
 
 test('the baseline and trace guidance match the latest observed behavior', () => {
   assert.match(step('Observe the primary without a specialist').instruction,
-    /cancellation details such as your subscription ID \(it may ask for the reason now or later\)/);
+    /asks for details such as your subscription ID and handles the request itself/);
   assert.match(step('Read the complete trace').notice, /red \*\*Cancelled\*\* status[\s\S]*final \*\*Completed\*\* return/);
   for (const copy of [classic.content, classicReadme]) {
     assert.match(copy, /asks for cancellation details, such as your subscription ID; it may ask for the reason now or later\./);
@@ -112,7 +112,7 @@ test('voice instructions teach the exercise without the automated runners test h
   const speakText = JSON.stringify(speak);
   assert.doesNotMatch(speakText, /source run|latest run|not reported successes|remain unverified|Record connection separately/);
   assert.match(step('Connect and check the transcript').instruction,
-    /greeting under \*\*Bot said:\*\*/);
+    /the agent greets you and \*\*Live Transcript\*\* shows the conversation/);
   assert.match(step('Compare voice with chat').instruction, /Live Transcript/);
   assert.match(speak.check.question, /Voice instructions/);
 });

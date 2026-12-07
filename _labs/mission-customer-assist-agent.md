@@ -38,39 +38,39 @@ mission_lab:
   prerequisites:
     - "Use your assigned **training account**. Select the facilitator-provided environment in [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/)."
     - "For the voice exercise, have a microphone and speakers or headset, and allow microphone access in the browser. If audio is unavailable, use Web Chat or watch the facilitator."
-  pacing: 'Plan 30 minutes for Build, Route and Speak; Extend is optional.'
+  pacing: 'Exercises Build, Route and Speak take about 30 minutes; exercise Extend is optional.'
   missions:
     - id: build
       verb: Build
       title: Give the primary agent a clear job
       minutes: 10
       tool: Copilot Studio preview
-      brief: 'Create a concierge, separate channel guidance, and observe a cancellation request before a specialist exists.'
-      outcome: 'A saved primary agent with General and Voice instructions, an identify-caller-intent skill, and a baseline chat trace.'
+      brief: 'Create the primary agent, give it general and voice instructions, and see how it handles a cancellation request before any specialist exists.'
+      outcome: 'A saved primary agent with General and Voice instructions, an identify-caller-intent skill, and a first chat test before any specialist exists.'
       steps:
         - title: Choose the customer-conversation creation option
-          instruction: 'Open [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/), sign in with your lab account and select the assigned environment. Review and dismiss any first-run notice or tour. Select **Agents** → **More create options** (the arrow beside **New agent**) → **Customer conversation agent**.'
-          notice: 'Customer Assist Agents are in preview. Select **Customer conversation agent**. If it is missing, ask your facilitator; do not substitute the separate Standard or Microsoft Copilot agent options. Ask about unexpected consent or access requests.'
+          instruction: 'Open [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/), sign in with your lab account and select the assigned environment. Review and dismiss any first-run notice or tour. Select **Agents**, then the arrow beside **New agent**, and choose **Customer conversation agent**.'
+          notice: 'Customer Assist Agents are in preview. Select only **Customer conversation agent**; the other create options build a different type of agent. If it is missing, ask your facilitator.'
           screenshot:
             title: the customer-conversation creation option
             src: /labs/customer-assist-agent/images/new-agent-menu.webp
             src_dark: /labs/customer-assist-agent/images/new-agent-menu-dark.webp
-            alt: More create options offers Customer conversation agent separately from Microsoft Copilot agent and Agent Standard.
+            alt: The New agent dropdown offers Customer conversation agent separately from Microsoft Copilot agent and Agent Standard.
             width: 2048
             height: 2169
             caption: Choose Customer conversation agent. The Standard and Microsoft Copilot options are different harnesses.
         - title: Create a distinctively named agent
-          instruction: 'Leave the description box empty. Under **Start from scratch**, select **Create agent**, not **Create in Contact Center Intelligence**. In the naming dialog, enter the name below and leave **Agent settings (optional)** unchanged. Add your initials only if an agent with this name already exists in your environment. Select **Create** and wait until provisioning finishes and fields become editable.'
+          instruction: 'Leave the description box empty. Under **Start from scratch**, select **Create agent**. In the naming dialog, enter the name below and select **Create**. If an agent with this name already exists, add your initials. Wait until provisioning finishes and fields become editable.'
           prompt_label: Agent name
           prompt: Zava Coffee Subscription Assistant
         - title: Open the primary agent
-          instruction: 'On **Build**, open the primary agent card. Leave **Human handoff** → **Handoff method** → **Needs setup** unchanged; human handoff is outside this lab.'
+          instruction: 'On **Build**, open the primary agent card.'
         - title: Describe the concierge role
           instruction: 'Select **Description**, paste the text below and select **Save** for that field.'
           prompt_label: Primary agent · Description
           prompt: 'Acts as a concierge for Zava customers, helping them enroll in new coffee subscriptions, manage account and billing details, adjust delivery preferences, or cancel subscriptions by routing each request to the right specialist.'
         - title: Set the cross-channel instructions
-          instruction: 'Select **Instructions**. On the **General** tab, paste the instructions below. They name four specialists, but you will initially create only cancellation. Do not add a backend or knowledge source.'
+          instruction: 'Select **Instructions**. On the **General** tab, paste the instructions below. They name four specialists; you create only the cancellation specialist here, and the other three are optional at the end of the lab.'
           prompt_label: Primary agent · General instructions
           prompt: |-
             ## Purpose
@@ -94,7 +94,7 @@ mission_lab:
 
             If a caller's request doesn't match any known intent, ask one clarifying question to determine whether it relates to subscription setup, account management, delivery, or cancellation before routing.
         - title: Add voice-only guidance
-          instruction: 'Select **Voice**, paste the guidance below, leave **Chat** unchanged, then select **Save**. Voice adds guidance on top of General; it does not replace it.'
+          instruction: 'Under **Instructions**, select **Voice**, paste the guidance below, leave **Chat** unchanged, then select **Save**. Voice adds guidance on top of General; it does not replace it.'
           prompt_label: Primary agent · Voice instructions
           prompt: |-
             ## Voice interaction guidelines
@@ -104,7 +104,7 @@ mission_lab:
             - Ask one question at a time.
             - Avoid reading long lists, URLs, or markdown aloud.
             - Gracefully handle speech-recognition errors, silence, barge-in, and requests to repeat.
-          notice: The tested preview label is **Voice**; Microsoft Learn calls this tab **Speech**. Follow the label available in your preview. Saving these instructions is not proof of spoken behavior.
+          notice: "In some versions this tab is called **Speech**.\n\nYou can ignore **Human handoff** and its **Needs setup** status; this lab doesn't use it."
           screenshot:
             title: the Voice instructions editor
             src: /labs/customer-assist-agent/images/voice-instructions.webp
@@ -126,11 +126,11 @@ mission_lab:
             4. Collect shared prerequisites (`customerId`, `subscriptionId`, `email`).
             5. Route silently to the correct sub-agent.
         - title: Start with an open request
-          instruction: Save your changes. Select **Preview** → **Web Chat**; the tested preview initially selected **Voice Call**. Send the message below and wait for a reply. Look for a greeting and a question that narrows the request.
+          instruction: Save your changes. Select **Preview** → **Web Chat** (Preview may open on **Voice Call**). Send the message below and wait for a reply. The agent greets you and asks what you need help with.
           prompt_label: Web Chat · Baseline greeting
           prompt: 'Hi, I need help with my coffee subscription'
         - title: Observe the primary without a specialist
-          instruction: 'Use the prompt below to send a cancellation request to the agent, then view **Activity map**. Look for the primary asking for cancellation details such as your subscription ID (it may ask for the reason now or later), with no sub-agent invocation. Record what you actually observe; the baseline is for comparison with the next exercise.'
+          instruction: 'Send the cancellation request below, then view **Activity map**. The primary agent asks for details such as your subscription ID and handles the request itself; no sub-agent appears yet. You''ll compare this with the next exercise.'
           prompt_label: Web Chat · Before the specialist
           prompt: I want to cancel my subscription
           screenshot:
@@ -143,7 +143,7 @@ mission_lab:
             caption: 'Before you add the specialist, the primary agent handles the cancellation request itself.'
       reveal:
         title: Why did the primary keep the request?
-        line: Instructions describe an intended route; the specialist must also exist.
+        line: Instructions can name a specialist, but the agent routes only to a specialist that exists.
         explanation: 'The baseline asked for cancellation details without invoking a sub-agent. **General** establishes the concierge role, **Voice** adds channel-specific guidance, and the **Generative skill** supplies a reusable procedure. They do not create the four specialists mentioned in the instructions.'
         flow:
           - Customer request
@@ -160,23 +160,23 @@ mission_lab:
             feedback: Correct. Routing needs an available specialist with an appropriate description; the next exercise adds it.
       stuck:
         - problem: The creation option is missing or fields are disabled.
-          solution: Confirm the preview URL and assigned environment. Wait for provisioning if fields are disabled. Ask the facilitator about missing access; do not change harnesses.
-        - problem: Preview does not reflect an edit.
+          solution: Confirm the preview URL and assigned environment. Wait for provisioning if fields are disabled. Ask the facilitator about missing access.
+        - problem: Preview doesn't show your latest edit.
           solution: 'Save each edited field, select **New test session** at the top right and repeat the same scenario. Preview uses saved changes.'
     - id: route
       verb: Route
       title: Give cancellation to a specialist
       minutes: 12
       tool: Copilot Studio preview
-      brief: 'Add one specialist, test the four-message conversation, and inspect its invocation, confirmation and return.'
+      brief: 'Add a cancellation specialist, test a cancellation conversation and check in Activity map that the specialist handled it.'
       outcome: 'A cancellation specialist with its own skill, plus an Activity map comparison of cancellation and delivery requests.'
       steps:
         - title: Create and name the specialist
-          instruction: 'In **Build**, on the agent designer surface, select **Add a sub-agent**. Wait for **New Sub-Agent** to finish provisioning. Select its title, enter the exact name below and click the **Save** button. Keep this spelling: the primary routing rules refer to it.'
+          instruction: 'In **Build**, select **Add a sub-agent**. Wait for **New Sub-Agent** to finish provisioning. Select its title, enter the exact name below and click the **Save** button. Keep this spelling: the primary routing rules refer to it.'
           prompt_label: Sub-agent name
           prompt: Subscription Cancellation
         - title: Describe when to route here
-          instruction: 'Select **Description**, paste the text and select **Save** for that field. The primary uses this description when choosing a specialist. References to policy knowledge in the supplied text do not add a knowledge source; this lab stays in Demo Mode.'
+          instruction: 'Select **Description**, paste the text and select **Save** for that field. The primary uses this description when choosing a specialist. You do not need to add the policy knowledge it mentions.'
           prompt_label: Subscription Cancellation · Description
           prompt: Handles cancellation requests; includes the `Cancel Subscription Flow` skill and uses coffee subscription policy knowledge.
         - title: Give the specialist a bounded procedure
@@ -214,7 +214,7 @@ mission_lab:
             3. Verify and process the cancellation.
             4. Provide confirmation code and any final delivery information.
         - title: Check the saved build
-          instruction: 'Confirm each edited field is saved, then close the panel. Find the primary connected to **Subscription Cancellation**, with one sub-agent and the two skills on their respective cards. The cards display the skills as **Identify caller intent** and **Cancel subscription flow**.'
+          instruction: 'Close the panel. You now see the primary agent connected to **Subscription Cancellation**, with the skills **Identify caller intent** and **Cancel subscription flow** on their cards.'
           screenshot:
             title: the saved primary agent and specialist
             src: /labs/customer-assist-agent/images/canvas-one-subagent.webp
@@ -223,7 +223,7 @@ mission_lab:
             width: 2220
             height: 1640
             caption: 'The saved build contains the primary agent and its cancellation specialist.'
-        - title: Begin the original four-message test
+        - title: Begin the four-message test
           instruction: 'Select **Preview** → **Web Chat**, then **New test session** at the top right. Send this first message. Wait for each reply before the next message; do not paste all four together.'
           prompt_label: Web Chat · Original sequence 1 of 4
           prompt: I want to cancel my subscription
@@ -233,20 +233,20 @@ mission_lab:
           prompt_label: Web Chat · Original sequence 2 of 4
           prompt: SUB-1042
         - title: Supply the reason
-          instruction: 'When asked for the reason, send the text below. Wait for the confirmation question. If the conversation remains silent for about two minutes, use the bounded diagnostic step below instead of continuing blindly.'
+          instruction: 'When asked for the reason, send the text below. Wait for the confirmation question.'
           prompt_label: Web Chat · Original sequence 3 of 4
           prompt: I am moving abroad
         - title: Confirm only when asked
-          instruction: 'When the agent asks you to confirm cancellation, send the response below. Look for a simulated confirmation code and final delivery details. If the previous turn stalled, record your original sequence as incomplete rather than sending confirmation blindly.'
+          instruction: 'When the agent asks you to confirm cancellation, send the response below.'
           prompt_label: Web Chat · Original sequence 4 of 4
           prompt: 'Yes, please cancel it'
-          notice: '**Expected response example — comparison only, not text to send:** a simulated code such as **ZC-10421** and final delivery within **3 business days**. Codes and wording vary. No real subscription is changed.'
-        - title: Use one diagnostic retry if the original stalls
-          instruction: 'Inspect both the chat and **Activity map**, not just the main **Execution summary**. Select **New test session** and retry once with `I want to cancel my subscription. My subscription ID is SUB-1042, and I am moving abroad.` When asked, send `Yes, please cancel it`. If this also stalls, stop and ask your facilitator.'
+          notice: 'The agent replies with a simulated confirmation code, such as **ZC-10421**, and says the final delivery ships within **3 business days**. Wording varies, and no real subscription changes.'
+        - title: Retry in one message only if the conversation stalls
+          instruction: 'Skip this step if you received a confirmation code. If the conversation stalled, select **New test session** and retry once with `I want to cancel my subscription. My subscription ID is SUB-1042, and I am moving abroad.` When asked, send `Yes, please cancel it`. If this also stalls, stop and ask your facilitator.'
           notice: 'Use this recovery only if the conversation stalls.'
         - title: Read the complete trace
-          instruction: 'In **Activity map**, inspect the invocation of **Subscription Cancellation**, its inputs and its return. Look for **Interpreting agent intent**, **Preparing agent inputs**, **Executing agent**, **Reviewing nested activity**, and **Return To Main Conversation Tool**. Compare the actual reply with the final return status.'
-          notice: While the specialist waits for your next reply, its rows in **Activity map** can show a red **Cancelled** status. Read through to the final **Completed** return after the confirmation turn. Neither the intermediate status alone nor the top-level summary alone tells you whether the customer received a result.
+          instruction: 'In **Activity map**, find the **Subscription Cancellation** entry and the final **Return To Main Conversation Tool** entry, which shows the specialist handed the conversation back.'
+          notice: While the specialist waits for your next reply, its rows in **Activity map** can show a red **Cancelled** status. This is expected; look for the final **Completed** return after you confirm.
           screenshot:
             title: the successful four-message cancellation
             src: /labs/customer-assist-agent/images/test-cancel-routed.webp
@@ -261,8 +261,8 @@ mission_lab:
           prompt: Can I change my delivery date to next Friday?
       reveal:
         title: What counts as evidence of routing?
-        line: Read the customer reply and the specialist lifecycle together.
-        explanation: The saved **Description** helps the primary choose a specialist; **Activity map** shows the invocation and return. A simulated confirmation is not a backend write.
+        line: Check both the reply in chat and the specialist entries in Activity map.
+        explanation: The saved **Description** helps the primary choose a specialist; **Activity map** shows when the specialist starts and when it hands the conversation back. The confirmation is simulated; no real system changes.
         flow:
           - Intent and required inputs
           - Specialist invocation
@@ -279,9 +279,9 @@ mission_lab:
             feedback: 'Correct. Read the specialist activity alongside the customer reply to understand the route.'
       stuck:
         - problem: The cancellation does not route.
-          solution: 'Check the exact specialist name and saved **Description**. Save all edits and use a fresh test session. If the single diagnostic retry also stalls, stop and ask the facilitator.'
+          solution: 'Check the exact specialist name and saved **Description**. Save all edits and use a fresh test session. If it still does not route, ask the facilitator.'
         - problem: The test pane reports TelephonyBadRequest or another error.
-          solution: 'Record the error, select **New test session** and retry once. If it persists, ask your facilitator; do not infer a root cause from the error alone.'
+          solution: 'Select **New test session** and retry once. If it persists, ask your facilitator.'
     - id: speak
       verb: Speak
       title: Try the voice experience
@@ -291,7 +291,7 @@ mission_lab:
       outcome: 'A spoken cancellation conversation with a visible transcript.'
       steps:
         - title: Prepare audio and select Voice Call
-          instruction: 'Connect a microphone and speakers or a headset. In **Preview**, select **Voice Call**. Use a browser with microphone access permitted for the preview site. If audio is unavailable, use **Web Chat** or watch the facilitator.'
+          instruction: 'Connect a microphone and speakers or a headset. In **Preview**, select **Voice Call**.'
           screenshot:
             title: the Voice Call panel before connection
             src: /labs/customer-assist-agent/images/voice-call-panel.webp
@@ -301,15 +301,15 @@ mission_lab:
             height: 2625
             caption: Select Start voice conversation to begin the call.
         - title: Connect and check the transcript
-          instruction: 'Select **Start voice conversation** and allow microphone access if asked. Confirm **Listening...** and **Voice call connected** in **Live Transcript**, then wait a few seconds for the greeting under **Bot said:**.'
+          instruction: 'Select **Start voice conversation** and allow microphone access if asked. After a few seconds, the agent greets you and **Live Transcript** shows the conversation.'
         - title: Speak the cancellation request
           instruction: Say **“I want to cancel my subscription.”** Watch whether **Live Transcript** records what you said.
         - title: Provide details and confirm
-          instruction: 'When asked, say your subscription ID, for example **“S U B one zero four two”**, then a reason such as **“I’m moving abroad”**. Confirm when asked. Use only fictional identifiers and note any recognition errors.'
+          instruction: 'When asked, say your subscription ID, for example **“S U B one zero four two”**, then a reason such as **“I’m moving abroad”**. Confirm when asked.'
         - title: 'Compare voice with chat'
-          instruction: 'Listen and inspect **Live Transcript** and **Activity map**. Check pauses, silent internal routing, clear identifiers and confirmation codes, one question at a time, and no markdown read aloud. Check for a simulated confirmation code.'
+          instruction: 'Notice how the agent speaks compared with chat: short turns, one question at a time, identifiers read back clearly and no markdown read aloud. **Live Transcript** ends with a simulated confirmation code.'
         - title: End the call and leave a draft
-          instruction: 'Select **End conversation** and verify that **Start voice conversation** returns. Leave the agent unpublished. Do not configure production channels, triggers, schedules or a backend for this lab.'
+          instruction: 'Select **End conversation**.'
       reveal:
         title: How does Voice build on General instructions?
         line: The task stays the same; the channel changes the delivery.
@@ -337,11 +337,11 @@ mission_lab:
       minutes: 15
       optional: true
       tool: Copilot Studio preview
-      brief: 'Extend the concierge to enrollment, billing and delivery using the same specialist pattern.'
-      outcome: 'Three additional draft specialists and a recorded routing test for each.'
+      brief: 'Extend the primary agent to enrollment, billing and delivery using the same specialist pattern.'
+      outcome: 'Three additional draft specialists and a routing test for each.'
       steps:
         - title: Reuse the specialist pattern
-          instruction: 'Repeat **Build** → **Add a sub-agent** for each specialist below. Wait for provisioning, rename **New Sub-Agent** with the exact supplied name and select **Save**. Save **Description** and **Instructions** separately, then use **+** beside **Skills** → **Generative**. Use only fictional contact and payment details.'
+          instruction: 'Create three more sub-agents the same way you created **Subscription Cancellation**. For each one, select **Add a sub-agent**, rename **New Sub-Agent** to the exact name given and select **Save**, save its **Description** and **Instructions**, then add a **Generative** skill. The next steps give the text for each sub-agent.'
           notice: 'Keep the Demo Mode section in the instructions: these specialists simulate actions without a connected backend.'
         - title: Name the enrollment specialist
           instruction: 'Create the first optional sub-agent, enter this exact name and select **Save**.'
@@ -394,7 +394,7 @@ mission_lab:
           prompt_label: Billing · Description
           prompt: Manages customer account and billing details; includes the `Update Payment Method` skill and uses billing procedures knowledge.
         - title: Set the billing instructions
-          instruction: Paste into **Instructions** and select **Save**. Do not enter real payment details or treat the demo identity check as production authentication.
+          instruction: Paste into **Instructions** and select **Save**. Use only fictional payment details.
           prompt_label: Billing · Instructions
           prompt: |-
             ### Purpose
@@ -465,7 +465,7 @@ mission_lab:
             4. Save and confirm the update.
         - title: Test each optional route independently
           instruction: |-
-            Save all fields and close the panel. Check for four specialists including cancellation. In **Preview** → **Web Chat**, select **New test session** before each test below. Supply fictional follow-up details when asked and inspect **Activity map**. Compare the route taken for each request.
+            Save all fields and close the panel. Check for four specialists including cancellation. In **Preview** → **Web Chat**, select **New test session** before each test below. Answer follow-up questions with fictional details, then check **Activity map** for the expected specialist.
 
             | Send | Expected specialist to verify |
             | --- | --- |
@@ -473,12 +473,12 @@ mission_lab:
             | `I want to start a new coffee subscription. My email is alex@contoso.com, medium roast, every two weeks.` | Subscription Enrollment & Setup |
             | `I need to update my credit card. My customer ID is C-7781.` | Account & Billing Management |
 
-            Compare delivery with the core baseline: does **Delivery Scheduling & Adjustments** now handle the request? Check that each specialist asks for confirmation and returns a clear response to the customer.
-          notice: 'Any confirmation is still a simulated output for comparison, not proof of enrollment, payment or delivery changes in a real system.'
+            The delivery request that the primary agent handled itself in the Route exercise now goes to **Delivery Scheduling & Adjustments**.
+          notice: 'All confirmations are simulated; nothing changes in a real system.'
       reveal:
         title: What changed when the specialists became available?
-        line: The concierge can delegate more jobs without becoming every procedure.
-        explanation: 'Each new specialist has a narrow description, its own instructions and a reusable skill. Compare traces before and after adding delivery; then test that unrelated requests return to the primary. Availability makes a route possible, but you still need evidence that the route was taken.'
+        line: The primary agent can hand more jobs to specialists instead of handling every procedure itself.
+        explanation: 'Each new specialist has a narrow description, its own instructions and a reusable skill. Adding a specialist makes a route possible; **Activity map** shows whether the agent actually used it.'
         flow:
           - Request type
           - Matching specialist description
@@ -509,7 +509,7 @@ mission_lab:
       - label: Keep the safety boundary
         text: 'Demo Mode is simulation. A code is not proof of a backend change, and no real payment details belong here.'
     reflection: 'Which customer task in your work deserves a specialist, and what evidence would you require before replacing its simulated result with a real action?'
-    cleanup: 'End any voice conversation and verify **Start voice conversation** returns. Leave your agent unpublished; this lab adds no triggers, publication or backend. Follow the facilitator’s retention guidance before deleting anything.'
+    cleanup: 'End any voice conversation and leave your agent unpublished. Follow the facilitator’s retention guidance before deleting anything.'
   sources:
     - title: Create an agent with the Customer Conversation harness
       url: 'https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/build-new-agent-customer-conversation'
@@ -538,7 +538,7 @@ You'll build a Customer Assist Agent for a coffee subscription service, add a ca
 | --- | --- | --- | --- |
 | 200 | Maker | 30 minutes | A primary agent, cancellation specialist, two skills and a chat-and-voice conversation. |
 
-Plan 30 minutes for Build, Route and Speak; Extend is optional.
+Exercises Build, Route and Speak take about 30 minutes; exercise Extend is optional.
 
 ![Zava Coffee Subscription Assistant with an intent skill connected to Subscription Cancellation with a cancellation skill.](images/canvas-one-subagent.webp)
 
@@ -550,7 +550,7 @@ Plan 30 minutes for Build, Route and Speak; Extend is optional.
 - [Exercise inputs](#exercise-inputs)
 - [Build: Give the primary agent a clear job](#build-give-the-primary-agent-a-clear-job)
 - [Route: Give cancellation to a specialist](#route-give-cancellation-to-a-specialist)
-- [Speak: Try the voice experience](#speak-test-voice-without-overstating-the-result)
+- [Speak: Try the voice experience](#speak-try-the-voice-experience)
 - [Extend: Add three optional specialists (optional)](#extend-add-three-optional-specialists-optional)
 - [Take it with you](#take-it-with-you)
 - [Product guidance](#product-guidance)
@@ -583,23 +583,23 @@ No live subscription backend, production phone number or contact-center deployme
 
 **10 minutes · Copilot Studio preview**
 
-Create a concierge, separate channel guidance, and observe a cancellation request before a specialist exists.
+Create the primary agent, give it general and voice instructions, and see how it handles a cancellation request before any specialist exists.
 
-**Outcome:** A saved primary agent with General and Voice instructions, an identify-caller-intent skill, and a baseline chat trace.
+**Outcome:** A saved primary agent with General and Voice instructions, an identify-caller-intent skill, and a first chat test before any specialist exists.
 
 ### 1. Choose the customer-conversation creation option
 
-Open [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/), sign in with your lab account and select the assigned environment. Review and dismiss any first-run notice or tour. Select **Agents** → **More create options** (the arrow beside **New agent**) → **Customer conversation agent**.
+Open [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/), sign in with your lab account and select the assigned environment. Review and dismiss any first-run notice or tour. Select **Agents**, then the arrow beside **New agent**, and choose **Customer conversation agent**.
 
-Customer Assist Agents are in preview. Select **Customer conversation agent**. If it is missing, ask your facilitator; do not substitute the separate Standard or Microsoft Copilot agent options. Ask about unexpected consent or access requests.
+Customer Assist Agents are in preview. Select only **Customer conversation agent**; the other create options build a different type of agent. If it is missing, ask your facilitator.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="images/new-agent-menu-dark.webp"><img src="images/new-agent-menu.webp" alt="More create options offers Customer conversation agent separately from Microsoft Copilot agent and Agent Standard."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/new-agent-menu-dark.webp"><img src="images/new-agent-menu.webp" alt="The New agent dropdown offers Customer conversation agent separately from Microsoft Copilot agent and Agent Standard."></picture>
 
 *Choose Customer conversation agent. The Standard and Microsoft Copilot options are different harnesses.*
 
 ### 2. Create a distinctively named agent
 
-Leave the description box empty. Under **Start from scratch**, select **Create agent**, not **Create in Contact Center Intelligence**. In the naming dialog, enter the name below and leave **Agent settings (optional)** unchanged. Add your initials only if an agent with this name already exists in your environment. Select **Create** and wait until provisioning finishes and fields become editable.
+Leave the description box empty. Under **Start from scratch**, select **Create agent**. In the naming dialog, enter the name below and select **Create**. If an agent with this name already exists, add your initials. Wait until provisioning finishes and fields become editable.
 
 **Agent name**
 
@@ -609,7 +609,7 @@ Zava Coffee Subscription Assistant
 
 ### 3. Open the primary agent
 
-On **Build**, open the primary agent card. Leave **Human handoff** → **Handoff method** → **Needs setup** unchanged; human handoff is outside this lab.
+On **Build**, open the primary agent card.
 
 ### 4. Describe the concierge role
 
@@ -623,7 +623,7 @@ Acts as a concierge for Zava customers, helping them enroll in new coffee subscr
 
 ### 5. Set the cross-channel instructions
 
-Select **Instructions**. On the **General** tab, paste the instructions below. They name four specialists, but you will initially create only cancellation. Do not add a backend or knowledge source.
+Select **Instructions**. On the **General** tab, paste the instructions below. They name four specialists; you create only the cancellation specialist here, and the other three are optional at the end of the lab.
 
 **Primary agent · General instructions**
 
@@ -652,7 +652,7 @@ If a caller's request doesn't match any known intent, ask one clarifying questio
 
 ### 6. Add voice-only guidance
 
-Select **Voice**, paste the guidance below, leave **Chat** unchanged, then select **Save**. Voice adds guidance on top of General; it does not replace it.
+Under **Instructions**, select **Voice**, paste the guidance below, leave **Chat** unchanged, then select **Save**. Voice adds guidance on top of General; it does not replace it.
 
 **Primary agent · Voice instructions**
 
@@ -666,7 +666,9 @@ Select **Voice**, paste the guidance below, leave **Chat** unchanged, then selec
 - Gracefully handle speech-recognition errors, silence, barge-in, and requests to repeat.
 ```
 
-The tested preview label is **Voice**; Microsoft Learn calls this tab **Speech**. Follow the label available in your preview. Saving these instructions is not proof of spoken behavior.
+In some versions this tab is called **Speech**.
+
+You can ignore **Human handoff** and its **Needs setup** status; this lab doesn't use it.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/voice-instructions-dark.webp"><img src="images/voice-instructions.webp" alt="Voice tab with short-turn, spell-back and one-question-at-a-time instructions and a Save control."></picture>
 
@@ -691,7 +693,7 @@ Identify whether the caller wants to enroll, manage billing, change delivery, pa
 
 ### 8. Start with an open request
 
-Save your changes. Select **Preview** → **Web Chat**; the tested preview initially selected **Voice Call**. Send the message below and wait for a reply. Look for a greeting and a question that narrows the request.
+Save your changes. Select **Preview** → **Web Chat** (Preview may open on **Voice Call**). Send the message below and wait for a reply. The agent greets you and asks what you need help with.
 
 **Web Chat · Baseline greeting**
 
@@ -701,7 +703,7 @@ Hi, I need help with my coffee subscription
 
 ### 9. Observe the primary without a specialist
 
-Use the prompt below to send a cancellation request to the agent, then view **Activity map**. Look for the primary asking for cancellation details such as your subscription ID (it may ask for the reason now or later), with no sub-agent invocation. Record what you actually observe; the baseline is for comparison with the next exercise.
+Send the cancellation request below, then view **Activity map**. The primary agent asks for details such as your subscription ID and handles the request itself; no sub-agent appears yet. You'll compare this with the next exercise.
 
 **Web Chat · Before the specialist**
 
@@ -715,7 +717,7 @@ I want to cancel my subscription
 
 ### Reveal: Why did the primary keep the request?
 
-**Instructions describe an intended route; the specialist must also exist.**
+**Instructions can name a specialist, but the agent routes only to a specialist that exists.**
 
 The baseline asked for cancellation details without invoking a sub-agent. **General** establishes the concierge role, **Voice** adds channel-specific guidance, and the **Generative skill** supplies a reusable procedure. They do not create the four specialists mentioned in the instructions.
 
@@ -739,21 +741,21 @@ Does naming Subscription Cancellation in General instructions create that specia
 
 ### If you get stuck
 
-- **The creation option is missing or fields are disabled.** Confirm the preview URL and assigned environment. Wait for provisioning if fields are disabled. Ask the facilitator about missing access; do not change harnesses.
+- **The creation option is missing or fields are disabled.** Confirm the preview URL and assigned environment. Wait for provisioning if fields are disabled. Ask the facilitator about missing access.
 
-- **Preview does not reflect an edit.** Save each edited field, select **New test session** at the top right and repeat the same scenario. Preview uses saved changes.
+- **Preview doesn't show your latest edit.** Save each edited field, select **New test session** at the top right and repeat the same scenario. Preview uses saved changes.
 
 ## Route: Give cancellation to a specialist
 
 **12 minutes · Copilot Studio preview**
 
-Add one specialist, test the four-message conversation, and inspect its invocation, confirmation and return.
+Add a cancellation specialist, test a cancellation conversation and check in Activity map that the specialist handled it.
 
 **Outcome:** A cancellation specialist with its own skill, plus an Activity map comparison of cancellation and delivery requests.
 
 ### 1. Create and name the specialist
 
-In **Build**, on the agent designer surface, select **Add a sub-agent**. Wait for **New Sub-Agent** to finish provisioning. Select its title, enter the exact name below and click the **Save** button. Keep this spelling: the primary routing rules refer to it.
+In **Build**, select **Add a sub-agent**. Wait for **New Sub-Agent** to finish provisioning. Select its title, enter the exact name below and click the **Save** button. Keep this spelling: the primary routing rules refer to it.
 
 **Sub-agent name**
 
@@ -763,7 +765,7 @@ Subscription Cancellation
 
 ### 2. Describe when to route here
 
-Select **Description**, paste the text and select **Save** for that field. The primary uses this description when choosing a specialist. References to policy knowledge in the supplied text do not add a knowledge source; this lab stays in Demo Mode.
+Select **Description**, paste the text and select **Save** for that field. The primary uses this description when choosing a specialist. You do not need to add the policy knowledge it mentions.
 
 **Subscription Cancellation · Description**
 
@@ -817,13 +819,13 @@ Help callers cancel their subscription.
 
 ### 5. Check the saved build
 
-Confirm each edited field is saved, then close the panel. Find the primary connected to **Subscription Cancellation**, with one sub-agent and the two skills on their respective cards. The cards display the skills as **Identify caller intent** and **Cancel subscription flow**.
+Close the panel. You now see the primary agent connected to **Subscription Cancellation**, with the skills **Identify caller intent** and **Cancel subscription flow** on their cards.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/canvas-one-subagent-dark.webp"><img src="images/canvas-one-subagent.webp" alt="Zava Coffee Subscription Assistant with an intent skill connected to Subscription Cancellation with a cancellation skill."></picture>
 
 *The saved build contains the primary agent and its cancellation specialist.*
 
-### 6. Begin the original four-message test
+### 6. Begin the four-message test
 
 Select **Preview** → **Web Chat**, then **New test session** at the top right. Send this first message. Wait for each reply before the next message; do not paste all four together.
 
@@ -847,7 +849,7 @@ SUB-1042
 
 ### 8. Supply the reason
 
-When asked for the reason, send the text below. Wait for the confirmation question. If the conversation remains silent for about two minutes, use the bounded diagnostic step below instead of continuing blindly.
+When asked for the reason, send the text below. Wait for the confirmation question.
 
 **Web Chat · Original sequence 3 of 4**
 
@@ -857,7 +859,7 @@ I am moving abroad
 
 ### 9. Confirm only when asked
 
-When the agent asks you to confirm cancellation, send the response below. Look for a simulated confirmation code and final delivery details. If the previous turn stalled, record your original sequence as incomplete rather than sending confirmation blindly.
+When the agent asks you to confirm cancellation, send the response below.
 
 **Web Chat · Original sequence 4 of 4**
 
@@ -865,19 +867,19 @@ When the agent asks you to confirm cancellation, send the response below. Look f
 Yes, please cancel it
 ```
 
-**Expected response example — comparison only, not text to send:** a simulated code such as **ZC-10421** and final delivery within **3 business days**. Codes and wording vary. No real subscription is changed.
+The agent replies with a simulated confirmation code, such as **ZC-10421**, and says the final delivery ships within **3 business days**. Wording varies, and no real subscription changes.
 
-### 10. Use one diagnostic retry if the original stalls
+### 10. Retry in one message only if the conversation stalls
 
-Inspect both the chat and **Activity map**, not just the main **Execution summary**. Select **New test session** and retry once with `I want to cancel my subscription. My subscription ID is SUB-1042, and I am moving abroad.` When asked, send `Yes, please cancel it`. If this also stalls, stop and ask your facilitator.
+Skip this step if you received a confirmation code. If the conversation stalled, select **New test session** and retry once with `I want to cancel my subscription. My subscription ID is SUB-1042, and I am moving abroad.` When asked, send `Yes, please cancel it`. If this also stalls, stop and ask your facilitator.
 
 Use this recovery only if the conversation stalls.
 
 ### 11. Read the complete trace
 
-In **Activity map**, inspect the invocation of **Subscription Cancellation**, its inputs and its return. Look for **Interpreting agent intent**, **Preparing agent inputs**, **Executing agent**, **Reviewing nested activity**, and **Return To Main Conversation Tool**. Compare the actual reply with the final return status.
+In **Activity map**, find the **Subscription Cancellation** entry and the final **Return To Main Conversation Tool** entry, which shows the specialist handed the conversation back.
 
-While the specialist waits for your next reply, its rows in **Activity map** can show a red **Cancelled** status. Read through to the final **Completed** return after the confirmation turn. Neither the intermediate status alone nor the top-level summary alone tells you whether the customer received a result.
+While the specialist waits for your next reply, its rows in **Activity map** can show a red **Cancelled** status. This is expected; look for the final **Completed** return after you confirm.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/test-cancel-routed-dark.webp"><img src="images/test-cancel-routed.webp" alt="Separate subscription ID, reason and confirmation turns produce simulated ZC-12345 while nested activity shows a Cancelled action followed by a Completed return."></picture>
 
@@ -895,9 +897,9 @@ Can I change my delivery date to next Friday?
 
 ### Reveal: What counts as evidence of routing?
 
-**Read the customer reply and the specialist lifecycle together.**
+**Check both the reply in chat and the specialist entries in Activity map.**
 
-The saved **Description** helps the primary choose a specialist; **Activity map** shows the invocation and return. A simulated confirmation is not a backend write.
+The saved **Description** helps the primary choose a specialist; **Activity map** shows when the specialist starts and when it hands the conversation back. The confirmation is simulated; no real system changes.
 
 Intent and required inputs → Specialist invocation → Confirmation and simulated result → Return to primary
 
@@ -919,9 +921,9 @@ How can you see which specialist handled a request?
 
 ### If you get stuck
 
-- **The cancellation does not route.** Check the exact specialist name and saved **Description**. Save all edits and use a fresh test session. If the single diagnostic retry also stalls, stop and ask the facilitator.
+- **The cancellation does not route.** Check the exact specialist name and saved **Description**. Save all edits and use a fresh test session. If it still does not route, ask the facilitator.
 
-- **The test pane reports TelephonyBadRequest or another error.** Record the error, select **New test session** and retry once. If it persists, ask your facilitator; do not infer a root cause from the error alone.
+- **The test pane reports TelephonyBadRequest or another error.** Select **New test session** and retry once. If it persists, ask your facilitator.
 
 ## Speak: Try the voice experience
 
@@ -933,7 +935,7 @@ Try the same cancellation conversation in Voice Call and compare it with chat.
 
 ### 1. Prepare audio and select Voice Call
 
-Connect a microphone and speakers or a headset. In **Preview**, select **Voice Call**. Use a browser with microphone access permitted for the preview site. If audio is unavailable, use **Web Chat** or watch the facilitator.
+Connect a microphone and speakers or a headset. In **Preview**, select **Voice Call**.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/voice-call-panel-dark.webp"><img src="images/voice-call-panel.webp" alt="Voice Call selected with the call control and an empty Live Transcript displaying Not connected."></picture>
 
@@ -941,7 +943,7 @@ Connect a microphone and speakers or a headset. In **Preview**, select **Voice C
 
 ### 2. Connect and check the transcript
 
-Select **Start voice conversation** and allow microphone access if asked. Confirm **Listening...** and **Voice call connected** in **Live Transcript**, then wait a few seconds for the greeting under **Bot said:**.
+Select **Start voice conversation** and allow microphone access if asked. After a few seconds, the agent greets you and **Live Transcript** shows the conversation.
 
 ### 3. Speak the cancellation request
 
@@ -949,15 +951,15 @@ Say **“I want to cancel my subscription.”** Watch whether **Live Transcript*
 
 ### 4. Provide details and confirm
 
-When asked, say your subscription ID, for example **“S U B one zero four two”**, then a reason such as **“I’m moving abroad”**. Confirm when asked. Use only fictional identifiers and note any recognition errors.
+When asked, say your subscription ID, for example **“S U B one zero four two”**, then a reason such as **“I’m moving abroad”**. Confirm when asked.
 
 ### 5. Compare voice with chat
 
-Listen and inspect **Live Transcript** and **Activity map**. Check pauses, silent internal routing, clear identifiers and confirmation codes, one question at a time, and no markdown read aloud. Check for a simulated confirmation code.
+Notice how the agent speaks compared with chat: short turns, one question at a time, identifiers read back clearly and no markdown read aloud. **Live Transcript** ends with a simulated confirmation code.
 
 ### 6. End the call and leave a draft
 
-Select **End conversation** and verify that **Start voice conversation** returns. Leave the agent unpublished. Do not configure production channels, triggers, schedules or a backend for this lab.
+Select **End conversation**.
 
 ### Reveal: How does Voice build on General instructions?
 
@@ -991,13 +993,13 @@ What changes when you add Voice instructions?
 
 **Optional · 15 minutes · Copilot Studio preview**
 
-Extend the concierge to enrollment, billing and delivery using the same specialist pattern.
+Extend the primary agent to enrollment, billing and delivery using the same specialist pattern.
 
-**Outcome:** Three additional draft specialists and a recorded routing test for each.
+**Outcome:** Three additional draft specialists and a routing test for each.
 
 ### 1. Reuse the specialist pattern
 
-Repeat **Build** → **Add a sub-agent** for each specialist below. Wait for provisioning, rename **New Sub-Agent** with the exact supplied name and select **Save**. Save **Description** and **Instructions** separately, then use **+** beside **Skills** → **Generative**. Use only fictional contact and payment details.
+Create three more sub-agents the same way you created **Subscription Cancellation**. For each one, select **Add a sub-agent**, rename **New Sub-Agent** to the exact name given and select **Save**, save its **Description** and **Instructions**, then add a **Generative** skill. The next steps give the text for each sub-agent.
 
 Keep the Demo Mode section in the instructions: these specialists simulate actions without a connected backend.
 
@@ -1087,7 +1089,7 @@ Manages customer account and billing details; includes the `Update Payment Metho
 
 ### 8. Set the billing instructions
 
-Paste into **Instructions** and select **Save**. Do not enter real payment details or treat the demo identity check as production authentication.
+Paste into **Instructions** and select **Save**. Use only fictional payment details.
 
 **Billing · Instructions**
 
@@ -1189,7 +1191,7 @@ Help callers adjust their delivery schedule.
 
 ### 14. Test each optional route independently
 
-Save all fields and close the panel. Check for four specialists including cancellation. In **Preview** → **Web Chat**, select **New test session** before each test below. Supply fictional follow-up details when asked and inspect **Activity map**. Compare the route taken for each request.
+Save all fields and close the panel. Check for four specialists including cancellation. In **Preview** → **Web Chat**, select **New test session** before each test below. Answer follow-up questions with fictional details, then check **Activity map** for the expected specialist.
 
 | Send | Expected specialist to verify |
 | --- | --- |
@@ -1197,15 +1199,15 @@ Save all fields and close the panel. Check for four specialists including cancel
 | `I want to start a new coffee subscription. My email is alex@contoso.com, medium roast, every two weeks.` | Subscription Enrollment & Setup |
 | `I need to update my credit card. My customer ID is C-7781.` | Account & Billing Management |
 
-Compare delivery with the core baseline: does **Delivery Scheduling & Adjustments** now handle the request? Check that each specialist asks for confirmation and returns a clear response to the customer.
+The delivery request that the primary agent handled itself in the Route exercise now goes to **Delivery Scheduling & Adjustments**.
 
-Any confirmation is still a simulated output for comparison, not proof of enrollment, payment or delivery changes in a real system.
+All confirmations are simulated; nothing changes in a real system.
 
 ### Reveal: What changed when the specialists became available?
 
-**The concierge can delegate more jobs without becoming every procedure.**
+**The primary agent can hand more jobs to specialists instead of handling every procedure itself.**
 
-Each new specialist has a narrow description, its own instructions and a reusable skill. Compare traces before and after adding delivery; then test that unrelated requests return to the primary. Availability makes a route possible, but you still need evidence that the route was taken.
+Each new specialist has a narrow description, its own instructions and a reusable skill. Adding a specialist makes a route possible; **Activity map** shows whether the agent actually used it.
 
 Request type → Matching specialist description → Specialist procedure → Simulated result and return
 
@@ -1243,7 +1245,7 @@ You built a Zava Coffee assistant, connected its cancellation specialist, and ex
 
 **Reflect:** Which customer task in your work deserves a specialist, and what evidence would you require before replacing its simulated result with a real action?
 
-**Cleanup:** End any voice conversation and verify **Start voice conversation** returns. Leave your agent unpublished; this lab adds no triggers, publication or backend. Follow the facilitator’s retention guidance before deleting anything.
+**Cleanup:** End any voice conversation and leave your agent unpublished. Follow the facilitator’s retention guidance before deleting anything.
 
 ## Product guidance
 
@@ -1259,4 +1261,4 @@ You built a Zava Coffee assistant, connected its cancellation specialist, and ex
 
 - [Customer Conversation harness overview, preview and billing](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/overview-customer-conversation)
 
-Product UI and available capabilities can vary by tenant. These reviewed light/dark captures show the source training experience; generated replies can differ. Microsoft Learn uses Speech where the tested preview uses Voice. The original classic lab remains available separately.
+Product UI and available capabilities can vary by tenant, and generated replies can differ from the screenshots.
