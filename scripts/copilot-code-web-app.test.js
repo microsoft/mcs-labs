@@ -41,9 +41,9 @@ test('Copilot Code distinguishes Preview from the published app and keeps the tr
 test('Copilot Code loads the notified published version rather than assuming reload updates it', () => {
   const step = mission('publish').steps.find(item => item.title === 'Load the published update');
   for (const copy of [step.instruction, page.content, readme]) {
-    assert.match(copy, /notice is absent after publishing completes, reload the tab to check for it/);
-    assert.match(copy, /notice's \*\*Refresh\*\* button/);
-    assert.match(copy, /browser reload alone may retain the older version/);
+    assert.match(copy, /Go to the browser tab where your published app is open/);
+    assert.match(copy, /\*\*New version available\*\* notice with a \*\*Refresh\*\* button/);
+    assert.match(copy, /reload the tab, then select \*\*Refresh\*\* if the notice appears/);
   }
 });
 

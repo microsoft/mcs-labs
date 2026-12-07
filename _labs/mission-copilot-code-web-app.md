@@ -4,7 +4,7 @@ permalink: /labs/copilot-code-web-app/
 lab_format: missions
 title: "Copilot Code: build a simple web app"
 order: 121
-duration: 30
+duration: 45
 difficulty: 100
 lab_type: local
 section: core_learning_path
@@ -31,12 +31,12 @@ mission_lab:
     - "Sign in to [Microsoft Copilot](https://copilot.cloud.microsoft) with your provided **lab account**."
     - "Open the [published bootcamp agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/) for comparison."
     - "Do not change tenant settings during the lab."
-  pacing: "The Build, Style, Label, Navigate and Publish exercises take about 30 minutes; Extend is optional."
+  pacing: "The Build, Style, Label, Navigate and Publish exercises take about 45 minutes; Extend is optional."
   missions:
     - id: build
       verb: Build
       title: "Turn the agenda into a tracker"
-      minutes: 11
+      minutes: 16
       tool: Copilot Code
       brief: "Start with a precise specification, then prove the basic tracker works before changing its appearance."
       outcome: "A published neutral-grey tracker whose schedule and completion controls match the brief."
@@ -52,7 +52,7 @@ mission_lab:
             height: 1560
             caption: "Start in Create anything. Keep the same session for all four prompts."
         - title: "Send Prompt 1 unchanged"
-          instruction: "Paste the entire prompt into **Create anything**, including the agenda URL and final instructions, then select the send arrow. Do not send Prompts 2–4 yet."
+          instruction: "Paste the entire prompt into **Create anything**, including the agenda URL and final instructions, then select the send arrow. You'll send the next three prompts after you check this first version."
           prompt_label: Create anything
           prompt: |-
             Build an app called "My Bootcamp Lab Tracker". Progress is kept in memory only: it starts with every lab unchecked and resets on reload.
@@ -68,9 +68,9 @@ mission_lab:
             - **Cards:** grouped by day. Each lab card is a label around a checkbox, showing "LAB N", the title and the time. Done cards get a strike-through and a "DONE" badge.
 
             Keep the bars, checkboxes, counter and progress bar in sync. Use neutral greys and square corners, with visible focus outlines. When done, give me a preview link I can open in my browser.
-          notice: "Keep the tab open for about 5–7 minutes while Copilot Code fetches the agenda, writes and checks the code, then publishes. If it asks for permission to continue, for example to search the web, review and approve that lab action. If it cannot fetch the agenda or find labs, stop and tell your facilitator; do not invent a schedule."
+          notice: "Keep the tab open for about 5–7 minutes while Copilot Code fetches the agenda, writes and checks the code, then publishes. If it asks for permission to continue, for example to search the web, approve it."
         - title: "Open the published app"
-          instruction: "Select **Open** on the **My Bootcamp Lab Tracker** app card to show **Preview** beside the chat. Then select the **Open in app** arrow in Preview's toolbar (accessible name: **Open My Bootcamp Lab Tracker in app**) to open the published tracker in a new browser tab. If there is no working link, ask Copilot Code for one before continuing."
+          instruction: "When Copilot Code finishes, select **Open** on the **My Bootcamp Lab Tracker** app card in its reply to show **Preview** beside the chat. Then select the **Open in app** arrow in Preview's toolbar (accessible name: **Open My Bootcamp Lab Tracker in app**) to open the published tracker in a new browser tab. Keep this tab open: you'll run the checks below in it and come back to it after publishing."
           help: "The app tab may ask you to sign in again. Use the same lab account. If an account picker also lists your personal or work account, choose the lab account or **Use another account**; do not select the account connected to your device."
           screenshot:
             title: the app card
@@ -83,11 +83,11 @@ mission_lab:
           notice: "Copilot Code checks that the code builds and publishes, but it cannot click through the app itself in this flow. The behavior checks are yours."
         - title: "Check the schedule and starting state"
           instruction: |
-            1. Compare every day's lab numbers, titles, start/end times, and Lunch with the [published agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/). Confirm time order.
+            1. Spot-check a few labs and each day's Lunch against the [published agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/): number, title, and start/end times. Confirm they appear in time order.
             2. Confirm modules, welcome/re-cap, coffee breaks, Q&A, social, and all optional labs are excluded.
-            3. Count the included labs. Confirm the header starts at **0 of TOTAL**, using that count rather than a fixed number.
+            3. Confirm the header starts at **0 of TOTAL**, where TOTAL is the number of labs in your tracker, not a fixed number.
             4. Confirm neutral greys and square corners. The initial app may follow your browser's light or dark theme; purple, green, amber, emojis, and day tabs come in the next three prompts.
-        - title: "Exercise completion in both directions"
+        - title: "Test completion in both directions"
           instruction: |
             1. Click a lab's timeline bar. Check that its checkbox, styling, overall completion count, and progress bar update together.
             2. Toggle a card's checkbox and check that its timeline bar updates too.
@@ -95,7 +95,7 @@ mission_lab:
             4. Complete every included lab and confirm **TOTAL of TOTAL**.
             5. Try each day's Lunch: it must not toggle or count toward progress.
             6. Reload the page and confirm all labs reset to unchecked.
-            7. Use **Tab** and **Space** to operate the controls and confirm visible keyboard focus.
+            7. Use **Tab** to move between controls and **Space** to toggle them. Confirm an outline shows which bar or checkbox you're on.
           screenshot:
             title: synchronized completion
             src: /labs/copilot-code-web-app/images/tracker-basic-checked.webp
@@ -104,11 +104,11 @@ mission_lab:
             width: 2205
             height: 1860
             caption: "The example has 11 labs; your total must come from the current agenda, not this screenshot."
-          notice: "Fix failed checks before refining: describe the action, expected result, and actual result to Copilot Code in this same session. Ask it to preserve the original specification, correct the defect, and publish the correction. Select **Refresh** in **New version available**, then repeat the check. Ask your facilitator if it still fails. Only then continue to Prompts 2–4."
+          notice: "If a check fails, tell Copilot Code in this same session what you did, what you expected and what happened. Ask it to fix only that and publish. Then go to your app's browser tab, select **Refresh** if a **New version available** notice appears (if not, reload the tab), and check again before you send Prompt 2."
       reveal:
         title: "What makes this more than a convincing screen?"
         line: "A working app passes observable checks, including undo and reload."
-        explanation: "The prompt specifies content, interactions, and constraints. The agenda is the source of truth; synchronized state makes several controls reflect one completion value. A successful build alone does not establish that behavior."
+        explanation: "The prompt specifies content, interactions, and constraints. The agenda is the source of truth. Marking a lab complete in one place should update it everywhere it shows: its bar, its checkbox, the counter and the progress bar. The app building without errors doesn't prove that; your checks do."
         flow: ["Published agenda", "Explicit specification", "Generated app", "Behavior you verify"]
       check:
         question: "The screenshot shows 11 labs. Which total should your tracker use?"
@@ -120,25 +120,25 @@ mission_lab:
             correct: true
             feedback: "The total must match the source data and the explicit exclusions."
       stuck:
-        - problem: "Generation is taking longer than the exercise budget."
+        - problem: "Copilot Code is taking longer than expected."
           solution: "Check whether Copilot Code is waiting for permission. If it is actively working, read ahead without submitting the next prompt. Do not resend Prompt 1 or start a second session. Ask your facilitator for help if generation or troubleshooting overruns."
         - problem: "The app link does not open, or the agenda cannot be fetched."
           solution: "Ask Copilot Code for a working link if publishing completed. If it still fails, or the agenda cannot be fetched or contains no matching labs, stop and tell your facilitator. Do not fabricate the agenda."
         - problem: "A behavior check fails."
           solution: "Report the action, expected result, and actual result in the same Code session. Ask for a focused correction without changing the agenda or in-memory progress, publish it, and select **Refresh** in the app's **New version available** notice. A browser reload alone may still open the previous version. Repeat the failed check before continuing; ask your facilitator if it still fails."
-        - problem: "Tab and Space work, but I cannot see which control has keyboard focus."
-          solution: "Ask Copilot Code to give timeline buttons and card checkboxes (or their enclosing labels) a clearly visible solid focus outline in both themes. Publish, load the notified version, and repeat **Tab** and **Space** on both control types. A successful build does not prove that the outline is visible."
+        - problem: "When I press Tab, I can't see which bar or checkbox I'm on."
+          solution: "Ask Copilot Code to show a clear outline around the bar or checkbox you reach with **Tab**, in both light and dark themes. Publish, refresh the app tab, and press **Tab** again to check that the outline shows."
 
     - id: style
       verb: Style
       title: "Change the look, preserve the behavior"
-      minutes: 4
+      minutes: 6
       tool: Copilot Code + Preview
       brief: "Apply a dark design without changing which labs count or how completion works."
       outcome: "A dark preview with purple to-do labs, green completed labs, and amber Lunch."
       steps:
         - title: "Send Prompt 2 in the same session"
-          instruction: "Paste Prompt 2 unchanged into **Ask a follow-up or request changes** and send it."
+          instruction: "Go back to the browser tab with your Code session. Paste Prompt 2 unchanged into **Ask a follow-up or request changes** and send it."
           prompt_label: Ask a follow-up or request changes
           prompt: |-
             Update with a dark theme, keeping everything else the same.
@@ -162,7 +162,7 @@ mission_lab:
           notice: "Prompts 2–4 change **Preview** only; the published link keeps the basic version until you publish at the end. Each update reloads the preview, so earlier ticks reset because progress is in memory only."
       reveal:
         title: "Why say 'keeping everything else the same'?"
-        line: "A visual refinement is not a new specification."
+        line: "It tells Copilot Code to change only the look, not how the app works."
         explanation: "The design changes, but schedule and completion behavior remain acceptance criteria. Repeating a small behavior check after each update catches regressions before the final test."
         flow: ["One focused change", "Wait for Preview", "Recheck existing behavior"]
       check:
@@ -175,18 +175,16 @@ mission_lab:
             correct: false
             feedback: "Preview and published versions are separate at this stage. Keep the same session."
       stuck:
-        - problem: "My completed labs reset after the update."
-          solution: "That is expected: the update reloads the app. Do not add storage to fix it; resetting on reload is an explicit requirement."
         - problem: "The timeline bars look cut off."
           solution: "Expand the Preview pane or check the published app in its own tab. The next prompt also shortens bar labels while retaining full titles elsewhere."
 
     - id: label
       verb: Label
       title: "Shorten labels without losing meaning"
-      minutes: 3
+      minutes: 5
       tool: Copilot Code + Preview
       brief: "Make the timeline easier to scan while preserving full lab titles and meaningful accessible names."
-      outcome: "Consistent topic emojis and short Lab N bars with full titles still available."
+      outcome: "Consistent topic emojis and short Lab N bar labels (the lab number, for example Lab 3), with full titles still available."
       steps:
         - title: "Send Prompt 3"
           instruction: "Paste and send Prompt 3 in the same session. Wait about 1–2 minutes for the update before continuing."
@@ -196,7 +194,7 @@ mission_lab:
 
             Lab bars should say "Lab N" instead of the title, which gets cut off. The full title stays in the tooltip, the aria-label and the card.
         - title: "Check the labels in Preview"
-          instruction: "Confirm each lab's emoji is consistent across its timeline row, card, and tooltip. Check **Lab N** on the bars and the full title in the tooltip, accessible name, and card. Confirm Lunch remains non-interactive. Save the narrow-screen check for the published tracker."
+          instruction: "Confirm each lab's emoji is consistent across its timeline row, card, and tooltip. Check that the bars show **Lab N**, the lab number (for example, Lab 3), and that the full title still appears in the tooltip and card. Confirm Lunch still can't be clicked. You'll check the narrow-screen layout after publishing."
           screenshot:
             title: short labels with full tooltips
             src: /labs/copilot-code-web-app/images/tracker-emojis-tooltip.webp
@@ -228,7 +226,7 @@ mission_lab:
     - id: navigate
       verb: Navigate
       title: "Give each day an accessible tab"
-      minutes: 4
+      minutes: 6
       tool: Copilot Code + Preview
       brief: "Separate the days without losing completed labs or the overall progress total."
       outcome: "Equal-sized day tabs with per-day counts and preserved completion across tab switches."
@@ -271,7 +269,7 @@ mission_lab:
     - id: publish
       verb: Publish
       title: "Verify the version other people can open"
-      minutes: 8
+      minutes: 12
       tool: Preview + published app + browser DevTools
       brief: "Publish the refinements, then test the actual app for correct progress, keyboard access, and narrow-screen behavior."
       outcome: "A published tracker checked against the original specification, not just its appearance."
@@ -279,7 +277,7 @@ mission_lab:
         - title: "Publish the finished tracker"
           instruction: "Select **Publish** at the top of **Preview**. Wait about 1–2 minutes while it shows **Publishing…**, until **Your app is published** appears with **Open app** and **Share**. You can also ask Copilot Code to publish."
         - title: "Load the published update"
-          instruction: "Return to the tracker browser tab. Select **Refresh** in **New version available**. If the notice is absent after publishing completes, reload the tab to check for it, then select the notice's **Refresh** button; a browser reload alone may retain the older version. If that tab is closed, select **Open app**. Run the remaining checks in the published app's tab, not just Preview."
+          instruction: "Go to the browser tab where your published app is open (if you closed it, select **Open app**). A **New version available** notice with a **Refresh** button may appear; select **Refresh**. If you don't see the notice, reload the tab, then select **Refresh** if the notice appears. Run the remaining checks in the published app's tab, not just Preview."
           screenshot:
             title: the new version notification
             src: /labs/copilot-code-web-app/images/published-new-version.webp
@@ -290,7 +288,7 @@ mission_lab:
             caption: "Use this Refresh button to load the newly published version."
         - title: "Repeat the schedule and completion checks"
           instruction: |
-            1. Repeat the Build exercise's schedule and completion checks: every day's numbers, titles, times, Lunch, exclusions, dynamic total, toggles, reversal, and **TOTAL of TOTAL** must still be correct.
+            1. Quickly repeat the Build exercise checks: schedule, Lunch, total, and checking and unchecking labs.
             2. Complete a lab on one day, switch to another, and switch back. Confirm the tick remains and the header includes completions from all days.
             3. Compare each tab's **x/y** count with that day's completed and total labs.
             4. Complete all labs on a day and confirm its count turns green both while that tab is selected and after selecting another day; uncheck one and confirm complete-day styling reverses.
@@ -298,13 +296,13 @@ mission_lab:
         - title: "Test keyboard access and meaningful names"
           instruction: |
             1. Use **Tab** to reach the day tabs and selected day's controls.
-            2. Use arrow keys to navigate tabs; activate with **Enter** or **Space** if needed. Confirm visible focus.
+            2. Use the arrow keys to move between tabs. If a tab doesn't open when you reach it, press **Enter** or **Space**. Confirm you can see which tab has focus.
             3. Hover over or focus a lab bar and confirm its full title remains available.
-            4. Check with a screen reader that decorative emojis are not announced and each lab still has a meaningful name.
+            4. Optional: if you use a screen reader, confirm it skips the emojis and still reads each lab's name.
         - title: "Check 400px and the 480px boundary, then reload"
           instruction: |
-            1. Make the published app narrower than 480px. In browser DevTools, press **F12**, then **Ctrl+Shift+M**, and set device emulation to **400px** wide.
-            2. Confirm timeline row labels show only emojis and day tabs remain usable. Also test **480px**: Prompt 3 includes that boundary. At **481px**, the row text should be visible again. If 480px fails, ask for a focused correction and repeat the check; passing at 400px alone is not enough.
+            1. Press **F12** to open DevTools, then press **Ctrl+Shift+M** to turn on device emulation. In the toolbar at the top, type **400** in the width box next to **Dimensions**.
+            2. Confirm timeline row labels show only emojis and day tabs remain usable. Repeat at **480px**, the limit set in Prompt 3.
             3. Reload the page and confirm completion resets because there is no storage. This differs from switching tabs, which must keep ticks.
             4. Confirm square corners and the dark theme remain after all updates.
           screenshot:
@@ -313,11 +311,11 @@ mission_lab:
             alt: "Finished tracker at 400px wide with emoji-only timeline row labels and three usable equal-sized day tabs."
             width: 1200
             height: 2856
-            caption: "Check usability at 400px, then verify the inclusive 480px boundary and the return of row text at 481px."
+            caption: "At 400px, row labels show only emojis and the day tabs stay usable."
       reveal:
         title: "When is the task really finished?"
         line: "After you open and use the published app."
-        explanation: "Publishing moves the refinements beyond Preview. Repeating the original checks catches regressions; keyboard, screen-reader, and narrow-width checks test whether a polished layout remains usable."
+        explanation: "Publishing updates the published app with your Preview changes. Repeating the original checks catches regressions; keyboard, screen-reader, and narrow-width checks test whether a polished layout remains usable."
         flow: ["Publish", "Refresh the app", "Repeat functional checks", "Test access and width"]
       check:
         question: "The app looks finished in Preview. What is still required?"
@@ -348,7 +346,7 @@ mission_lab:
         - title: "Describe one refinement"
           instruction: "Write down one further refinement for this tracker or your own small app. Name the existing behavior you would explicitly preserve; do not submit another build during the core lab."
         - title: "Choose an observable check"
-          instruction: "Write one action and its expected result. Explain why Prompt 2 preserves behavior, why Prompt 3 retains full titles, why a tab switch differs from reload, and why you check after each prompt instead of submitting all four together."
+          instruction: "Write one action and its expected result that proves the refinement works. Then note why you checked the app after each change (the dark theme, the short labels, the day tabs) instead of sending all four prompts at once."
       reveal:
         title: "What transfers beyond this tracker?"
         line: "Specify, inspect, and refine one change at a time."
@@ -370,7 +368,7 @@ mission_lab:
       - label: Specify
         text: "Describe content, interactions, and constraints. The agenda determines the total; Lunch is not a lab."
       - label: Verify
-        text: "Exercise completion and reversal across bars, cards, day counts, and overall progress."
+        text: "Test completion and reversal across bars, cards, day counts, and overall progress."
       - label: Preserve
         text: "Change one thing at a time and recheck existing behavior. Tab switches keep ticks; reloads reset them."
       - label: Include
@@ -407,7 +405,7 @@ You'll use four prompts to build a Bootcamp Lab Tracker, improve its layout and 
 
 | Level | Persona | Duration | Finish line |
 | --- | --- | --- | --- |
-| 100 | Maker | 30 minutes | A published tracker built from the agenda, with a dark design, emojis, accessible day tabs, and verified completion behavior. |
+| 100 | Maker | 45 minutes | A published tracker built from the agenda, with a dark design, emojis, accessible day tabs, and verified completion behavior. |
 
 **Scenario:** You need one place to see every day's labs and mark them complete. Build from the published agenda, not an invented schedule. Lunch belongs on the timeline but must never count toward progress.
 
@@ -424,7 +422,7 @@ Complete the [classic lab's prerequisite setup](https://microsoft.github.io/mcs-
 - Open the [published bootcamp agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/) for comparison.
 - Do not change tenant settings during the lab.
 
-The Build, Style, Label, Navigate and Publish exercises take about 30 minutes; Extend is optional.
+The Build, Style, Label, Navigate and Publish exercises take about 45 minutes; Extend is optional.
 
 ## Table of Contents
 
@@ -438,7 +436,7 @@ The Build, Style, Label, Navigate and Publish exercises take about 30 minutes; E
 
 ## Build: Turn the agenda into a tracker
 
-**11 minutes · Copilot Code**
+**16 minutes · Copilot Code**
 
 **Outcome:** A published neutral-grey tracker whose schedule and completion controls match the brief.
 
@@ -450,7 +448,7 @@ The Build, Style, Label, Navigate and Publish exercises take about 30 minutes; E
 
 Start in Create anything. Keep the same session for all four prompts.
 
-4. Paste **Prompt 1** unchanged into **Create anything**, including the agenda URL and final instructions, then select the send arrow. Do not send Prompts 2–4 yet.
+4. Paste **Prompt 1** unchanged into **Create anything**, including the agenda URL and final instructions, then select the send arrow. You'll send the next three prompts after you check this first version.
 
 ```text
 Build an app called "My Bootcamp Lab Tracker". Progress is kept in memory only: it starts with every lab unchecked and resets on reload.
@@ -468,8 +466,8 @@ Layout (max 720px, centered):
 Keep the bars, checkboxes, counter and progress bar in sync. Use neutral greys and square corners, with visible focus outlines. When done, give me a preview link I can open in my browser.
 ```
 
-5. Keep the tab open for about **5–7 minutes** while Copilot Code fetches the agenda, writes and checks the code, then publishes. If it asks for permission to continue, for example to search the web, review and approve that lab action.
-6. Select **Open** on the **My Bootcamp Lab Tracker** app card to show **Preview** beside the chat. Then select the **Open in app** arrow in Preview's toolbar (accessible name: **Open My Bootcamp Lab Tracker in app**) to open the published tracker in a new browser tab.
+5. Keep the tab open for about **5–7 minutes** while Copilot Code fetches the agenda, writes and checks the code, then publishes. If it asks for permission to continue, for example to search the web, approve it.
+6. When Copilot Code finishes, select **Open** on the **My Bootcamp Lab Tracker** app card in its reply to show **Preview** beside the chat. Then select the **Open in app** arrow in Preview's toolbar (accessible name: **Open My Bootcamp Lab Tracker in app**) to open the published tracker in a new browser tab. Keep this tab open: you'll run the checks below in it and come back to it after publishing.
 
    The app tab may ask you to sign in again. Use the same lab account. If an account picker also lists your personal or work account, choose the lab account or **Use another account**; do not select the account connected to your device.
 
@@ -479,9 +477,9 @@ Open shows Preview; use its Open in app arrow for the published app. Copilot Cod
 
 ### Check the basic tracker
 
-1. Compare every day's lab numbers, titles, start/end times, and Lunch with the [published agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/). Confirm time order.
+1. Spot-check a few labs and each day's Lunch against the [published agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/): number, title, and start/end times. Confirm they appear in time order.
 2. Confirm modules, welcome/re-cap, coffee breaks, Q&A, social, and all optional labs are excluded.
-3. Count the included labs. Confirm the header starts at **0 of TOTAL**, using that count rather than a fixed number.
+3. Confirm the header starts at **0 of TOTAL**, where TOTAL is the number of labs in your tracker, not a fixed number.
 4. Confirm neutral greys and square corners. The initial app may follow your browser's light or dark theme; purple, green, amber, emojis, and day tabs come in the next three prompts.
 5. Click a lab's timeline bar. Check that its checkbox, styling, overall completion count, and progress bar update together.
 6. Toggle a card's checkbox and check that its timeline bar updates too.
@@ -489,15 +487,15 @@ Open shows Preview; use its Open in app arrow for the published app. Copilot Cod
 8. Complete every included lab and confirm **TOTAL of TOTAL**.
 9. Try each day's Lunch: it must not toggle or count toward progress.
 10. Reload the page and confirm all labs reset to unchecked.
-11. Use **Tab** and **Space** to operate the controls and confirm visible keyboard focus.
+11. Use **Tab** to move between controls and **Space** to toggle them. Confirm an outline shows which bar or checkbox you're on.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/tracker-basic-checked-dark.webp"><img src="images/tracker-basic-checked.webp" alt="Neutral-grey tracker with three DONE lab cards and a header showing 3 of 11 labs complete."></picture>
 
 Your first milestone: a working tracker in neutral greys. The example has 11 labs; use the current agenda's total.
 
-Fix failed checks before refining: describe the action, expected result, and actual result to Copilot Code in this same session. Ask it to preserve the original specification, correct the defect, and publish the correction. Select **Refresh** in **New version available**, then repeat the check. Ask your facilitator if it still fails. Only then continue to Prompts 2–4.
+If a check fails, tell Copilot Code in this same session what you did, what you expected and what happened. Ask it to fix only that and publish. Then go to your app's browser tab, select **Refresh** if a **New version available** notice appears (if not, reload the tab), and check again before you send Prompt 2.
 
-**Reveal — What makes this more than a convincing screen?** A working app passes observable checks, including undo and reload. The prompt specifies content, interactions, and constraints. The agenda is the source of truth; synchronized state makes several controls reflect one completion value. A successful build alone does not establish that behavior.
+**Reveal — What makes this more than a convincing screen?** A working app passes observable checks, including undo and reload. The prompt specifies content, interactions, and constraints. The agenda is the source of truth. Marking a lab complete in one place should update it everywhere it shows: its bar, its checkbox, the counter and the progress bar. The app building without errors doesn't prove that; your checks do.
 
 **Flow:** Published agenda → Explicit specification → Generated app → Behavior you verify.
 
@@ -513,7 +511,7 @@ Fix failed checks before refining: describe the action, expected result, and act
 
 </details>
 
-**If generation overruns:** Check whether Copilot Code is waiting for permission. If it is actively working, read ahead without submitting the next prompt. Do not resend Prompt 1 or start a second session. Ask your facilitator for help if generation or troubleshooting overruns.
+**If Copilot Code takes longer than expected:** Check whether Copilot Code is waiting for permission. If it is actively working, read ahead without submitting the next prompt. Do not resend Prompt 1 or start a second session. Ask your facilitator for help if generation or troubleshooting overruns.
 
 **If the link fails:** Ask Copilot Code for a working link before continuing. If it still fails, tell your facilitator. If the agenda cannot be fetched or contains no matching labs, stop and tell your facilitator; do not fabricate a schedule.
 
@@ -522,17 +520,17 @@ Fix failed checks before refining: describe the action, expected result, and act
 
 Report the action, expected result, and actual result in the same Code session. Ask for a focused correction without changing the agenda or in-memory progress, publish it, and select **Refresh** in the app's **New version available** notice. A browser reload alone may still open the previous version. Repeat the failed check before continuing; ask your facilitator if it still fails.
 
-If **Tab** and **Space** work but focus is invisible, ask Copilot Code to give timeline buttons and card checkboxes (or their enclosing labels) a clearly visible solid focus outline in both themes. Publish, load the notified version, and repeat **Tab** and **Space** on both control types. A successful build does not prove that the outline is visible.
+If you press **Tab** but can't see which bar or checkbox you're on, ask Copilot Code to show a clear outline around it, in both light and dark themes. Publish, refresh the app tab, and press **Tab** again to check that the outline shows.
 
 </details>
 
 ## Style: Change the look, preserve the behavior
 
-**4 minutes · Copilot Code + Preview**
+**6 minutes · Copilot Code + Preview**
 
 **Outcome:** A dark preview with purple to-do labs, green completed labs, and amber Lunch.
 
-1. Paste **Prompt 2** unchanged into **Ask a follow-up or request changes** in the same session and send it.
+1. Go back to the browser tab with your Code session. Paste **Prompt 2** unchanged into **Ask a follow-up or request changes** in the same session and send it.
 
 ```text
 Update with a dark theme, keeping everything else the same.
@@ -553,7 +551,7 @@ The preview shows the dark appearance requested in the prompt.
 
 Prompts 2–4 change **Preview** only; the published link keeps the basic version until you publish at the end. Each update reloads the preview, so earlier ticks reset because progress is in memory only.
 
-**Reveal — Why say 'keeping everything else the same'?** A visual refinement is not a new specification. The design changes, but schedule and completion behavior remain acceptance criteria. Repeating a small behavior check after each update catches regressions before the final test.
+**Reveal — Why say 'keeping everything else the same'?** It tells Copilot Code to change only the look, not how the app works. The design changes, but schedule and completion behavior remain acceptance criteria. Repeating a small behavior check after each update catches regressions before the final test.
 
 **Flow:** One focused change → Wait for Preview → Recheck existing behavior.
 
@@ -569,15 +567,13 @@ Prompts 2–4 change **Preview** only; the published link keeps the basic versio
 
 </details>
 
-**If completed labs reset after an update:** That is expected because the app reloads. Do not add storage to fix it; resetting on reload is an explicit requirement.
-
 **If bars look cut off:** Expand Preview or check the published app in its own tab. The next prompt also shortens bar labels while retaining full titles elsewhere.
 
 ## Label: Shorten labels without losing meaning
 
-**3 minutes · Copilot Code + Preview**
+**5 minutes · Copilot Code + Preview**
 
-**Outcome:** Consistent topic emojis and short Lab N bars with full titles still available.
+**Outcome:** Consistent topic emojis and short Lab N bar labels (the lab number, for example Lab 3), with full titles still available.
 
 1. Paste and send **Prompt 3** in the same session.
 
@@ -589,8 +585,8 @@ Lab bars should say "Lab N" instead of the title, which gets cut off. The full t
 
 2. Wait about **1–2 minutes** for the update and inspect **Preview**.
 3. Confirm each lab's emoji is consistent across its timeline row, card, and tooltip.
-4. Check **Lab N** on the bars and the full title in the tooltip, accessible name, and card.
-5. Confirm Lunch remains non-interactive. Save the narrow-screen check for the published tracker.
+4. Check that the bars show **Lab N**, the lab number (for example, Lab 3), and that the full title still appears in the tooltip and card.
+5. Confirm Lunch still can't be clicked. You'll check the narrow-screen layout after publishing.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/tracker-emojis-tooltip-dark.webp"><img src="images/tracker-emojis-tooltip.webp" alt="Dark tracker with topic emojis, short Lab N bar labels, and a tooltip containing Lab 3's full title."></picture>
 
@@ -616,7 +612,7 @@ Short visual labels must not remove the full title. Generated emoji choices can 
 
 ## Navigate: Give each day an accessible tab
 
-**4 minutes · Copilot Code + Preview**
+**6 minutes · Copilot Code + Preview**
 
 **Outcome:** Equal-sized day tabs with per-day counts and preserved completion across tab switches.
 
@@ -656,12 +652,12 @@ The sample's Day 3 count is green because all its labs are complete. Verify your
 
 ## Publish: Verify the version other people can open
 
-**8 minutes · Preview + published app + browser DevTools**
+**12 minutes · Preview + published app + browser DevTools**
 
 **Outcome:** A published tracker checked against the original specification, not just its appearance.
 
 1. Select **Publish** at the top of **Preview**. Wait about **1–2 minutes** while it shows **Publishing…**, until **Your app is published** appears with **Open app** and **Share**. You can also ask Copilot Code to publish.
-2. Return to the tracker browser tab and select **Refresh** in **New version available**. If the notice is absent after publishing completes, reload the tab to check for it, then select the notice's **Refresh** button; a browser reload alone may retain the older version. If the tab is closed, select **Open app**.
+2. Go to the browser tab where your published app is open (if you closed it, select **Open app**). A **New version available** notice with a **Refresh** button may appear; select **Refresh**. If you don't see the notice, reload the tab, then select **Refresh** if the notice appears.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/published-new-version-dark.webp"><img src="images/published-new-version.webp" alt="New version available notification with a Refresh button in the published app."></picture>
 
@@ -669,25 +665,25 @@ Refresh loads the finished version; the notification is shown over the earlier p
 
 ### Check the finished tracker
 
-1. Repeat [Check the basic tracker](#check-the-basic-tracker): every day's numbers, titles, times, Lunch, exclusions, dynamic total, toggles, reversal, and **TOTAL of TOTAL** must still be correct.
+1. Quickly repeat [Check the basic tracker](#check-the-basic-tracker): schedule, Lunch, total, and checking and unchecking labs.
 2. Complete a lab on one day, switch to another, and switch back. Confirm the tick remains and the header includes completions from all days.
 3. Compare each tab's **x/y** count with that day's completed and total labs.
 4. Complete all labs on a day and confirm its count turns green both while that tab is selected and after selecting another day; uncheck one and confirm complete-day styling reverses.
 5. Confirm bars, checkboxes, per-day counts, the overall counter, and progress bar stay synchronized. Lunch must never count.
 6. Use **Tab** to reach the day tabs and selected day's controls.
-7. Use arrow keys to navigate tabs; activate with **Enter** or **Space** if needed. Confirm visible focus.
+7. Use the arrow keys to move between tabs. If a tab doesn't open when you reach it, press **Enter** or **Space**. Confirm you can see which tab has focus.
 8. Hover over or focus a lab bar and confirm its full title remains available.
-9. Check with a screen reader that decorative emojis are not announced and each lab still has a meaningful name.
-10. Make the published app narrower than 480px. In browser DevTools, press **F12**, then **Ctrl+Shift+M**, and set device emulation to **400px** wide.
-11. Confirm timeline row labels show only emojis and day tabs remain usable. Also test **480px**: Prompt 3 includes that boundary. At **481px**, the row text should be visible again. If 480px fails, ask for a focused correction and repeat the check; passing at 400px alone is not enough.
+9. Optional: if you use a screen reader, confirm it skips the emojis and still reads each lab's name.
+10. Press **F12** to open DevTools, then press **Ctrl+Shift+M** to turn on device emulation. In the toolbar at the top, type **400** in the width box next to **Dimensions**.
+11. Confirm timeline row labels show only emojis and day tabs remain usable. Repeat at **480px**, the limit set in Prompt 3.
 12. Reload the page and confirm completion resets because there is no storage. This differs from switching tabs, which must keep ticks.
 13. Confirm square corners and the dark theme remain after all updates.
 
 <picture><img src="images/tracker-narrow-screen.webp" alt="Finished tracker at 400px wide with emoji-only timeline row labels and three usable equal-sized day tabs."></picture>
 
-Check usability at 400px, then verify the inclusive 480px boundary and the return of row text at 481px.
+At 400px, row labels show only emojis and the day tabs stay usable.
 
-**Reveal — When is the task really finished?** After you open and use the published app. Publishing moves the refinements beyond Preview. Repeating the original checks catches regressions; keyboard, screen-reader, and narrow-width checks test whether a polished layout remains usable.
+**Reveal — When is the task really finished?** After you open and use the published app. Publishing updates the published app with your Preview changes. Repeating the original checks catches regressions; keyboard, screen-reader, and narrow-width checks test whether a polished layout remains usable.
 
 **Flow:** Publish → Refresh the app → Repeat functional checks → Test access and width.
 
@@ -724,8 +720,8 @@ If row text remains visible at 480px, tell Copilot Code that Prompt 3 requires e
 
 1. Write down one further refinement for this tracker or your own small app.
 2. Name the existing behavior you would explicitly preserve; do not submit another build during the core lab.
-3. Write one action and its expected result.
-4. Explain why Prompt 2 preserves behavior, why Prompt 3 retains full titles, why a tab switch differs from reload, and why you check after each prompt instead of submitting all four together.
+3. Write one action and its expected result that proves the refinement works.
+4. Note why you checked the app after each change (the dark theme, the short labels, the day tabs) instead of sending all four prompts at once.
 
 **Reveal — What transfers beyond this tracker?** Specify, inspect, and refine one change at a time. This is a deliberately scoped prototype, not a production-ready service. The prompts do not require a single HTML file or a particular framework. Plain HTML/CSS/JavaScript and React still face the same acceptance checks. React can help organize reusable components and state as an interface grows, but adds dependencies and build tooling; accounts, shared data, saved cross-device progress, or server-side credentials call for a different, full-stack scope.
 
@@ -748,7 +744,7 @@ If row text remains visible at 480px, tell Copilot Code that Prompt 3 requires e
 You built, refined, and checked a web app through four unchanged prompts. Your acceptance checks—not the generation summary—establish whether it works.
 
 - **Specify:** Describe content, interactions, and constraints. The agenda determines the total; Lunch is not a lab.
-- **Verify:** Exercise completion and reversal across bars, cards, day counts, and overall progress.
+- **Verify:** Test completion and reversal across bars, cards, day counts, and overall progress.
 - **Preserve:** Change one thing at a time and recheck existing behavior. Tab switches keep ticks; reloads reset them.
 - **Include:** Check keyboard focus, arrow-key tabs, meaningful names, and narrow-screen labels.
 - **Publish:** Preview changes do not update the published link until you publish and refresh.
