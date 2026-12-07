@@ -48,9 +48,9 @@ for (const [classic, guided, order] of pairs) {
 
 test('model selection follows deeper reasoning within the original public-web use case', () => {
   const missions = read('copilot-chat-workiq').data.mission_lab.missions;
-  assert.ok(!missions[0].steps.some(s => s.title === 'Inspect response modes and change the model'));
+  assert.ok(!missions[0].steps.some(s => s.title === 'Change the model'));
   const reason = missions.find(m => m.id === 'reason');
-  assert.equal(reason.steps.at(-1).title, 'Inspect response modes and change the model');
+  assert.equal(reason.steps.at(-1).title, 'Change the model');
   assert.notEqual(reason.optional, true);
 });
 

@@ -10,7 +10,7 @@ You'll research a market question, apply a company policy and compare store resu
 
 | Level | Persona | Duration | Finish line |
 | --- | --- | --- | --- |
-| 100 | Business User | 15 minutes | A cited market summary, policy decision checklist and checked store-performance table |
+| 100 | Business User | 30 minutes | A cited market summary, policy decision checklist and checked store-performance table |
 
 You have joined **Zava DIY**, a home improvement retailer with seven Washington State stores plus Zava Retail Online, as an operations analyst. The quarterly business review is in two days.
 
@@ -27,7 +27,7 @@ Complete the [classic lab prerequisites](../mcs-m365-copilot-latest/#prerequisit
 
 - Sign in to [Microsoft Copilot](https://copilot.cloud.microsoft/) with your provided **training account**.
 
-The Ask, Reason, Apply and Verify exercises take about 15 minutes. The Publish, Research and Model exercises are optional.
+The Ask, Reason, Apply and Verify exercises take about 30 minutes. The Publish, Research and Model exercises are optional.
 
 ## 📚 Table of Contents
 
@@ -42,7 +42,7 @@ The Ask, Reason, Apply and Verify exercises take about 15 minutes. The Publish, 
 
 ## 🔎 Ask: Find the public market context
 
-**3 minutes · Copilot Chat**
+**6 minutes · Copilot Chat**
 
 **Finish line:** A short market summary with a source you have opened.
 
@@ -95,7 +95,7 @@ Turn Work IQ off → Ask the question → Open a reference.
 
 ## 🧪 Reason: Compare a deeper market analysis
 
-**3 minutes · Copilot Chat**
+**6 minutes · Copilot Chat**
 
 **Finish line:** A comparison of evidence, calculations and uncertainty across two market answers.
 
@@ -163,7 +163,7 @@ Specify the analysis → Allow reasoning time → Compare evidence.
 
 ## 📋 Apply: Turn a policy into a decision
 
-**4 minutes · Copilot Chat + Work IQ**
+**8 minutes · Copilot Chat + Work IQ**
 
 **Finish line:** A cited policy summary and an approval, timing and evidence checklist for a 17% patio-furniture markdown.
 
@@ -223,7 +223,7 @@ Find the policy → Apply each requirement → Check the conclusion.
 
 ## 🔍 Verify: Make missing evidence visible
 
-**5 minutes · Copilot Chat + Work IQ**
+**10 minutes · Copilot Chat + Work IQ**
 
 **Finish line:** A physical-store performance table with explicit missing inventory values.
 
