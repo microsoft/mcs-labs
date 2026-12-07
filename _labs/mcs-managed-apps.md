@@ -21,11 +21,11 @@ Build an app on Microsoft Copilot Managed Runtime (preview) from the live publis
 
 | Level | Persona | Duration | Purpose |
 | ----- | ------- | -------- | ------- |
-| 200 | Maker | 30 minutes | Create an app from the live lab schedule, connect a persistent backend, and verify saved progress and error handling in the preview. |
+| 200 | Maker | 30 minutes | Create an app from the live lab schedule, connect a persistent backend, and verify saved progress in the preview. |
 
 The 30-minute duration is a target to validate during rehearsal, not a confirmed completion time.
 
-Allow for app generation and connection approvals. If your slot ends before the persistence or error checks finish, record them as remaining checks rather than claiming the app is complete.
+Allow for app generation and connection approvals. If your slot ends before the persistence checks finish, record them as remaining checks rather than claiming the app is complete.
 
 ---
 
@@ -54,7 +54,7 @@ Here, you build an app from the live lab schedule in Copilot Studio Apps. **The 
 
 **A preview is not proof of persistence.** The screenshot specifies appearance, not storage, access, or reload behavior.
 
-Build the interface, prepare your OneDrive CSV, then test saved completion and visible errors. Keep the app in preview; do not publish.
+Build the interface, prepare your OneDrive CSV, then test that saved completion returns after a reload. Keep the app in preview; do not publish.
 
 ---
 
@@ -89,7 +89,7 @@ OneDrive and CSV are this exercise's implementation choices. The transferable le
 
 - [Microsoft Copilot Studio documentation](https://learn.microsoft.com/microsoft-copilot-studio/) - general product reference.
 - [OneDrive for Business connector reference](https://learn.microsoft.com/connectors/onedriveforbusiness/) - connector actions and connection requirements.
-- [Manage connections in Power Apps](https://learn.microsoft.com/power-apps/maker/canvas-apps/add-manage-connections) - creating and deleting connections.
+- [Manage connections in Power Apps](https://learn.microsoft.com/power-apps/maker/canvas-apps/add-manage-connections) - connection management reference.
 - [What is Microsoft Copilot Managed Runtime (preview)](https://learn.microsoft.com/microsoft-365/copilot-managed-runtime/) - where these apps run and how they're governed.
 - [Live published bootcamp agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/) - source of truth for the app's schedule data.
 
@@ -124,7 +124,7 @@ By the end of this lab, you will be able to:
 - Set up a healthy connection and a CSV file containing one row per scheduled lab before changing app code.
 - Verify that completing and unchecking a lab update the CSV and persist after a reload.
 - Verify reads and saves through the app itself, not just direct connector calls.
-- Check disabled controls during loading, serialized saves, save-failure rollback, and load-error retry.
+- Check disabled controls during loading and verify rapid changes save in order.
 - Keep the app in preview until you are explicitly instructed to publish.
 
 ---
@@ -135,7 +135,7 @@ By the end of this lab, you will be able to:
 | ---- | -------- | ----------- | ------------- |
 | 1 | [Build an app with a persistent backend](#use-case-build-an-app-with-a-persistent-backend) | Use the live lab schedule to create an app, then connect and verify OneDrive CSV storage in the preview. | 30 min |
 
-Submit Prompts 1, 2, and 3 in order in the same conversation, checking each stage before continuing. Test the connection, CSV contents, persistence, and error handling in preview. Do not publish until instructed.
+Submit Prompts 1, 2, and 3 in order in the same conversation, checking each stage before continuing. Verify the connection, CSV contents and persistence in preview. Do not publish until instructed.
 
 ---
 
@@ -149,7 +149,7 @@ Submit Prompts 1, 2, and 3 in order in the same conversation, checking each stag
 
 ### Objective
 
-Create an app from the live published agenda, connect its reads and writes to your OneDrive CSV file, and verify saved completion and error handling without publishing.
+Create an app from the live published agenda, connect its reads and writes to your OneDrive CSV file, and verify saved completion without publishing.
 
 ### Step-by-Step Instructions
 
@@ -241,7 +241,7 @@ The CSV rows must match the labs read from the live agenda, not a fixed count or
 
 #### Confirm the Connection and File
 
-1. Confirm the OneDrive for Business connection belongs to your account and works. If no connection exists, allow creation with your account. If an existing connection is in an error state, pause the app build, report it, and follow [Troubleshoot a Broken Connection](#troubleshoot-a-broken-connection) before continuing.
+1. Confirm the OneDrive for Business connection belongs to your account and works. If no connection exists, allow creation with your account. If an existing connection is in an error state, pause the app build and report it before continuing.
 
    For the **Create connection** prompt shown below, confirm the service is OneDrive for Business (the card may display **Onedriveforbusiness**), then select **Approve** and sign in with your training account if requested. An existing working connection may be reused without another sign-in.
 
@@ -253,15 +253,17 @@ The CSV rows must match the labs read from the live agenda, not a fixed count or
    /Apps/My Bootcamp Lab App/lab-completion.csv
    ```
 
-   If the folder is missing and a **Create folder?** prompt appears, confirm the name is **My Bootcamp Lab App** and the destination is `/Apps` in your own OneDrive, then select **Create**. The prompt shows only the folder name; check Copilot's message above it for the parent location.
+   Reuse the folders if they already exist in your OneDrive. If they are missing, Copilot may request separate folder creation or create them as part of the file-creation action.
 
-   If `/Apps` itself is missing, Copilot may first request **Create folder?** with **Name** set to `Apps`. Confirm it is creating that parent folder in your own OneDrive, then approve creation of the app folder inside it. If Copilot skips the folder and offers a single **Invoke connector operation** (CreateFile) card instead, select **Cancel** and ask it to create the folder first.
+   If **Create folder?** appears, confirm the name is **My Bootcamp Lab App** and the destination is `/Apps` in your own OneDrive, then select **Create**. The prompt shows only the folder name; check Copilot's message above it for the parent location. If `/Apps` itself is missing, confirm **Name: Apps** is being created at your OneDrive root before creating the app folder inside it.
+
+   If Copilot offers a single file-creation card instead, such as **App data send?** or **Invoke connector operation** (CreateFile), verify that its folder path is `/Apps/My Bootcamp Lab App` in your own OneDrive and follow the CSV approval checks below. Do not cancel solely because separate folder approvals did not appear.
 
    <a href="assets/create-folder.png"><img src="assets/create-folder.png" alt="OneDrive Create folder prompt for the lab app folder with a Create button" width="370" class="align-center"></a>
 
-   For a confirmed missing CSV, review the **Upload file content** request for **lab-completion.csv**. Expand **View details**, confirm the destination is your own app folder, and check that a name conflict will **stop**, not overwrite an existing file. If the destination shows **Location name unavailable**, confirm the actual destination before selecting **Approve**; stop if you cannot verify it. Do not approve a new-file upload when the CSV already exists.
+   For a confirmed missing CSV, review **Upload "lab-completion.csv"?**. Expand **View details**, confirm the destination is your own app folder, and check that a name conflict will **stop**, not overwrite an existing file. Select **Upload** only after these checks pass. If the destination shows **Location name unavailable**, stop and verify the actual destination before uploading. Do not approve a new-file upload when the CSV already exists.
 
-   <a href="assets/upload-file-content.png"><img src="assets/upload-file-content.png" alt="Upload file content approval for lab-completion.csv with name-conflict behavior set to stop" width="370" class="align-center"></a>
+   <a href="assets/upload-file-content.png"><img src="assets/upload-file-content.png" alt="Upload lab-completion.csv card with Location name unavailable, stop-on-name-conflict behavior and an Upload button" width="370" class="align-center"></a>
 
 3. For a newly created file, verify the columns are `labId`, `completed`, and `updatedAt`, with one row per scheduled lab, `false` completion values, and ISO timestamps. If a file already exists, preserve its saved values.
 4. Review the setup report: the connection state, whether the file was created or already existed, and its current rows. Confirm the app has the connection available and that its code has not been changed yet.
@@ -269,17 +271,6 @@ The CSV rows must match the labs read from the live agenda, not a fixed count or
 If access or creation fails, stop and record the error. Do not switch to SharePoint, Dataverse, `localStorage`, or `sessionStorage` to make the preview appear successful.
 
 At this stage, storage is ready but the app still uses its in-memory behavior. Completion is not expected to survive a reload until Prompt 3 has wired the app to the file.
-
-#### Troubleshoot a Broken Connection
-
-If the OneDrive for Business connection remains in an error state, ask your facilitator before changing it. Repair the connection on the **Power Apps** side; do not delete a shared connection to make this lab work:
-
-1. Open [Power Apps](https://make.powerapps.com), select the same environment used by your app, and open **Connections** (under **Data** if shown).
-   If **Welcome to Power Apps** asks for a country/region and **Get started**, ask your facilitator to complete the account setup before proceeding.
-2. Find your broken **OneDrive for Business** connection. Open its **…** menu and try updating its credentials. If repair fails, have your facilitator confirm that no other apps or flows use it before selecting **Delete**. Never delete another learner's connection.
-3. If a replacement is needed, select **New connection**, choose **OneDrive for Business**, and reconnect with your own training account.
-
-**Keep your CSV file intact.** Return to Copilot Studio Apps and rerun **Prompt 2** to connect the app to the working connection and confirm the existing file and rows. Continue with **Prompt 3** only after those checks pass. If reconnection fails, stop and report the error rather than repeatedly deleting connections.
 
 #### Prompt 3: Wire the App to the File
 
@@ -313,7 +304,7 @@ Use one open preview for these checks.
 
 1. Open the preview. Confirm that checkboxes and timeline buttons stay disabled until the CSV has loaded, then reflect its saved values.
 2. Complete one lab. Check that its timeline button, checkbox, day count, and overall count agree. Watch for **Saving…** and wait for the save to finish.
-3. Inspect the CSV in your OneDrive. Confirm the correct `labId` has `completed` set to `true` and `updatedAt` contains an ISO timestamp.
+3. Open **OneDrive → My files → Apps → My Bootcamp Lab App**, then open **lab-completion.csv**. Confirm the correct `labId` has `completed` set to `true` and `updatedAt` contains an ISO timestamp. To avoid accidental changes, you can download a fresh copy and inspect it locally.
 4. Reload the preview. Confirm the tick and both counts are restored from the file.
 5. Uncheck the same lab and wait for saving to finish. Confirm its CSV value changes to `false`, then reload again. It must remain unchecked with the correct counts.
 6. Change multiple labs in quick succession and wait for all saves to finish. Confirm the CSV and screen agree with the final choices rather than an earlier state.
@@ -322,18 +313,9 @@ Use one open preview for these checks.
 
 **Persistence evidence:** Test through the app and check the actual CSV as well as the screen. A successful direct connector call or a tick surviving a reload by itself is not proof that the app reads and saves correctly. If Copilot cannot verify the app's read and save path, treat that as a remaining check and perform it in preview.
 
-#### Check Load and Save Errors
-
-Use facilitator-approved test conditions; do not delete or corrupt an existing CSV to force an error.
-
-- **Load failure:** Check that the app shows an error and a **Try again** button, leaves completion controls disabled, and does not overwrite the file. Inspect the logged failure step: `metadata`, `read`, `create`, or `save`. After the connection or access problem is resolved, retry and confirm the saved values load.
-- **Unsupported file response:** Confirm an unexpected content format is reported as an error, not treated as an empty file.
-- **Save failure:** Check that the attempted change is undone on screen, all counts and controls return to the prior saved state, and a message appears. Resolve the failure before retrying and verify the CSV.
-- **Missing file:** Only a confirmed missing-file result may trigger creation for the current user. Do not treat permission or connection failures as a missing file.
-
 #### Finish in Preview
 
-Stop after the preview checks and report any failed connection, load, or save test to your facilitator. Do not publish until explicitly instructed.
+Leave the app in preview after verifying saved progress. Do not publish until explicitly instructed.
 
 ### Congratulations!
 

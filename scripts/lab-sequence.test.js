@@ -15,7 +15,7 @@ const pairs = [
   ['mcs-skills-authoring', 'instructions-skills-authoring', ['configure', 'inspect', 'test', 'verify', 'author', 'explore']],
   ['mcs-hooks', 'hooks-knowledge-travel-policy', ['profile', 'policy', 'redact', 'guard']],
   ['mcs-customer-conversation-harness', 'customer-assist-agent', ['build', 'route', 'speak', 'extend']],
-  ['mcs-managed-apps', 'managed-apps-build', ['build', 'prepare', 'prove', 'protect', 'repair']],
+  ['mcs-managed-apps', 'managed-apps-build', ['build', 'prepare', 'prove']],
   ['mcs-workflows-latest', 'workflows-autonomous', ['time-block', 'isolate', 'route', 'review', 'inventory', 'specialist']],
   ['mcs-agent-integration', 'agent-integration-team', ['coordinate', 'ground', 'connect', 'prove', 'challenge']],
 ];
