@@ -71,7 +71,7 @@ test('classic skill reuse explains the same deliberate no-action boundary', () =
 
 test('skill reuse keeps core timing, optional boundaries and one correct answer per check', () => {
   const missions = page.data.mission_lab.missions;
-  assert.equal(missions.filter(item => !item.optional).reduce((sum, item) => sum + item.minutes, 0), 30);
+  assert.equal(missions.filter(item => !item.optional).reduce((sum, item) => sum + item.minutes, 0), 45);
   assert.equal(mission('version').minutes, 25);
   assert.equal(mission('version').optional, true);
   for (const item of missions) assert.equal(item.check.options.filter(option => option.correct).length, 1);

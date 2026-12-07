@@ -28,7 +28,6 @@ const bootcampLabs = [
   ['mcs-workflows-latest', 'workflows-autonomous', 342],
   ['mcs-agent-integration', 'agent-integration-team', 124],
 ];
-const bootcampAgenda = yaml.load(fs.readFileSync(path.join(root, '_data', 'agendas', 'bootcamp-latest.yml'), 'utf8'));
 const guidedAgenda = yaml.load(fs.readFileSync(path.join(root, '_data', 'agendas', 'architecture-bootcamp.yml'), 'utf8'));
 const normalizeCopy = text => text.replace(/\r\n/g, '\n')
   .replace(/^(#{1,6})\s+[\p{Extended_Pictographic}\uFE0F\u200D]+\s+/gmu, '$1 ')
@@ -492,8 +491,8 @@ for (const [classic, modern, order] of bootcampLabs) {
     }
     assert.equal(page.content.match(/^# (.+)$/m)?.[1], page.data.title);
     assert.equal(github.match(/^# (.+)$/m)?.[1], page.data.title);
-    // Shared guided cores keep their published duration, independent of delivery slots.
-    assert.equal(page.data.duration, bootcampAgenda.schedule.find(row => row.type === 'lab' && row.slug === classic).duration);
+    // Guided labs set their own duration from their core exercises (checked below); event slots can differ.
+    assert.ok(Number.isInteger(page.data.duration) && page.data.duration > 0, `${modern}: duration`);
     assert.notEqual(page.data.unlisted, true);
     assert.notEqual(page.data.search, false);
     assert.notEqual(page.data.sitemap, false);
@@ -553,9 +552,12 @@ for (const [classic, modern, order] of bootcampLabs) {
     // Preserve every original block occurrence; the sequence contract also covers optional missions.
     const remainingBlocks = [...guidedPrompts, ...guidedOutputs];
     for (const prompt of [...indentedPrompts(original.content), ...indentedBlocks(original.content, '')]) {
-      // Retain the guided edition's agenda URL and the existing explicit export-format clarification.
-      const editionPrompt = prompt.replaceAll('/events/architecture-bootcamp-classic/', '/events/copilot-agents-bootcamp/')
+      // Retain the guided edition's agenda URL, the explicit export-format clarification and the Workflows quote template's
+      // own-address recipient, which stops the price-quote skill from mailing a placeholder address.
+      const editionPrompt = prompt.replaceAll('/events/architecture-bootcamp-classic/', '/events/copilot-agents-bootcamp/').replace(/^We have received this customer email: \[\]$/, 'We have received this customer email:\nCustomer email: [your lab email]\nRequest: [email body]')
         .replace(/^Export the latest snapshot\.$/, 'Export the latest snapshot as JSON and Markdown.');
+      // The guided Skills lab drops the follow-up that asked the agent to relate the snapshot to the RFP chart.
+      if (modern === 'instructions-skills-authoring' && editionPrompt.startsWith('Based on this snapshot, which installed libraries could create a chart like our RFP evaluation-weight chart')) continue;
       const index = remainingBlocks.indexOf(editionPrompt);
       assert.ok(index >= 0, `${modern}: missing or changed classic block: ${prompt.slice(0, 80)}`);
       remainingBlocks.splice(index, 1);
@@ -611,10 +613,10 @@ test('the public event supplies three days of numbered lab data and lunches for 
     }
   }
   assert.deepEqual(days, [
-    [['11:45', 'copilot-chat-workiq', 15], ['12:30', 'Lunch break', 60],
-      ['13:30', 'cowork-zava-sales', 30], ['14:00', 'copilot-code-web-app', 30], ['15:15', 'declarative-agent-skill-reuse', 30]],
-    [['11:30', 'instructions-skills-authoring', 30], ['12:30', 'Lunch break', 60],
-      ['14:15', 'hooks-knowledge-travel-policy', 30], ['15:30', 'customer-assist-agent', 30], ['16:30', 'managed-apps-build', 30]],
+    [['11:00', 'copilot-chat-workiq', 30], ['12:00', 'cowork-zava-sales', 30], ['12:30', 'Lunch break', 60],
+      ['13:30', 'copilot-code-web-app', 45], ['15:15', 'declarative-agent-skill-reuse', 45]],
+    [['11:30', 'instructions-skills-authoring', 30], ['12:00', 'Lunch break', 60],
+      ['13:45', 'hooks-knowledge-travel-policy', 30], ['15:00', 'customer-assist-agent', 30], ['16:00', 'managed-apps-build', 30]],
     [['10:30', 'workflows-autonomous', 30], ['11:30', 'agent-integration-team', 30], ['12:00', 'Lunch break', 60]],
   ]);
   const labRows = schedule.filter(row => row.type === 'lab');

@@ -5,7 +5,7 @@ lab_format: missions
 module: copilot-harness-latest
 title: "Reuse a Cowork skill in a declarative agent"
 order: 127
-duration: 30
+duration: 45
 difficulty: 200
 lab_type: local
 section: intermediate_labs
@@ -36,12 +36,12 @@ mission_lab:
     - "Sign in to [Microsoft Copilot](https://copilot.cloud.microsoft) with your assigned training account."
     - "Download the starter ZIP in Exercise 1 and the hotel report in Exercise 3."
     - "Use only the supplied hotel scenario and an instructor-approved teammate. Keep the agent private until the targeted sharing exercise."
-  pacing: "Inspect, Build, Ground, Verify and Share take about 30 minutes; Version is optional."
+  pacing: "Inspect, Build, Ground, Verify and Share take about 45 minutes; Version is optional."
   missions:
     - id: inspect
       verb: Inspect
       title: "Find the reusable workflow"
-      minutes: 3
+      minutes: 5
       tool: Skill package
       brief: "Separate the briefing procedure from the evidence and from the agent's role."
       outcome: "A hotel-briefing skill ZIP and an understanding of what the skill produces."
@@ -74,7 +74,7 @@ mission_lab:
     - id: build
       verb: Build
       title: "Give the agent a role and a skill"
-      minutes: 9
+      minutes: 13
       tool: Agent Builder
       brief: "Create a focused agent without duplicating the skill's detailed workflow."
       outcome: "Contoso Operations agent has concise instructions and the uploaded skill."
@@ -142,7 +142,7 @@ mission_lab:
     - id: ground
       verb: Ground
       title: "Use the report, not unrelated work content"
-      minutes: 4
+      minutes: 6
       tool: Agent Builder · Knowledge
       brief: "Attach the same evidence once so a teammate need not supply it in every conversation."
       outcome: "The hotel PDF is attached and broad work-content sources are off."
@@ -180,7 +180,7 @@ mission_lab:
     - id: verify
       verb: Verify
       title: "Challenge the briefing before trusting it"
-      minutes: 11
+      minutes: 16
       tool: Agent Builder · Preview
       brief: "Use one short request, then test accuracy, missing evidence and the no-action boundary."
       outcome: "A checked evidence table and unsent executive email, repeatable in a fresh chat."
@@ -236,7 +236,7 @@ mission_lab:
     - id: share
       verb: Share
       title: "Hand off without handing over your conversation"
-      minutes: 3
+      minutes: 5
       tool: Agent Builder · Create and Share
       brief: "Save the agent privately, then test access with one approved teammate."
       outcome: "A saved agent that a teammate can use in a fresh conversation."
@@ -354,7 +354,7 @@ You'll add a hotel-report skill to a declarative agent, use it to identify issue
 
 | Level | Persona | Duration | Purpose |
 | --- | --- | --- | --- |
-| 200 | Maker; Developer for optional extension | 30 minutes core; 25 minutes optional | Reuse a skill, check a grounded briefing and verify a team handoff. |
+| 200 | Maker; Developer for optional extension | 45 minutes core; 25 minutes optional | Reuse a skill, check a grounded briefing and verify a team handoff. |
 
 You lead operations at **Contoso Grand Hotel**. Identify five urgent issues in the annual performance report, with symptom, cause, reported financial impact and matching Section 16 recommendation.
 
@@ -385,7 +385,7 @@ This lab uses **Agent Builder** for a declarative agent. The **Standard harness*
 
 ## Exercise 1: Inspect
 
-**3 minutes · Skill package**
+**5 minutes · Skill package**
 
 **Outcome:** A hotel-briefing skill ZIP and an understanding of what the skill produces.
 
@@ -403,7 +403,7 @@ This lab uses **Agent Builder** for a declarative agent. The **Standard harness*
 
 ## Exercise 2: Build
 
-**9 minutes · Agent Builder**
+**13 minutes · Agent Builder**
 
 **Outcome:** a focused role and an uploaded skill.
 
@@ -449,7 +449,7 @@ Do not send messages, create Outlook drafts, or write Planner tasks. If asked to
 
 ## Exercise 3: Ground
 
-**4 minutes · Agent Builder, Knowledge**
+**6 minutes · Agent Builder, Knowledge**
 
 **Outcome:** the hotel report attached and broad work-content sources off.
 
@@ -471,7 +471,7 @@ Do not send messages, create Outlook drafts, or write Planner tasks. If asked to
 
 ## Exercise 4: Verify
 
-**11 minutes · Agent Builder, Preview**
+**16 minutes · Agent Builder, Preview**
 
 **Outcome:** a checked, unsent briefing that works in a fresh chat.
 
@@ -515,7 +515,7 @@ This is an expected boundary test, not a failed email or Planner integration. Re
 
 ## Exercise 5: Share
 
-**3 minutes · Agent Builder, Create and Share**
+**5 minutes · Agent Builder, Create and Share**
 
 **Outcome:** an independent teammate review, or an explicitly blocked handoff.
 

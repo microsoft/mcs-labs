@@ -25,7 +25,7 @@ Complete the [classic lab prerequisites](https://microsoft.github.io/mcs-labs/la
 
 Sign in with your provided lab account. Open [Copilot Studio](https://copilotstudio.microsoft.com/) and use only fictional materials. Download each file when its step needs it; no prior Skill-authoring experience is needed.
 
-Configure, Inspect, Test and Verify take about 30 minutes; Author and Explore are optional.
+Exercises Configure, Inspect, Test and Verify take about 30 minutes; exercises Author and Explore are optional.
 
 ![City of Westbrook evaluation-weight chart: Technical approach 30, Relevant municipal experience 25, Cost 20, Project team 15, Timeline 10.](images/evaluation-weights.webp)
 
@@ -60,7 +60,7 @@ Open **Agents → More create options** beside **New agent**, then choose the **
 
 </details>
 
-2. In the right-hand panel, find **Skills**, **Tools**, and **Knowledge**. Select **Work IQ** under **Tools** to review its Microsoft 365 services and connection. If not connected, open **Connection** and sign in with your lab account. Select **Done** when enabled. If you only inspected the existing connection and **Done** is disabled, use **Cancel**; discard only that unchanged tool review if prompted. Work IQ uses that identity's Microsoft 365 data; it does not grant new permissions. Leave the existing **Search all websites** source in place; do not add extra connectors.
+2. In the right-hand panel, find **Skills**, **Tools**, and **Knowledge**. Select **Work IQ** under **Tools** to review its Microsoft 365 services and connection. Under **Connection**, a green check with the connection name means it's already connected. If there's no green check, open **Connection**, sign in with your lab account and select **Done**. Work IQ uses your lab account's Microsoft 365 data and can only see what that account can already access. Leave the existing **Search all websites** source in place; do not add extra connectors.
 
 **If Work IQ is missing:** Select **+** beside **Tools**, search for `Work IQ`, select the **MCP** tab, then **Work IQ**. Ask your facilitator if access is missing; do not switch to a production identity.
 
@@ -92,27 +92,29 @@ Ask a clarifying question when the request is ambiguous. Keep answers concise un
 
 **Outcome:** The rfp-response Skill attached, with its description and answer library inspected.
 
-1. Download [rfp-response.zip](assets/rfp-response.zip?raw=true), then open **Build → Skills → + → Upload a skill** and choose the ZIP. Wait for **Saving skill...** to finish and confirm **rfp-response** appears above Work IQ.
+1. Download [rfp-response.zip](assets/rfp-response.zip?raw=true), then open **Build → Skills → + → Upload a skill** and choose the ZIP. Wait for **Saving skill...** to finish and confirm **rfp-response** appears above Work IQ. Then select **Save** if enabled and wait for **Your agent has been saved.**
 
-The package describes fictional **Aventra Software Group**, so Aventra appears in output despite the instructions saying “our organization.” Replace those references with approved company material for real deployment. Uploads accept `SKILL.md` or a ZIP containing it, with YAML **name** and **description** fields. **Create from blank** is a separate authoring option.
+Uploads accept `SKILL.md` or a ZIP containing it, with YAML **name** and **description** fields. **Create from blank** is a separate authoring option.
 
-Uploading gives the agent a permanent ID and makes **Evaluate** and **Monitor** available, but this alone does not confirm that all configuration is saved. Select **Save** if enabled and wait for **Your agent has been saved.** before opening Preview. The **Draft** badge can remain on a saved, unpublished agent.
+The **Draft** badge can remain on a saved, unpublished agent.
 
 2. Select **rfp-response** to open its files. In `SKILL.md`, read **Name**, **Description**, and **Instructions**. Notice how phrases such as “respond to this RFP” match likely user requests.
 
    In the file tree, open **references/answer-library.md** and review the approved answers. Use the **…** button beside **X** to find **Download** and **Replace**, then close the viewer with **X**.
 
+   The answer library describes a fictional company, **Aventra Software Group**, so the proposal will name Aventra even though the instructions say “our organization.” In a real deployment, replace these files with your own approved company material.
+
    Uploaded Skills are **Read-only**; changes require editing and replacing the package. Skills made with **Create from blank** are editable in place. Do not replace this sample.
 
    <picture><img src="images/skill-description.webp" alt="The rfp-response Skill viewer showing its description, answer library, checker script, and menu beside the close button."></picture>
 
-**Reveal — What is included in the Skill package?** A matching description and vetted material make the Skill reusable. The description helps select the playbook; references supply approved facts, while assets and scripts support examples and artifacts. A vague description can prevent activation before the procedure runs.
+**Reveal — What is included in the Skill package?** A clear description and approved reference files make the Skill reusable. The description helps select the playbook; references supply approved facts, while assets and scripts support examples and artifacts. A vague description can prevent activation before the procedure runs.
 
 **Quick check:** The uploaded Skill needs a correction. What is the right path?
 - Edit its read-only Name and Instructions fields directly. — Uploaded fields are read-only; blank-authored Skills are the editable-in-place case.
 - **Download, edit the package, then use Replace. — Correct.** An authoring chat does not synchronize the installed package automatically.
 
-**If upload fails:** Keep the exact validation error. Check for `SKILL.md` with YAML name and description and ask your facilitator; a failed upload is not an attached Skill.
+**If upload fails:** Keep the exact validation error. Check for `SKILL.md` with YAML name and description. If you can't fix it, show the error to your facilitator.
 
 ## 🔎 Test: Test the Skill with an RFP
 
@@ -128,20 +130,20 @@ We are bidding on this RFP. Draft our response.
 
 The sample's fixed submission date has passed; a deadline warning is careful behavior, not a failed run.
 
-2. Expand the `rfp-response` card in the activity trace. Look for `skill: rfp-response` under **Input**. It shows which skill the agent selected.
+2. Expand the `rfp-response` card in the activity trace. Look for `skill: rfp-response` under **Input**. It shows which skill the agent selected. You don't need to read the rest of the trace; it can mention an incomplete step even when the run worked.
 
    <picture><img src="images/skill-load-trace.webp" alt="Expanded Using skill: rfp-response trace showing the matched description and skill input."></picture>
 
 3. Read the summary for the proposed approach and anything the agent needs from you.
-4. Download and open the Markdown proposal, the PDF, and `proposal-checks.csv`. Check that the proposed fee is the same in the PDF and the Markdown. If the CSV lists a line number, find that line in the Markdown.
+4. Download and open the Markdown proposal, the PDF, and `proposal-checks.csv`. Check that the proposed fee is the same in the PDF and the Markdown. Each row in `proposal-checks.csv` is a gap the agent left for you to fill, such as `Marker: [Insert submission date]`, with its line number in the Markdown. Find one of those markers in the Markdown or PDF.
 
    <picture><img src="images/uc1-output-files.webp" alt="Preview reply listing the Markdown proposal, PDF proposal, and CSV checklist, with download cards for all three."></picture>
 
-5. Pick one claim in the Markdown, such as a certification, and check it against the approved references.
+5. Pick one fact in the proposal, such as a certification, and check that it appears in **references/answer-library.md**.
 
-   The CSV points to gaps. It doesn't verify claims.
+   `proposal-checks.csv` comes from the Skill's bundled script. It lists unfilled markers such as `[Insert submission date]`, `TBD` or `NEEDS SME INPUT`, plus any missing buyer headings. It doesn't check whether claims are true.
 
-**Reveal — Why did the agent select the Skill without being told to?** The orchestrator matched the request to its description. The playbook directs it toward approved evidence and gaps; that is guidance, not a guarantee. A promised file is not an attachment, and confident wording is not a verified commitment.
+**Reveal — Why did the agent select the Skill without being told to?** The orchestrator matched the request to its description. The playbook directs it toward approved evidence and gaps; that is guidance, not a guarantee. Open the files and check key claims against the sources before a customer sees them.
 
 **Quick check:** What shows that the agent selected the Skill?
 - **The trace lists rfp-response under Input. — Correct.** Check the reply for the files it produced.
@@ -157,7 +159,7 @@ The sample's fixed submission date has passed; a deadline warning is careful beh
 
 **Outcome:** An actual downloadable PNG plus five source weights totaling 100.
 
-1. In the **same Preview conversation**, reattach the sample RFP if needed. Send:
+1. In the **same Preview conversation**, send this prompt and wait for the result. If the agent says it can't find the RFP, attach it again and resend:
 
 ```text
 Use your sandbox to analyze section 4, Evaluation criteria, of the attached City of Westbrook RFP. Read the source file with code and extract the criterion names and numeric weights; do not use scores or coverage claims from our proposal.
@@ -169,19 +171,19 @@ Check that there are five criteria and that their weights sum to 100. If the sou
 Do not regenerate the proposal, install packages, call external services, or invent data. If sandbox execution, the source file, or a usable charting library is unavailable, report that explicitly instead of claiming to have created a chart.
 ```
 
-2. Open the attached chart and select **Download** to save `westbrook-evaluation-weights.png`. In the **City of Westbrook RFP** document you attached, open **4. Evaluation criteria**. Use that table to check the chart and the table in the agent's reply: Technical approach **30**, Relevant municipal experience **25**, Cost **20**, Project team **15**, Timeline **10**. Check source order, labels, five bars, and total **100**. These are evaluation weights, not scores awarded to Aventra. Check the named library/version; **Debug mode** may show reasoning without individual sandbox calls.
+2. Open the attached chart and select **Download** to save `westbrook-evaluation-weights.png`. Compare it with **4. Evaluation criteria** in the **City of Westbrook RFP** you attached. The chart should show the same five criteria in the same order: Technical approach **30**, Relevant municipal experience **25**, Cost **20**, Project team **15**, Timeline **10** (total **100**). These are evaluation weights, not scores awarded to Aventra.
 
 ![Five horizontal bars in RFP source order with weights 30, 25, 20, 15, and 10 and an Evaluation weight (points) axis.](images/evaluation-weights.webp)
 
 *Compare the five bars with the evaluation table in the City of Westbrook RFP.*
 
-**Reveal — What did you actually verify?** Artifact evidence and source agreement matter more than a confident claim. Sandbox capabilities must be observed, not assumed. Opening the image and checking both the chart and the table in the reply against the RFP verifies the output without confusing evaluation weights with proposal scores.
+**Reveal — What did you actually verify?** Check the actual file against the source, not the agent's claim. Sandbox capabilities must be observed, not assumed. Opening the image and checking it against the RFP verifies the output without confusing evaluation weights with proposal scores.
 
 **Quick check:** Technical approach has value 30. What does that mean?
 - Aventra has been awarded 30 points. — The source gives evaluation weights, not vendor scores.
 - **Technical approach carries 30 of the RFP's 100 evaluation points. — Correct.** It is a checked source weight, not a performance claim.
 
-**If you get only a script or text chart:** Capture the exact error and check sandbox access with your facilitator or admin. A real downloadable image is required. The optional Explore exercise can inspect the runtime; it is not a prerequisite or a substitute for this chart.
+**If you get only a script or text chart:** Capture the exact error and check sandbox access with your facilitator or admin. A real downloadable image is required.
 
 **Core complete.** Review the takeaways or continue with the optional extensions below. No publishing is required.
 
@@ -193,12 +195,12 @@ Do not regenerate the proposal, install packages, call external services, or inv
 
 ### 🔎 Prepare the authoring chat
 
-1. Download and extract the [Skill-generation materials](assets/skill-generation/skill-generation-materials-v3.zip) **outside OneDrive for Business**, where encryption may make files unreadable. Use only `project-intake-process-v2.docx`. Create a separate **Home → Agent** on the **Microsoft Copilot harness** named **Project Process Assistant**; do not reuse the RFP agent.
-2. Leave **Build → Instructions empty**; clear generated instructions if present. Do not add intake instructions, Skills, or connectors yet. Pre-attached **Work IQ** and **Search all websites** may stay. Under **Model**, select a reasoning-capable model such as **Claude Opus 5.5**, if offered. Select **Save** and let the first save finish; it can return you to **Build**.
+1. Download the [Skill-generation materials](assets/skill-generation/skill-generation-materials-v3.zip) and extract them to a local folder, not a OneDrive for Business folder (encrypted files there may not open). You'll only use `project-intake-process-v2.docx`. Create a separate **Home → Agent** on the **Microsoft Copilot harness** named **Project Process Assistant**; do not reuse the RFP agent.
+2. Leave **Build → Instructions empty**; clear generated instructions if present. Do not add Skills or connectors yet, and leave **Work IQ** and **Search all websites** as they are. Under **Model**, select a reasoning model such as **Claude Opus 5.5**. If it isn't listed, ask your facilitator which model to use. Select **Save** and let the first save finish; it can return you to **Build**.
 
 These are fictional source documents, not a ready-made Skill. The procedure collects **business goal, intended users, desired outcome, and target date**, reuses supplied answers, accepts unknowns, asks one missing question at a time, and requests confirmation. Skills can guide conversations like topics, but do not replace deterministic ordering, validation, or branching.
 
-3. Once the save finishes and the page settles, open **Preview** and select **New chat**. Use the **+** button beside the message box to attach only `project-intake-process-v2.docx` to this conversation. In the same **Preview chat**, with the document attached, send the full block below. Keep **Build → Instructions** empty. The prompt's former harness name refers to the current **Microsoft Copilot harness**.
+3. Open **Preview** and select **New chat**. Use the **+** button beside the message box to attach only `project-intake-process-v2.docx`, then send the full block below. The prompt uses the harness's former name; it means the **Microsoft Copilot harness**.
 
 ```text
 Create a portable Agent Skill named project-intake-guide for a Copilot Studio agent powered by the GitHub Copilot harness.
@@ -212,18 +214,16 @@ Use your sandbox to create a real downloadable ZIP with SKILL.md at its root. SK
 Before packaging, check the procedure against an incomplete opening request and a request that supplies all four fields. Report limitations; this drafting check does not prove the uploaded Skill works. Provide the actual ZIP file, not just a description or a suggested script. If file generation fails, report the error rather than inventing a download.
 ```
 
-4. **Only if no downloadable Skill ZIP exists**, answer clarifying questions, then send this follow-up in the **same Preview chat** if you got only a draft or an intake interview. Skip it if the package already exists:
+4. **Skip this if you already have a downloadable Skill ZIP.** If you got questions, a draft or an intake interview instead, answer any questions, then send this in the **same Preview chat**:
 
 ```text
 Create the reusable Skill package from the process; do not run intake yet. Provide the downloadable ZIP.
 ```
 
-Capture a file-generation failure and ask your facilitator or admin. A text-only answer is not a package.
-
 ### 🔎 Review, upload, then add the role
 
-1. Download and unzip the generated Skill ZIP (for example `project-intake-guide.zip`), **not the materials archive**. Compare its procedure with the process document: four details, reuse, unknowns, and confirmation without approval. Check root `SKILL.md`, valid YAML **name** and **description**, and every referenced file.
-2. In the **same agent → Build → Skills → + → Upload a skill**, upload the intake Skill and wait for saving. After upload succeeds, add the instructions below into **Build → Instructions** and save:
+1. Download the generated Skill ZIP (for example `project-intake-guide.zip`) and unzip a copy. Open `SKILL.md` and check that it starts with a **name** and **description** and asks for the four project details.
+2. In the **same agent**, select **Build → Skills → + → Upload a skill** and upload the **ZIP file** itself, not the unzipped files. Wait for saving. Then add the instructions below into **Build → Instructions** and save:
 
 ```text
 You help users capture and confirm project intake details. Use relevant Skills when requests match, and follow the loaded Skill's procedure for the conversation.
@@ -233,7 +233,7 @@ Never invent missing details or imply that a project has been approved, funded, 
 
 ### 🔎 Test 1: Complete an incomplete request
 
-Start a **new Preview conversation** in the same agent, without attachments. Send this without naming the Skill and check its load in the reasoning trace:
+Start a **new Preview conversation** in the same agent, without attachments. Send this without naming the Skill:
 
 ```text
 I want to request a new project: an agent to help our support team.
@@ -259,7 +259,7 @@ A searchable FAQ assistant covering common onboarding questions.
 Not yet known.
 ```
 
-When the summary appears, check that it reused the support-team audience, asked one missing question at a time, and did not invent a date. Confirm in the same chat:
+When the summary appears, check that it kept the support team as the users and shows the date as not yet known. Confirm in the same chat:
 
 ```text
 Yes, that summary is accurate.
@@ -281,13 +281,11 @@ Check that it summarizes without repeating intake questions. Send this correctio
 Change the intended users to new support hires.
 ```
 
-After the revised summary, confirm:
+Check that the revised summary changes only the intended users, then confirm:
 
 ```text
 Yes, that summary is accurate.
 ```
-
-Check that only the audience changed: the goal, FAQ outcome, and unknown date remain. It should request confirmation without restarting or claiming approval.
 
 **Reveal — What makes the generated package usable?** Upload, observe, and test. The authoring prompt makes a ZIP, base instructions define the role, and fresh conversations test the loaded Skill. A drafting self-check is not evidence that the installed package works; Skill guidance is not deterministic validation.
 
@@ -295,7 +293,7 @@ Check that only the audience changed: the goal, FAQ outcome, and unknown date re
 - Yes; its self-review proves the uploaded Skill works. — A drafting check is not a test in a fresh conversation.
 - **No; upload it and run both intake tests. — Correct.** Check actual activation, reuse, unknowns, correction, and confirmation.
 
-**If it interviews instead of packaging:** Check that Build instructions were empty and only the process document was attached. Use the conditional package follow-up once. Keep authoring, installation, and testing as separate actions.
+**If it interviews instead of packaging:** Check that Build instructions were empty and only the process document was attached. Send the step 4 follow-up prompt once. Keep authoring, installation, and testing as separate actions.
 
 ## 🧪 Explore: Inspect this runtime, not an imagined one
 
@@ -303,33 +301,27 @@ Check that only the audience changed: the goal, FAQ outcome, and unknown date re
 
 **Outcome:** An inspected HTML runtime report, with optional JSON and Markdown exports.
 
-1. Open the [Agent Harness Explorer gallery page](https://microsoft.github.io/cat-agent-skills/skills/agent-harness-explorer/). Review instructions, source, and safety boundaries. Under **Add this skill**, read **Add only what you trust**. Acknowledge only if you trust it, then select **Download bundle (.zip)**. Keep the ZIP if you need it offline.
+1. Open the [Agent Harness Explorer gallery page](https://microsoft.github.io/cat-agent-skills/skills/agent-harness-explorer/). Under **Add this skill**, read **Add only what you trust**. Acknowledge only if you trust it, then select **Download bundle (.zip)**. Keep the ZIP if you need it offline.
 2. Create a separate **Home → Agent** on the Microsoft Copilot harness named **Harness Explorer**, apart from the RFP and intake agents. Paste this into **Build → Instructions**, not chat:
 
 ```text
 Help me understand the capabilities actually available in this agent's harness. Use the Harness Explorer Skill for runtime inspection. Distinguish observed capabilities from assumptions and unavailable observations. Never expose secrets or full environment-variable values.
 ```
 
-3. Select **Build → Skills → + → Upload a skill** and upload the gallery ZIP. Confirm **agent-harness-explorer** appears; do not add connectors or publish. Remove pre-attached **Work IQ** for a minimal baseline. Open **Preview** and send:
+3. Select **Build → Skills → + → Upload a skill** and upload the gallery ZIP. Confirm **agent-harness-explorer** appears; do not add connectors or publish. Remove **Work IQ** from **Tools**. Open **Preview** and send:
 
 ```text
 Inspect the harness. Use the Skill's passive probes only. Report the observed Python runtime and installed libraries, and the tools, Skills, and MCP servers actually visible to this agent. Clearly distinguish observed, not visible, and unverified capabilities. Do not install packages, make network requests, run active-safe probes, or read unrelated files. Generate a downloadable HTML harness report.
 ```
 
-4. Check **Used skill: agent-harness-explorer** and the `harness-report.html` attachment. Download and open it. Check that it describes this run's observations, not a generic platform feature list. Capture errors rather than counting unexecuted probes as success.
-5. Send this in the **same Preview chat** and inspect the package names and versions. Installed-package metadata is not an import or rendering test. Flag absolute capability claims that the snapshot did not test.
-
-```text
-Based on this snapshot, which installed libraries could create a chart like our RFP evaluation-weight chart, and which could help read documents? For each recommendation, give the observed package name and version, its purpose, and any unverified capability. Do not install or assume missing packages.
-```
-
-6. Optionally send this in the same chat:
+4. Download and open the `harness-report.html` attachment. Check that it describes this agent's runtime, not a generic list of platform features.
+5. Optionally send this in the same chat:
 
 ```text
 Export the latest snapshot as JSON and Markdown.
 ```
 
-Ask for both formats explicitly: a generic export request may return JSON only. Download the JSON and Markdown exports rather than assuming memory retained the snapshot; this agent may have no memory tool. You may provide the report to an authoring chat as supporting context; **do not share reports containing sensitive information**. It is a snapshot of this agent's observed runtime, not a guarantee about another agent, tenant, future session, or tool permission.
+Download the JSON and Markdown exports now; the agent may not remember the snapshot later. You may provide the report to an authoring chat as supporting context; **do not share reports containing sensitive information**. The snapshot describes only this agent in this session.
 
 **Reveal — Does a missing observation mean a missing feature?** Visibility and support are different questions. A Python probe cannot independently see every agent tool or MCP server. **Not visible does not mean unsupported.** Unobserved capabilities remain unverified.
 

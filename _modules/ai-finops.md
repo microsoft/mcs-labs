@@ -6,5 +6,5 @@ duration: 30
 difficulty: 200
 section: intermediate_modules
 description: "Plan and manage Microsoft Copilot Studio consumption: optimize creation and execution, allocate Copilot Credits, and monitor capacity and usage."
-slides: "/presentations/bootcamp-latest/M15.%20AI%20FinOps.pptx"
+slides: "/presentations/bootcamp-latest/M14.%20AI%20FinOps.pptx"
 ---

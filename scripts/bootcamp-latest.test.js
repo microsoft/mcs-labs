@@ -107,17 +107,14 @@ test('Bootcamp Latest labs exempt proctor-led events with provided, pre-provisio
 });
 
 test('Bootcamp Latest deck numbering and all local presentation references resolve', () => {
-  const modules = readAgenda().schedule.filter((item) => item.type === 'module');
+  // Deck numbers follow the live Copilot & Agents Bootcamp agenda, which reuses this deck folder.
+  const modules = readAgenda('architecture-bootcamp').schedule.filter((item) => item.type === 'module');
   for (const [index, item] of modules.entries()) {
     const slides = readDocument('_modules', item.slug).data.slides;
     assert.ok(slides.startsWith(`/presentations/${eventId}/`), `${item.label}: canonical deck folder`);
     const filename = decodeURIComponent(slides).split('/').pop();
-    if (item.slug === 'copilot-agent-kit') {
-      assert.equal(filename, 'Copilot Studio Kit.pptx', `${item.label}: existing kit deck`);
-    } else {
-      assert.ok(filename.startsWith(`M${String(index + 1).padStart(2, '0')}.`),
-        `${item.label}: deck number`);
-    }
+    assert.ok(filename.startsWith(`M${String(index + 1).padStart(2, '0')}.`),
+      `${item.label}: deck number`);
   }
 
   const references = [];
@@ -152,7 +149,7 @@ test('Bootcamp Latest ends with Copilot Agent Kit and Q&A by 16:00', () => {
   assert.equal(module.data.duration, 30);
   assert.equal(module.data.lab, undefined);
   assert.equal(module.data.slides,
-    '/presentations/bootcamp-latest/Copilot%20Studio%20Kit.pptx');
+    '/presentations/bootcamp-latest/M16.%20Copilot%20Studio%20Kit.pptx');
   const repositoryLink = module.content.match(/^- \[Copilot Agent Kit on GitHub\]\(([^)\s]+)\)$/m);
   assert.equal(repositoryLink?.[1], 'https://github.com/microsoft/Power-CAT-Copilot-Studio-Kit');
 });
