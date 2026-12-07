@@ -556,6 +556,8 @@ for (const [classic, modern, order] of bootcampLabs) {
       // Retain the guided edition's agenda URL and the existing explicit export-format clarification.
       const editionPrompt = prompt.replaceAll('/events/architecture-bootcamp-classic/', '/events/copilot-agents-bootcamp/')
         .replace(/^Export the latest snapshot\.$/, 'Export the latest snapshot as JSON and Markdown.');
+      // The guided Skills lab drops the follow-up that asked the agent to relate the snapshot to the RFP chart.
+      if (modern === 'instructions-skills-authoring' && editionPrompt.startsWith('Based on this snapshot, which installed libraries could create a chart like our RFP evaluation-weight chart')) continue;
       const index = remainingBlocks.indexOf(editionPrompt);
       assert.ok(index >= 0, `${modern}: missing or changed classic block: ${prompt.slice(0, 80)}`);
       remainingBlocks.splice(index, 1);
