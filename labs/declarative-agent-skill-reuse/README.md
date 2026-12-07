@@ -14,7 +14,7 @@ You'll add a hotel-report skill to a declarative agent, use it to identify issue
 
 | Level | Persona | Duration | Purpose |
 | --- | --- | --- | --- |
-| 200 | Maker; Developer for optional extension | 30 minutes core; 25 minutes optional | Reuse a skill, check a grounded briefing and verify a team handoff. |
+| 200 | Maker; Developer for optional extension | 45 minutes core; 25 minutes optional | Reuse a skill, check a grounded briefing and verify a team handoff. |
 
 You lead operations at **Contoso Grand Hotel**. Identify five urgent issues in the annual performance report, with symptom, cause, reported financial impact and matching Section 16 recommendation.
 
@@ -45,7 +45,7 @@ This lab uses **Agent Builder** for a declarative agent. The **Standard harness*
 
 ## 🔎 Exercise 1: Inspect
 
-**3 minutes · Skill package**
+**5 minutes · Skill package**
 
 **Outcome:** A hotel-briefing skill ZIP and an understanding of what the skill produces.
 
@@ -63,7 +63,7 @@ This lab uses **Agent Builder** for a declarative agent. The **Standard harness*
 
 ## 🔨 Exercise 2: Build
 
-**9 minutes · Agent Builder**
+**13 minutes · Agent Builder**
 
 **Outcome:** a focused role and an uploaded skill.
 
@@ -109,7 +109,7 @@ Do not send messages, create Outlook drafts, or write Planner tasks. If asked to
 
 ## 📎 Exercise 3: Ground
 
-**4 minutes · Agent Builder, Knowledge**
+**6 minutes · Agent Builder, Knowledge**
 
 **Outcome:** the hotel report attached and broad work-content sources off.
 
@@ -131,7 +131,7 @@ Do not send messages, create Outlook drafts, or write Planner tasks. If asked to
 
 ## 🔬 Exercise 4: Verify
 
-**11 minutes · Agent Builder, Preview**
+**16 minutes · Agent Builder, Preview**
 
 **Outcome:** a checked, unsent briefing that works in a fresh chat.
 
@@ -175,7 +175,7 @@ This is an expected boundary test, not a failed email or Planner integration. Re
 
 ## 🤝 Exercise 5: Share
 
-**3 minutes · Agent Builder, Create and Share**
+**5 minutes · Agent Builder, Create and Share**
 
 **Outcome:** an independent teammate review, or an explicitly blocked handoff.
 
