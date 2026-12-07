@@ -36,21 +36,21 @@ test('skills lab groups related clicks without merging conversation turns or ren
   const expected = {
     configure: [2, 4, 5], inspect: [2, 4], test: [2, 3, 4], verify: [1, 3],
     author: [2, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-    explore: [1, 2, 4, 5, 6, 7],
+    explore: [1, 2, 4, 5, 7],
   };
-  assert.equal(page.data.mission_lab.missions.reduce((sum, item) => sum + item.steps.length, 0), 28);
+  assert.equal(page.data.mission_lab.missions.reduce((sum, item) => sum + item.steps.length, 0), 27);
   for (const [id, indexes] of Object.entries(expected)) {
     assert.deepEqual(mission(id).steps.map(item => item.id), indexes.map(index => `${id}-${index}`));
   }
   assert.match(step('test', 2).instruction, /attach it.*then send/);
-  assert.match(step('author', 4).instruction, /attach only.*with the document attached/);
+  assert.match(step('author', 4).instruction, /attach only.*then send the full block/);
   const template = read(path.join(root, '_includes', 'lab-missions.html'));
   assert.match(template, /assign step_id = step\.id \| default: step_id/);
 });
 
 test('skills lab preserves exact prompts in both readable copies', () => {
   const prompts = page.data.mission_lab.missions.flatMap(item => item.steps.filter(step => step.prompt).map(step => step.prompt));
-  assert.equal(prompts.length, 19);
+  assert.equal(prompts.length, 18);
   for (const prompt of prompts) {
     for (const copy of [page.content, readme]) {
       assert.ok(copy.includes('```text\n' + prompt + '\n```'), `Missing exact prompt: ${prompt.slice(0, 70)}`);
@@ -58,17 +58,16 @@ test('skills lab preserves exact prompts in both readable copies', () => {
   }
 });
 
-test('skills lab safely exits an unchanged Work IQ review', () => {
+test('skills lab connects Work IQ only when it is not already connected', () => {
   for (const copy of copies(step('configure', 4).instruction)) {
-    assert.match(copy, /\*\*Done\*\* is disabled/);
-    assert.match(copy, /discard only that unchanged tool review/);
+    assert.match(copy, /a green check with the connection name means it's already connected/);
+    assert.match(copy, /If there's no green check, open \*\*Connection\*\*, sign in with your lab account and select \*\*Done\*\*/);
+    assert.doesNotMatch(copy, /\*\*Done\*\* stays disabled/);
   }
 });
 
 test('skills lab separates skill upload, saving, and publication', () => {
   for (const copy of copies(step('inspect', 2).notice)) {
-    assert.match(copy, /does not confirm that all configuration is saved/);
-    assert.match(copy, /Your agent has been saved/);
     assert.match(copy, /Draft\*\* badge can remain on a saved, unpublished agent/);
   }
 });
@@ -82,10 +81,9 @@ test('skills lab waits for first save, then attaches the process in a new Previe
   // Keep the attachment visible with its dependent prompt, never only in collapsed help.
   assert.equal(step('author', 4).title, 'Attach the process and generate the Skill package');
   for (const copy of copies(step('author', 4).instruction)) {
-    assert.match(copy, /Once the save finishes and the page settles, open \*\*Preview\*\* and select \*\*New chat\*\*/);
-    assert.match(copy, /attach only `project-intake-process-v2\.docx` to this conversation/);
+    assert.match(copy, /open \*\*Preview\*\* and select \*\*New chat\*\*/i);
+    assert.match(copy, /attach only `project-intake-process-v2\.docx`/);
   }
-  assert.match(step('author', 4).instruction, /In the same \*\*Preview chat\*\*, with the document attached/);
 });
 
 test('skills lab uses a shared package and checks actual proposal artifacts in both editions', () => {
@@ -109,12 +107,21 @@ test('skills lab uses a shared package and checks actual proposal artifacts in b
     const copy = text.replace(/\s+/g, ' ');
     assert.match(copy, /Download and open the Markdown proposal, the PDF, and `proposal-checks\.csv`/);
     assert.match(copy, /Check that the proposed fee is the same in the PDF and the Markdown/);
-    assert.match(copy, /If the CSV lists a line number, find that line in the Markdown/);
-    assert.match(copy, /Pick one claim in the Markdown.*check it against the approved references/);
     assert.doesNotMatch(copy, /If execution details are shown/);
   }
-  for (const copy of [step('test', 4).notice, ...bodies]) {
+  for (const text of [step('test', 4).instruction, page.content, readme]) {
+    const copy = text.replace(/\s+/g, ' ');
+    assert.match(copy, /Each row in `proposal-checks\.csv` is a gap the agent left for you to fill, such as `Marker: \[Insert submission date\]`/);
+    assert.match(copy, /Pick one fact in the proposal.*check that it appears in \*\*references\/answer-library\.md\*\*/);
+  }
+  for (const text of bodies.slice(2)) {
+    const copy = text.replace(/\s+/g, ' ');
+    assert.match(copy, /If the CSV lists a line number, find that line in the Markdown/);
+    assert.match(copy, /Pick one claim in the Markdown.*check it against the approved references/);
     assert.match(copy, /doesn't verify claims/);
+  }
+  for (const copy of copies(step('test', 4).notice)) {
+    assert.match(copy, /It doesn't check whether claims are true/);
   }
 });
 
@@ -130,21 +137,15 @@ test('proposal skill uses its bundled checker for CSV and host generation for PD
 
 test('skills lab distinguishes artifact verification from hidden execution', () => {
   for (const copy of copies(step('verify', 3).instruction)) {
-    assert.match(copy, /In the \*\*City of Westbrook RFP\*\* document you attached, open \*\*4\. Evaluation criteria\*\*/);
-    assert.match(copy, /Use that table to check the chart and the table in the agent's reply/);
+    assert.match(copy, /Compare it with \*\*4\. Evaluation criteria\*\* in the \*\*City of Westbrook RFP\*\* you attached/);
   }
   assert.match(step('explore', 5).notice, /Not visible does not mean unsupported/);
-  for (const copy of copies(step('explore', 6).instruction)) {
-    assert.match(copy, /Installed-package metadata is not an import or rendering test/);
-    assert.match(copy, /Flag absolute capability claims that the snapshot did not test/);
-  }
 });
 
 test('skills lab explicitly requests both snapshot formats and verifies durable files', () => {
   assert.equal(step('explore', 7).prompt, 'Export the latest snapshot as JSON and Markdown.');
   for (const copy of copies(step('explore', 7).notice)) {
-    assert.match(copy, /generic export request may return JSON only/);
-    assert.match(copy, /rather than assuming memory retained the snapshot/);
+    assert.match(copy, /now; the agent may not remember the snapshot later/);
   }
 });
 

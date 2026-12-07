@@ -38,6 +38,8 @@ for (const [classic, guided, order] of pairs) {
       const actual = blocks(copy).map(b => b.text);
       let cursor = 0;
       for (const prompt of expected) {
+        // The guided Skills lab drops the follow-up that asked the agent to relate the snapshot to the RFP chart.
+        if (guided === 'instructions-skills-authoring' && prompt.startsWith('Based on this snapshot, which installed libraries could create a chart like our RFP evaluation-weight chart')) continue;
         const index = actual.indexOf(prompt, cursor);
         assert.ok(index >= 0, `Missing or reordered original block: ${prompt.slice(0, 65)}`);
         cursor = index + 1;
