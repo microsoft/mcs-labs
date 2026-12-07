@@ -30,7 +30,7 @@ mission_lab:
     Complete the [classic lab prerequisites](../mcs-m365-copilot-latest/#prerequisites) before starting. That section covers licensing, agent availability and placing the two Zava DIY files in accessible OneDrive or SharePoint content.
   prerequisites:
     - "Sign in to [Microsoft Copilot](https://copilot.cloud.microsoft/) with your provided **training account**."
-  pacing: "Ask, Reason, Apply and Verify take about 15 minutes; Publish, Research and Model are optional."
+  pacing: "The Ask, Reason, Apply and Verify exercises take about 15 minutes. The Publish, Research and Model exercises are optional."
   missions:
     - id: ask
       verb: Ask
@@ -42,12 +42,12 @@ mission_lab:
       steps:
         - title: "Choose Chat and switch Work IQ off"
           instruction: "Open [Microsoft Copilot](https://copilot.cloud.microsoft/). In the prompt box, select **Chat**, not the default **Cowork**. Select **Work IQ**, next to **Auto**, so it is crossed out."
-          help: "Close any first-run tour covering the controls before choosing Chat. The old `m365.cloud.microsoft` bookmark redirects here. Cowork keeps Work IQ on; this exercise uses regular Chat with public-web grounding. Work IQ off excludes work-context retrieval from your files, mail, meetings and chats."
+          help: "If a welcome tour pops up over these buttons, close it. Cowork keeps Work IQ on; this exercise uses Chat with public web search only. With Work IQ off, Copilot doesn't search your files, mail, meetings or chats."
           screenshot:
             title: Chat with Work IQ off
             src: /labs/copilot-chat-workiq/images/chat-workiq-off.webp
             src_dark: /labs/copilot-chat-workiq/images/chat-workiq-off-dark.webp
-            alt: "Chat selected in the composer, with Work IQ crossed out beside Auto."
+            alt: "Chat selected in the prompt box, with Work IQ crossed out beside Auto."
             width: 2810
             height: 1555
             caption: "Check both controls before prompting."
@@ -61,12 +61,12 @@ mission_lab:
             Under 150 words, with a link for anything you state as a fact.
         - title: "Open a reference"
           instruction: "Select a reference in the answer and check that its source supports the claim and is current enough for your briefing."
-          notice: "No file or URL was supplied. Public search can provide context, but an unsupported statement still needs verification."
+          notice: "You didn't supply a file or link, so the answer comes from public web search. Treat any statement without a reference as unverified."
       reveal:
         title: "What made this a public-web answer?"
         line: "Choose the context before asking the question."
         explanation: "Work IQ was off and the task asked for cited public market information. Response mode affects the speed-versus-reasoning choice; model choice can change the answer's voice and structure. Neither replaces checking a reference."
-        flow: ["Choose grounding", "Ask a focused question", "Open a reference"]
+        flow: ["Turn Work IQ off", "Ask the question", "Open a reference"]
       check:
         question: "Which action makes the market summary checkable?"
         options:
@@ -77,10 +77,8 @@ mission_lab:
             correct: true
             feedback: "Verify both what the source says and when it was published."
       stuck:
-        - problem: "Work IQ will not switch off."
-          solution: "Check that the composer is in Chat, not Cowork."
-        - problem: "The model picker offers different models."
-          solution: "Keep Auto or an available model. The learning goal is deliberate model and response-mode choice, not access to one model version."
+        - problem: "Work IQ isn't switching off."
+          solution: "Check that Chat, not Cowork, is selected in the prompt box."
     - id: reason
       verb: Reason
       title: "Compare a deeper market analysis"
@@ -89,8 +87,8 @@ mission_lab:
       brief: "Return to the public-market conversation and ask for an argument, not just a summary."
       outcome: "A comparison of evidence, calculations and uncertainty across two market answers."
       steps:
-        - title: "Return to public-web grounding"
-          instruction: "In the same market chat, select **Chat** if needed and confirm **Work IQ** is off. Open the response-mode selector and select **Think deeper**."
+        - title: "Switch to Think deeper"
+          instruction: "In the same market chat, select **Auto**, beside **Work IQ**, to open the response-mode menu. Choose **Think deeper**."
         - title: "Ask for evidence and arithmetic"
           instruction: "Paste the prompt and select **Send**. Allow more time than for the short market question."
           prompt_label: Market chat with Think deeper
@@ -112,11 +110,11 @@ mission_lab:
 
             Flag anything you could not source. Do not present an estimate as a fact.
         - title: "Compare the two answers"
-          instruction: "Scroll to the first response. Select **Reasoned for**, when shown, to inspect the displayed reasoning details. Compare references, retrieved versus calculated numbers, named uncertainties and whether the conclusion argues against itself."
-          notice: "Compare the answers' sources, calculations and conclusions. The prompt and response mode both changed, so this isn't a controlled model benchmark. Auto can also reason deeply on a complex question."
-        - title: "Inspect response modes and change the model"
-          instruction: "Open the selector beside **Work IQ**. Notice **Auto**, **Quick response** and **Think deeper**. Below them, point to **Claude** and choose an available model, such as **Sonnet 5.5**, or inspect **GPT**."
-          help: "Auto decides how long to think; Quick response favors speed for recall, rewriting and short lookups; Think deeper spends longer on multi-step reasoning. When unsure, use Auto. Model names and availability depend on tenant and admin settings. If you switch models, ask a fresh question rather than relying on earlier web results, which the new model might not recognize."
+          instruction: "Compare this answer with the first one. It should cite more sources, show its arithmetic and say what it couldn't find. To see how Copilot worked on either answer, select **Reasoned for** at the top of the answer."
+          notice: "The difference comes from both the more detailed prompt and Think deeper. Auto can also think longer when a question is complex."
+        - title: "Change the model"
+          instruction: "Open the same response-mode menu again. Below **Auto**, **Quick response** and **Think deeper**, point to **Claude** and choose an available model, such as **Sonnet 5.5**, or look at the **GPT** models."
+          help: "Auto decides how long to think. Quick response is fastest, for short lookups and rewrites. Think deeper takes longer, for multi-step reasoning. If unsure, use Auto. Available models depend on your organization's settings. After you switch models, ask a new question; the new model might not see earlier web results."
           screenshot:
             title: response modes and models
             src: /labs/copilot-chat-workiq/images/model-picker.webp
@@ -141,7 +139,7 @@ mission_lab:
             feedback: "Reasoning depth is a choice, not a factual guarantee."
       stuck:
         - problem: "The response is still working."
-          solution: "Check whether it needs input, then wait or read the comparison criteria. Do not start a duplicate request just to meet the time budget."
+          solution: "Check whether it is asking you a question; otherwise, wait. Don't send the prompt again."
     - id: apply
       verb: Apply
       title: "Turn a policy into a decision"
@@ -152,7 +150,7 @@ mission_lab:
       steps:
         - title: "Start a grounded conversation"
           instruction: "Select **New** in the left pane, then **Chat** if needed. A new chat retains the last Work IQ setting: select **Work IQ** to turn it on and confirm it is no longer crossed out."
-          notice: "The training environment already contains the Zava DIY Markdown and Clearance Policy and Q2 2026 Store Performance Report in SharePoint. Own-tenant preparation is linked above, not part of this attendee checklist."
+          notice: "The training environment already contains the Zava DIY Markdown and Clearance Policy and Q2 2026 Store Performance Report in SharePoint."
         - title: "Find and summarize the policy"
           instruction: "Paste the prompt and select **Send**."
           prompt_label: New Copilot Chat with Work IQ on
@@ -168,7 +166,7 @@ mission_lab:
             height: 1722
             caption: "Inspect the cited sections rather than expecting identical wording."
         - title: "Verify a policy citation"
-          instruction: "Select a citation, such as the document name after **From**. Read the source in the right-hand preview. Select **Open in Word** for the full file, or **X** to close the preview."
+          instruction: "Select a citation icon in the answer, or the document reference below it. The source opens in a panel on the right. Select **Open in Word** to open the file in the Word app, or **X** to close the panel."
         - title: "Apply the rules to your proposal"
           instruction: "Send the next prompt in the same conversation. Check each approval, lead-time and attachment requirement against its governing section, including whether next Tuesday is achievable."
           prompt_label: Same grounded chat
@@ -185,7 +183,7 @@ mission_lab:
             Quote the governing section for each requirement, and tell me if any part of my plan isn't allowed.
       reveal:
         title: "Why ask twice?"
-        line: "Summarizing a rule is not the same as applying it."
+        line: "Knowing the rules is not the same as checking your plan against them."
         explanation: "The first answer orients you. The second must connect multiple requirements to a specific proposal. Citations let you test that reasoning; the answer does not itself approve a markdown."
         flow: ["Find the policy", "Apply each requirement", "Check the conclusion"]
       check:
@@ -278,9 +276,9 @@ mission_lab:
             caption: "Create the answer first, then open its menu."
         - title: "Edit and review the page"
           instruction: "Check the new findings and open questions against the original sources, then edit the page directly to correct or add information. For example, the report does describe Spokane's competitive pressure and declining foot traffic; do not accept a claim that it gives no cause. Keep owners blank until agreed. To share with colleagues, use the share icon at the top right and review recipients; in this lab, share only if your facilitator directs you to."
-          notice: "For a later Copilot revision, request a new answer in chat and open that answer in Pages again."
+          notice: "To have Copilot change the page, ask for the changes in chat, then open the new answer in Pages."
         - title: "Create a Word version"
-          instruction: "In the same chat, turn the pre-read into a Word deliverable. Send the prompt, then open the Word file Copilot creates and check it against the edited page and original sources before sharing. A Word version can reuse uncorrected chat text; edits to the page are not automatically carried into it."
+          instruction: "Close the page on the right if it's open. Then, in the same chat, send the prompt to create a Word version. Open the Word file Copilot creates and check it: your page edits are not copied into Word, so it may repeat errors you already fixed."
           prompt_label: Same grounded Zava DIY chat
           prompt: |-
             Turn this into a one-page Word pre-read for the Zava DIY quarterly business review:
@@ -322,7 +320,7 @@ mission_lab:
             title: upload the report
             src: /labs/copilot-chat-workiq/images/upload-report.webp
             src_dark: /labs/copilot-chat-workiq/images/upload-report-dark.webp
-            alt: "Plus menu in the Researcher composer showing Upload images and files."
+            alt: "Plus menu in the Researcher prompt box showing Upload images and files."
             width: 2340
             height: 1440
             caption: "Wait for the report attachment before sending."
@@ -343,24 +341,24 @@ mission_lab:
           prompt_label: Researcher, only when it asks to proceed
           prompt: "go ahead"
         - title: "Inspect the briefing and its sources"
-          instruction: "Review the **Research Plan** and **Thought process** when shown. Open the briefing full screen and check its **Sources**: connect housekeeping, WiFi, HVAC, F&B margins and elevator issues to root causes, financial impact and Section 16 recommendations."
-          help: "The analysis connects occupancy (Section 3), housekeeping (6), satisfaction (8), online reviews (9), maintenance (12) and recommendations (16). Inspect rather than assume complete coverage. If offered, use Convert to for Word, PowerPoint, PDF or Infographic output."
+          instruction: "Open the briefing full screen and check its **Sources**. Pick one issue, such as housekeeping or WiFi, and check that the briefing gives its root cause, financial impact and a Section 16 recommendation."
+          help: "While it works, Researcher may show a **Research Plan** and **Thought process**; you don't need to review them. A good briefing draws on occupancy (Section 3), housekeeping (6), satisfaction (8), online reviews (9), maintenance (12) and recommendations (16). If offered, use Convert to for Word, PowerPoint, PDF or Infographic output."
         - title: "Look for unaddressed problems"
-          instruction: "Send the follow-up in the **same conversation** so it retains the report context. First confirm the composer still shows **Research** or **Researcher**. If it has returned to **Message Copilot**, type `@Researcher` and select the suggestion again before pasting the prompt, particularly after returning from the full-screen briefing."
+          instruction: "Send the follow-up in the **same conversation** so Researcher keeps the report. If the prompt box no longer shows **Researcher**, which can happen after the full-screen view, type `@Researcher` and select the suggestion again first."
           prompt_label: Same Researcher conversation
           prompt: |-
             Identify every metric in this report that is trending in the wrong direction or below target.
 
             For each one, trace the root cause and map it to a specific recommendation.
             Are there any gaps where a problem exists but no recommendation addresses it?
-          notice: "Check KPI tables and recommendations R1–R10. Examples to verify include housekeeping SLA at 77% versus a 90% target and WiFi satisfaction at 3.60 versus 4.0; inspect linen costs, parking revenue and valet retrieval time for gaps. The follow-up may finish without another research plan."
+          notice: "Examples to look for: housekeeping SLA at 77% against a 90% target, and possible gaps in linen costs, parking revenue and valet retrieval time. This follow-up may not show a new research plan."
         - title: "Challenge the recommendation"
-          instruction: "Optionally send this follow-up with **Research** or **Researcher** still selected, then compare the counterargument with the report."
+          instruction: "Optionally send this follow-up with **Researcher** still selected, then compare the counterargument with the report."
           prompt_label: Same Researcher conversation, optional
           prompt: "What's the strongest counterargument to your top recommendation?"
       reveal:
         title: "Why is this different from a section summary?"
-        line: "The useful insight crosses section boundaries."
+        line: "The value comes from connecting several sections of the report."
         explanation: "Researcher is being asked to connect causes, impacts and recommendations rather than retell one section. The gap analysis tests coverage; do not assume that a polished briefing is exhaustive."
         flow: ["Attach one report", "Connect sections", "Check recommendation gaps"]
       check:
@@ -409,18 +407,18 @@ mission_lab:
             Include a column indicating whether each recommendation creates or destroys value at the 8% hurdle rate.
 
             Then provide a summary recommendation on which investments should be approved, which are marginal, and which should be deferred, based purely on the financial analysis.
-        - title: "Verify the cash-flow assumptions"
-          instruction: "Check that all ten recommendations appear, sorted by NPV. Compare extracted costs and annual returns with Section 16; inspect the 8% rate, five-year horizon, R5 timing and recurring R7/R10 costs before accepting the approve, marginal or defer summary."
-          help: "For R7/R10, ask for a Year 0–5 cash-flow table if payment timing is unclear. Check whether the five annual costs are paid in advance in Years 0–4 or alongside benefits in Years 1–5. Conventional IRR needs both negative and positive cash flows; a model with only positive net flows must not invent an IRR. With no initial outflow, annual cost divided by annual benefit is not a conventional project payback period; ask Analyst to reconcile any such figure with its cash flows."
-          notice: "The source provides simple payback. NPV, IRR and discounted payback here are computed results, not facts copied from the report. An undefined IRR needs explanation, not an invented number. If investment is not recovered within five years, label it accordingly; a longer payback requires an explicit assumption about returns beyond the model horizon. Model generation can take a couple of minutes."
+        - title: "Check the ranked table"
+          instruction: "Check that the table lists all ten recommendations, R1 to R10, sorted by NPV from highest to lowest. Check that the summary below it says which to approve, which are marginal and which to defer."
+          help: "Pick one row, such as R8, and check its investment cost and annual return against Section 16 of the report."
+          notice: "NPV, IRR and discounted payback aren't in the report. Analyst calculates them from your prompt's assumptions, which can take a couple of minutes."
         - title: "Explore a visualization"
           instruction: "Optionally send this follow-up in the same Analyst conversation."
           prompt_label: Same Analyst conversation, optional
           prompt: "Now create a chart showing NPV vs. Investment Cost for all 10 recommendations, with bubble size representing IRR."
           notice: "If you see code or a file name instead of a chart, send a follow-up message: **Provide the chart as a downloadable PNG** or **Please show the chart inline**."
         - title: "Explore a budget constraint"
-          instruction: "Optionally send the second follow-up. Check the proposed combination, its total cost and total NPV against the ranked table and the cash-flow assumptions."
-          help: "Check what the budget covers. Initial funding and total five-year spending are not the same: R7/R10 recur and R5 has two installments. Ask Analyst to state its budget basis before accepting a portfolio; a first-year total does not include every later commitment."
+          instruction: "Optionally send the second follow-up, then check the combination's total cost and total NPV against the ranked table."
+          help: "Ask Analyst whether the $1.5M covers upfront costs only or all five years of spending. R7 and R10 recur each year, and R5 is paid in two installments."
           prompt_label: Same Analyst conversation, optional
           prompt: "Which combination of recommendations gives the highest total NPV while staying under a $1.5M total budget constraint?"
       reveal:
@@ -445,7 +443,7 @@ mission_lab:
     message: "Your core result is a cited market summary, policy decision checklist and checked store table. Optional exercises add an editable pre-read, a research briefing and a financial model."
     takeaways:
       - label: Grounding
-        text: "Choose public-web or permitted work context before prompting; Work IQ does not widen access."
+        text: "Decide before you prompt whether Copilot should use only the web or your work content too. Work IQ only finds content you already have access to."
       - label: Judgment
         text: "Open citations, preserve missing values, and distinguish a recommendation from an approval."
       - label: Tool choice
@@ -490,7 +488,7 @@ Complete the [classic lab prerequisites](../mcs-m365-copilot-latest/#prerequisit
 
 - Sign in to [Microsoft Copilot](https://copilot.cloud.microsoft/) with your provided **training account**.
 
-Ask, Reason, Apply and Verify take about 15 minutes; Publish, Research and Model are optional.
+The Ask, Reason, Apply and Verify exercises take about 15 minutes. The Publish, Research and Model exercises are optional.
 
 ## Table of Contents
 
@@ -515,11 +513,11 @@ Ask, Reason, Apply and Verify take about 15 minutes; Publish, Research and Model
 <details>
 <summary>Why these controls?</summary>
 
-Close any first-run tour covering the controls before choosing Chat. The old `m365.cloud.microsoft` bookmark redirects here. Cowork keeps Work IQ on; this exercise uses regular Chat with public-web grounding. Work IQ off excludes work-context retrieval from your files, mail, meetings and chats.
+If a welcome tour pops up over these buttons, close it. Cowork keeps Work IQ on; this exercise uses Chat with public web search only. With Work IQ off, Copilot doesn't search your files, mail, meetings or chats.
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="images/chat-workiq-off-dark.webp"><img src="images/chat-workiq-off.webp" alt="Chat selected in the composer, with Work IQ crossed out beside Auto." width="2535" height="1020"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/chat-workiq-off-dark.webp"><img src="images/chat-workiq-off.webp" alt="Chat selected in the prompt box, with Work IQ crossed out beside Auto." width="2535" height="1020"></picture>
 
 Check both controls before prompting.
 
@@ -532,13 +530,13 @@ demand, consumer behaviour, and the pressures on retail margin.
 Under 150 words, with a link for anything you state as a fact.
 ```
 
-4. Select a reference in the answer and check that its source supports the claim and is current enough for your briefing. No file or URL was supplied; public search can provide context, but an unsupported statement still needs verification.
+4. Select a reference in the answer and check that its source supports the claim and is current enough for your briefing. You didn't supply a file or link, so the answer comes from public web search; treat any statement without a reference as unverified.
 <details>
 <summary>Reveal: What made this a public-web answer?</summary>
 
 **Choose the context before asking the question.** Work IQ was off and the task asked for cited public market information. Response mode affects the speed-versus-reasoning choice; model choice can change the answer's voice and structure. Neither replaces checking a reference.
 
-Choose grounding → Ask a focused question → Open a reference.
+Turn Work IQ off → Ask the question → Open a reference.
 
 </details>
 
@@ -554,7 +552,7 @@ Choose grounding → Ask a focused question → Open a reference.
 
 </details>
 
-**Stuck?** If Work IQ will not switch off, check that the composer is in Chat, not Cowork. If the picker offers different models, keep Auto or an available model; the goal is deliberate choice, not access to one model version.
+**Stuck?** If Work IQ isn't switching off, check that Chat, not Cowork, is selected in the prompt box.
 
 ## Reason: Compare a deeper market analysis
 
@@ -562,7 +560,7 @@ Choose grounding → Ask a focused question → Open a reference.
 
 **Finish line:** A comparison of evidence, calculations and uncertainty across two market answers.
 
-1. In the same market chat, select **Chat** if needed and confirm **Work IQ** is off. Open the response-mode selector and select **Think deeper**.
+1. In the same market chat, select **Auto**, beside **Work IQ**, to open the response-mode menu. Choose **Think deeper**.
 2. Paste the prompt and select **Send**. Allow more time than for the short market question:
 
 ```text
@@ -584,16 +582,16 @@ Then answer, showing your working:
 Flag anything you could not source. Do not present an estimate as a fact.
 ```
 
-3. Scroll to the first response. Select **Reasoned for**, when shown, to inspect the displayed reasoning details. Compare references, retrieved versus calculated numbers, named uncertainties and whether the conclusion argues against itself.
+3. Compare this answer with the first one. It should cite more sources, show its arithmetic and say what it couldn't find. To see how Copilot worked on either answer, select **Reasoned for** at the top of the answer.
 
-Compare the answers' sources, calculations and conclusions. The prompt and response mode both changed, so this isn't a controlled model benchmark. Auto can also reason deeply on a complex question.
+The difference comes from both the more detailed prompt and Think deeper. Auto can also think longer when a question is complex.
 
-4. Open the selector beside **Work IQ**. Notice **Auto**, **Quick response** and **Think deeper**. Below them, point to **Claude** and choose an available model, such as **Sonnet 5.5**, or inspect **GPT**.
+4. Open the same response-mode menu again. Below **Auto**, **Quick response** and **Think deeper**, point to **Claude** and choose an available model, such as **Sonnet 5.5**, or look at the **GPT** models.
 
 <details>
 <summary>Choose a response mode and model</summary>
 
-Auto decides how long to think; Quick response favors speed for recall, rewriting and short lookups; Think deeper spends longer on multi-step reasoning. When unsure, use Auto. Model names and availability depend on tenant and admin settings. If you switch models, ask a fresh question rather than relying on earlier web results, which the new model might not recognize.
+Auto decides how long to think. Quick response is fastest, for short lookups and rewrites. Think deeper takes longer, for multi-step reasoning. If unsure, use Auto. Available models depend on your organization's settings. After you switch models, ask a new question; the new model might not see earlier web results.
 
 </details>
 
@@ -622,7 +620,7 @@ Specify the analysis → Allow reasoning time → Compare evidence.
 
 </details>
 
-**Stuck?** If the response is still working, check whether it needs input, then wait or read the comparison criteria. Do not start a duplicate request just to meet the time budget.
+**Stuck?** If the response is still working, check whether it is asking you a question; otherwise, wait. Don't send the prompt again.
 
 ## Apply: Turn a policy into a decision
 
@@ -632,7 +630,7 @@ Specify the analysis → Allow reasoning time → Compare evidence.
 
 1. Select **New** in the left pane, then **Chat** if needed. A new chat retains the last Work IQ setting: select **Work IQ** to turn it on and confirm it is no longer crossed out.
 
-The training environment already contains the **Zava DIY Markdown and Clearance Policy** and **Q2 2026 Store Performance Report** in SharePoint. Own-tenant preparation is linked above, not part of this attendee checklist.
+The training environment already contains the **Zava DIY Markdown and Clearance Policy** and **Q2 2026 Store Performance Report** in SharePoint.
 
 2. Paste the prompt and select **Send**:
 
@@ -645,7 +643,7 @@ After each bullet, cite the section it came from.
 
 Inspect the cited sections rather than expecting identical wording.
 
-3. Select a citation, such as the document name after **From**. Read the source in the right-hand preview. Select **Open in Word** for the full file, or **X** to close the preview.
+3. Select a citation icon in the answer, or the document reference below it. The source opens in a panel on the right. Select **Open in Word** to open the file in the Word app, or **X** to close the panel.
 4. Send the next prompt in the same conversation. Check each approval, lead-time and attachment requirement against its governing section, including whether next Tuesday is achievable:
 
 ```text
@@ -664,7 +662,7 @@ Quote the governing section for each requirement, and tell me if any part of my 
 <details>
 <summary>Reveal: Why ask twice?</summary>
 
-**Summarizing a rule is not the same as applying it.** The first answer orients you. The second must connect multiple requirements to a specific proposal. Citations let you test that reasoning; the answer does not itself approve a markdown.
+**Knowing the rules is not the same as checking your plan against them.** The first answer orients you. The second must connect multiple requirements to a specific proposal. Citations let you test that reasoning; the answer does not itself approve a markdown.
 
 Find the policy → Apply each requirement → Check the conclusion.
 
@@ -759,13 +757,13 @@ Create the answer first, then open its menu.
 
 3. Check the new findings and open questions against the original sources, then edit the page directly to correct or add information. For example, the report does describe Spokane's competitive pressure and declining foot traffic; do not accept a claim that it gives no cause. Keep owners blank until agreed. To share with colleagues, use the share icon at the top right and review recipients; in this lab, share only if your facilitator directs you to.
 
-For a later Copilot revision, request a new answer in chat and open that answer in Pages again.
+To have Copilot change the page, ask for the changes in chat, then open the new answer in Pages.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/preread-excerpt-dark.webp"><img src="images/preread-excerpt.webp" alt="Excerpt of a Zava DIY quarterly business review pre-read with three findings and source references." width="2814" height="1566"></picture>
 
 An example of the optional Pages deliverable: findings with evidence, ready for your review.
 
-4. In the same chat, turn the pre-read into a Word deliverable. Send the prompt, then open the Word file Copilot creates and check it against the edited page and original sources before sharing. A Word version can reuse uncorrected chat text; edits to the page are not automatically carried into it.
+4. Close the page on the right if it's open. Then, in the same chat, send the prompt to create a Word version. Open the Word file Copilot creates and check it: your page edits are not copied into Word, so it may repeat errors you already fixed.
 
 ```text
 Turn this into a one-page Word pre-read for the Zava DIY quarterly business review:
@@ -810,7 +808,7 @@ Complete the chat response → Edit in Pages → Verify the artifact.
 2. In [Microsoft Copilot](https://copilot.cloud.microsoft/), start a new chat, type `@Researcher` in the prompt box and select the **Researcher** suggestion. Look for **What do you want to research today?**
 3. Select **+** → **Upload images and files**, choose `Contoso_Grand_Hotel_Performance_Report.pdf`, and wait for the attachment to appear.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="images/upload-report-dark.webp"><img src="images/upload-report.webp" alt="Plus menu in the Researcher composer showing Upload images and files." width="2424" height="795"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/upload-report-dark.webp"><img src="images/upload-report.webp" alt="Plus menu in the Researcher prompt box showing Upload images and files." width="2424" height="795"></picture>
 
 Wait for the report attachment before sending. Researcher and Analyst are **built-in agents**, not agents you need to create. Use the fictional sample only; uploading from your device sends a copy to OneDrive.
 
@@ -832,16 +830,16 @@ Source every finding from this report.
 go ahead
 ```
 
-6. Review the **Research Plan** and **Thought process** when shown. Open the briefing full screen and check its **Sources**: connect housekeeping, WiFi, HVAC, F&B margins and elevator issues to root causes, financial impact and Section 16 recommendations.
+6. Open the briefing full screen and check its **Sources**. Pick one issue, such as housekeeping or WiFi, and check that the briefing gives its root cause, financial impact and a Section 16 recommendation.
 
 <details>
 <summary>Trace the sections and inspect output options</summary>
 
-The analysis connects occupancy (Section 3), housekeeping (6), satisfaction (8), online reviews (9), maintenance (12) and recommendations (16). Inspect rather than assume complete coverage. If offered, use Convert to for Word, PowerPoint, PDF or Infographic output.
+While it works, Researcher may show a **Research Plan** and **Thought process**; you don't need to review them. A good briefing draws on occupancy (Section 3), housekeeping (6), satisfaction (8), online reviews (9), maintenance (12) and recommendations (16). If offered, use Convert to for Word, PowerPoint, PDF or Infographic output.
 
 </details>
 
-7. Send the follow-up in the **same conversation** so it retains the report context. First confirm the composer still shows **Research** or **Researcher**. If it has returned to **Message Copilot**, type `@Researcher` and select the suggestion again before pasting the prompt, particularly after returning from the full-screen briefing:
+7. Send the follow-up in the **same conversation** so Researcher keeps the report. If the prompt box no longer shows **Researcher**, which can happen after the full-screen view, type `@Researcher` and select the suggestion again first:
 
 ```text
 Identify every metric in this report that is trending in the wrong direction or below target.
@@ -850,9 +848,9 @@ For each one, trace the root cause and map it to a specific recommendation.
 Are there any gaps where a problem exists but no recommendation addresses it?
 ```
 
-Check KPI tables and recommendations R1–R10. Examples to verify include housekeeping SLA at 77% versus a 90% target and WiFi satisfaction at 3.60 versus 4.0; inspect linen costs, parking revenue and valet retrieval time for gaps. The follow-up may finish without another research plan.
+Examples to look for: housekeeping SLA at 77% against a 90% target, and possible gaps in linen costs, parking revenue and valet retrieval time. This follow-up may not show a new research plan.
 
-8. Optionally send this follow-up with **Research** or **Researcher** still selected, then compare the counterargument with the report:
+8. Optionally send this follow-up with **Researcher** still selected, then compare the counterargument with the report:
 
 ```text
 What's the strongest counterargument to your top recommendation?
@@ -861,7 +859,7 @@ What's the strongest counterargument to your top recommendation?
 <details>
 <summary>Reveal: Why is this different from a section summary?</summary>
 
-**The useful insight crosses section boundaries.** Researcher is being asked to connect causes, impacts and recommendations rather than retell one section. The gap analysis tests coverage; do not assume that a polished briefing is exhaustive.
+**The value comes from connecting several sections of the report.** Researcher is being asked to connect causes, impacts and recommendations rather than retell one section. The gap analysis tests coverage; do not assume that a polished briefing is exhaustive.
 
 Attach one report → Connect sections → Check recommendation gaps.
 
@@ -910,11 +908,11 @@ Include a column indicating whether each recommendation creates or destroys valu
 Then provide a summary recommendation on which investments should be approved, which are marginal, and which should be deferred, based purely on the financial analysis.
 ```
 
-4. Check that all ten recommendations appear, sorted by NPV. Compare extracted costs and annual returns with Section 16; inspect the 8% rate, five-year horizon, R5 timing and recurring R7/R10 costs before accepting the approve, marginal or defer summary.
+4. Check that the table lists all ten recommendations, R1 to R10, sorted by NPV from highest to lowest. Check that the summary below it says which to approve, which are marginal and which to defer.
 
-The source provides simple payback. NPV, IRR and discounted payback here are computed results, not facts copied from the report. An undefined IRR needs explanation, not an invented number. If investment is not recovered within five years, label it accordingly; a longer payback requires an explicit assumption about returns beyond the model horizon. Model generation can take a couple of minutes.
+NPV, IRR and discounted payback aren't in the report. Analyst calculates them from your prompt's assumptions, which can take a couple of minutes.
 
-For R7/R10, ask for a Year 0–5 cash-flow table if payment timing is unclear. Check whether the five annual costs are paid in advance in Years 0–4 or alongside benefits in Years 1–5. Conventional IRR needs both negative and positive cash flows; a model with only positive net flows must not invent an IRR. With no initial outflow, annual cost divided by annual benefit is not a conventional project payback period; ask Analyst to reconcile any such figure with its cash flows.
+Pick one row, such as R8, and check its investment cost and annual return against Section 16 of the report.
 
 5. Optionally send this follow-up in the same Analyst conversation:
 
@@ -924,7 +922,7 @@ Now create a chart showing NPV vs. Investment Cost for all 10 recommendations, w
 
 If you see code or a file name instead of a chart, send a follow-up message: **Provide the chart as a downloadable PNG** or **Please show the chart inline**.
 
-6. Optionally send the second follow-up. Check the proposed combination, its total cost and total NPV against the ranked table and the cash-flow assumptions. Ask Analyst to state whether the budget covers initial funding or total five-year spending: R7/R10 recur and R5 has two installments. A first-year total does not include every later commitment.
+6. Optionally send the second follow-up, then check the combination's total cost and total NPV against the ranked table. Ask Analyst whether the $1.5M covers upfront costs only or all five years of spending: R7 and R10 recur each year, and R5 is paid in two installments.
 
 ```text
 Which combination of recommendations gives the highest total NPV while staying under a $1.5M total budget constraint?
@@ -957,7 +955,7 @@ Extract report data → Apply explicit assumptions → Check computed results.
 
 Your core result is a cited market summary, policy decision checklist and checked store table. Optional exercises add an editable pre-read, a research briefing and a financial model.
 
-- **Grounding:** choose public-web or permitted work context before prompting; Work IQ does not widen access.
+- **Grounding:** decide before you prompt whether Copilot should use only the web or your work content too. Work IQ only finds content you already have access to.
 - **Judgment:** open citations, preserve missing values, and distinguish a recommendation from an approval.
 - **Tool choice:** use response modes deliberately; compare models, use Researcher for synthesis and Analyst for computation.
 - **Deliverables:** create the pre-read in chat before opening it in Pages, and verify any later edits.
