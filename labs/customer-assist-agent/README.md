@@ -67,9 +67,9 @@ Open [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/) and 
 
 **Customer conversation agent** builds a Customer Assist Agent, which is in preview. Do not choose either **Agent** option; they build a different type of agent. If **Customer conversation agent** is missing, ask your facilitator.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="images/new-agent-menu-dark.webp"><img src="images/new-agent-menu.webp" alt="The New agent dropdown offers Customer conversation agent separately from Microsoft Copilot agent and Agent Standard."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/new-agent-menu-dark.webp"><img src="images/new-agent-menu.webp" alt="The More create options menu lists Customer conversation agent, Microsoft Copilot agent and two options labelled Agent, tagged Uses Copilot Credits and Standard."></picture>
 
-*Choose Customer conversation agent. The Standard and Microsoft Copilot options are different harnesses.*
+*Choose Customer conversation agent. Both Agent options and Microsoft Copilot agent build other types of agent.*
 
 ### 2. Create a distinctively named agent
 
