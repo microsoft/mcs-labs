@@ -119,9 +119,9 @@ mission_lab:
             title: response modes and models
             src: /labs/copilot-chat-workiq/images/model-picker.webp
             src_dark: /labs/copilot-chat-workiq/images/model-picker-dark.webp
-            alt: "Response-mode menu and Claude submenu showing available model choices."
-            width: 2896
-            height: 1888
+            alt: "Response-mode menu with Auto selected and the Claude submenu open. Grok 4.6 and Fable 5.1 are marked Uses credits."
+            width: 1212
+            height: 888
             caption: "The menu shows Auto selected and the available Claude models. Your available models may differ."
       reveal:
         title: "Did the selector do all the work?"
@@ -272,9 +272,9 @@ mission_lab:
             title: Edit in Pages
             src: /labs/copilot-chat-workiq/images/edit-in-pages.webp
             src_dark: /labs/copilot-chat-workiq/images/edit-in-pages-dark.webp
-            alt: "More options below a Copilot response with Edit in Pages available."
-            width: 2400
-            height: 930
+            alt: "More options menu below a Copilot response, with Edit in Pages, Export to, Read aloud and Schedule this."
+            width: 1400
+            height: 600
             caption: "Create the answer first, then open its menu."
         - title: "Edit and review the page"
           instruction: "Check the new findings and open questions against the original sources, then edit the page directly to correct or add information. For example, the report does describe Spokane's competitive pressure and declining foot traffic; do not accept a claim that it gives no cause. Keep owners blank until agreed. If the page is titled **New chat**, rename it to the pre-read title. Delete leftover notes, such as a **Writing approach** paragraph, and fix links that show as raw text. To share with colleagues, use the share icon at the top right and review recipients; in this lab, share only if your facilitator directs you to."
@@ -598,7 +598,7 @@ Auto decides how long to think. Quick response is fastest, for short lookups and
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="images/model-picker-dark.webp"><img src="images/model-picker.webp" alt="Response-mode menu and Claude submenu showing available model choices." width="1812" height="1176"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/model-picker-dark.webp"><img src="images/model-picker.webp" alt="Response-mode menu with Auto selected and the Claude submenu open. Grok 4.6 and Fable 5.1 are marked Uses credits." width="1212" height="888"></picture>
 
 The menu shows Auto selected and the available Claude models. Your available models may differ.
 
@@ -754,7 +754,7 @@ Turn this into a one-page pre-read for the Zava DIY quarterly business review:
 
 2. At the bottom of that response, select **More options** (**...**) → **Edit in Pages**. Wait for the page to open on the right and the chat to confirm **Page created**.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="images/edit-in-pages-dark.webp"><img src="images/edit-in-pages.webp" alt="More options below a Copilot response with Edit in Pages available." width="2370" height="1116"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/edit-in-pages-dark.webp"><img src="images/edit-in-pages.webp" alt="More options menu below a Copilot response, with Edit in Pages, Export to, Read aloud and Schedule this." width="1400" height="600"></picture>
 
 Create the answer first, then open its menu.
 

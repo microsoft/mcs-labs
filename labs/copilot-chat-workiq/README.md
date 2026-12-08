@@ -134,7 +134,7 @@ Auto decides how long to think. Quick response is fastest, for short lookups and
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="images/model-picker-dark.webp"><img src="images/model-picker.webp" alt="Response-mode menu and Claude submenu showing available model choices." width="1812" height="1176"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/model-picker-dark.webp"><img src="images/model-picker.webp" alt="Response-mode menu with Auto selected and the Claude submenu open. Grok 4.6 and Fable 5.1 are marked Uses credits." width="1212" height="888"></picture>
 
 The menu shows Auto selected and the available Claude models. Your available models may differ.
 
@@ -290,7 +290,7 @@ Turn this into a one-page pre-read for the Zava DIY quarterly business review:
 
 2. At the bottom of that response, select **More options** (**...**) → **Edit in Pages**. Wait for the page to open on the right and the chat to confirm **Page created**.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="images/edit-in-pages-dark.webp"><img src="images/edit-in-pages.webp" alt="More options below a Copilot response with Edit in Pages available." width="2370" height="1116"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/edit-in-pages-dark.webp"><img src="images/edit-in-pages.webp" alt="More options menu below a Copilot response, with Edit in Pages, Export to, Read aloud and Schedule this." width="1400" height="600"></picture>
 
 Create the answer first, then open its menu.
 
