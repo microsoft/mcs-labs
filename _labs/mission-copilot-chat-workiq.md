@@ -41,8 +41,8 @@ mission_lab:
       outcome: "A short market summary with a source you have opened."
       steps:
         - title: "Choose Chat and switch Work IQ off"
-          instruction: "Open [Microsoft Copilot](https://copilot.cloud.microsoft/). In the prompt box, select **Chat**, not the default **Cowork**. Select **Work IQ**, next to **Auto**, so it is crossed out."
-          help: "If a welcome tour pops up over these buttons, close it. Cowork keeps Work IQ on; this exercise uses Chat with public web search only. With Work IQ off, Copilot doesn't search your files, mail, meetings or chats."
+          instruction: "Open [Microsoft Copilot](https://copilot.cloud.microsoft/). In the message box, select **Chat**, not the default **Cowork**. At the top of the page, select **Work IQ**, next to **Auto**, so it is crossed out."
+          help: "If you're asked to sign in, use your lab account. If a cookie banner or welcome tour pops up over these buttons, close it. Copilot may open in a dark theme; the controls are the same. Cowork keeps Work IQ on; this exercise uses Chat with public web search only. With Work IQ off, Copilot doesn't search your files, mail, meetings or chats."
           screenshot:
             title: Chat with Work IQ off
             src: /labs/copilot-chat-workiq/images/chat-workiq-off.webp
@@ -78,7 +78,7 @@ mission_lab:
             feedback: "Verify both what the source says and when it was published."
       stuck:
         - problem: "Work IQ isn't switching off."
-          solution: "Check that Chat, not Cowork, is selected in the prompt box."
+          solution: "Check that Chat, not Cowork, is selected in the message box."
     - id: reason
       verb: Reason
       title: "Compare a deeper market analysis"
@@ -110,10 +110,10 @@ mission_lab:
 
             Flag anything you could not source. Do not present an estimate as a fact.
         - title: "Compare the two answers"
-          instruction: "Compare this answer with the first one. It should cite more sources, show its arithmetic and say what it couldn't find. To see how Copilot worked on either answer, select **Reasoned for** at the top of the answer."
+          instruction: "Compare this answer with the first one. It should cite more sources, show its arithmetic and say what it couldn't find.           To see how Copilot worked on either answer, select **Reasoned for** at the top of the answer. The time shown can be short for both answers; compare the content, not the time."
           notice: "The difference comes from both the more detailed prompt and Think deeper. Auto can also think longer when a question is complex."
         - title: "Change the model"
-          instruction: "Open the same response-mode menu again. Below **Auto**, **Quick response** and **Think deeper**, point to **Claude** and choose an available model, such as **Sonnet 5.5**, or look at the **GPT** models."
+          instruction: "Open the same response-mode menu again. Below **Auto**, **Quick response** and **Think deeper**, point to **Claude** and           choose an available model, such as **Sonnet 5.5**, or look at the **GPT** models. Don't choose a model marked **Uses credits**; it uses Copilot credits."
           help: "Auto decides how long to think. Quick response is fastest, for short lookups and rewrites. Think deeper takes longer, for multi-step reasoning. If unsure, use Auto. Available models depend on your organization's settings. After you switch models, ask a new question; the new model might not see earlier web results."
           screenshot:
             title: response modes and models
@@ -140,6 +140,8 @@ mission_lab:
       stuck:
         - problem: "The response is still working."
           solution: "Check whether it is asking you a question; otherwise, wait. Don't send the prompt again."
+        - problem: "The answer stops before it answers questions 1, 2 and 3."
+          solution: "Send `Continue and answer questions 1, 2 and 3 in full.` Don't send the long prompt again."
     - id: apply
       verb: Apply
       title: "Turn a policy into a decision"
@@ -166,7 +168,7 @@ mission_lab:
             height: 1722
             caption: "Inspect the cited sections rather than expecting identical wording."
         - title: "Verify a policy citation"
-          instruction: "Select a citation icon in the answer, or the document reference below it. The source opens in a panel on the right. Select **Open in Word** to open the file in the Word app, or **X** to close the panel."
+          instruction: "Select a citation icon in the answer, or the document reference below it. The source opens in a panel on the right, at the start of the document; scroll to the cited section. Select **Open in Word** to open the file in Word for the web in a new tab, or **X** to close the panel. If the new tab is blank, close it and select **Open in Word** again."
         - title: "Apply the rules to your proposal"
           instruction: "Send the next prompt in the same conversation. Check each approval, lead-time and attachment requirement against its governing section, including whether next Tuesday is achievable."
           prompt_label: Same grounded chat
@@ -223,7 +225,7 @@ mission_lab:
             Do not estimate, calculate, or infer anything.
         - title: "Check the report and the gaps"
           instruction: "Open the citations and confirm they point to the Q2 2026 performance-report PDF. Compare the table with the report: include physical stores, exclude online, and check gross margin and year-over-year growth."
-          notice: "Store-level inventory should read **not stated**. The report deliberately withholds it and says so in the methodology appendix. Category-level inventory is not store-level inventory."
+          notice: "Store-level inventory should read **not stated**. The report does not present it and says so in Appendix A, Methodology and Definitions. Category-level inventory is not store-level inventory."
         - title: "Keep the evidence together"
           instruction: "Keep this conversation for the optional **Publish** exercise. You now have a market summary, policy decision checklist and checked performance table; do not turn missing values into estimates."
       reveal:
@@ -242,7 +244,7 @@ mission_lab:
             feedback: "That accurately preserves the source's limitation."
       stuck:
         - problem: "The response supplies inventory numbers or cites the wrong document."
-          solution: "Inspect the PDF and its methodology appendix. Do not accept the numbers as verified; point out the source mismatch in the chat or ask the facilitator for help."
+          solution: "Inspect the PDF and its Appendix A. Do not accept the numbers as verified; point out the source mismatch in the chat or ask the facilitator for help."
         - problem: "Work IQ cannot locate the report."
           solution: "Confirm the training account and Work IQ on. Ask the facilitator to check file access; switching Work IQ on does not grant new permissions."
     - id: publish
@@ -253,7 +255,7 @@ mission_lab:
       tool: Copilot Chat + Pages
       brief: "Make a one-page quarterly review from the evidence you already checked."
       outcome: "An editable Copilot Page with evidence, actions and open questions."
-      result_check: "The open Page shows your corrections, source-backed findings and blank owners—not just a chat message claiming it changed. If you also created Word, its contents match the corrected pre-read."
+      result_check: "The open Page shows your corrections, source-backed findings and blank owners—not just a chat message claiming it changed. If you also created Word, compare it with your corrected page. It will not include your page edits, so correct it there too."
       steps:
         - title: "Create the pre-read in chat first"
           instruction: "Return to the grounded Zava DIY conversation from **Verify**. Confirm **Work IQ** is on. Send the prompt and wait until the response is complete."
@@ -275,7 +277,7 @@ mission_lab:
             height: 930
             caption: "Create the answer first, then open its menu."
         - title: "Edit and review the page"
-          instruction: "Check the new findings and open questions against the original sources, then edit the page directly to correct or add information. For example, the report does describe Spokane's competitive pressure and declining foot traffic; do not accept a claim that it gives no cause. Keep owners blank until agreed. To share with colleagues, use the share icon at the top right and review recipients; in this lab, share only if your facilitator directs you to."
+          instruction: "Check the new findings and open questions against the original sources, then edit the page directly to correct or add information. For example, the report does describe Spokane's competitive pressure and declining foot traffic; do not accept a claim that it gives no cause. Keep owners blank until agreed. If the page is titled **New chat**, rename it to the pre-read title. Delete leftover notes, such as a **Writing approach** paragraph, and fix links that show as raw text. To share with colleagues, use the share icon at the top right and review recipients; in this lab, share only if your facilitator directs you to."
           notice: "To have Copilot change the page, ask for the changes in chat, then open the new answer in Pages."
         - title: "Create a Word version"
           instruction: "Close the page on the right if it's open. Then, in the same chat, send the prompt to create a Word version. Open the Word file Copilot creates and check it: your page edits are not copied into Word, so it may repeat errors you already fixed."
@@ -337,7 +339,7 @@ mission_lab:
 
             Source every finding from this report.
         - title: "Respond to a clarification only if asked"
-          instruction: "If Researcher asks whether to proceed or use its best judgement, send the short reply below. Otherwise, skip this step. Allow a few minutes and follow its progress rather than starting again."
+          instruction: "If Researcher asks whether to proceed or use its best judgement, send the short reply below. Otherwise, skip this step. Allow about 2 to 5 minutes and follow its progress rather than starting again."
           prompt_label: Researcher, only when it asks to proceed
           prompt: "go ahead"
         - title: "Inspect the briefing and its sources"
@@ -415,12 +417,13 @@ mission_lab:
           instruction: "Optionally send this follow-up in the same Analyst conversation."
           prompt_label: Same Analyst conversation, optional
           prompt: "Now create a chart showing NPV vs. Investment Cost for all 10 recommendations, with bubble size representing IRR."
-          notice: "If you see code or a file name instead of a chart, send a follow-up message: **Provide the chart as a downloadable PNG** or **Please show the chart inline**."
+          notice: "If you see code or a file name instead of a chart, send a follow-up message: **Provide the chart as a downloadable PNG** or **Please show the chart inline**. If you see **The server took too long to respond**, send the prompt once more. If it fails again, skip the chart; this step is optional."
         - title: "Explore a budget constraint"
           instruction: "Optionally send the second follow-up, then check the combination's total cost and total NPV against the ranked table."
           help: "Ask Analyst whether the $1.5M covers upfront costs only or all five years of spending. R7 and R10 recur each year, and R5 is paid in two installments."
           prompt_label: Same Analyst conversation, optional
           prompt: "Which combination of recommendations gives the highest total NPV while staying under a $1.5M total budget constraint?"
+          notice: "If Analyst has not answered after 5 minutes, select **Stop** and send the prompt once more. If it still does not answer, skip this step."
       reveal:
         title: "What did Analyst add to the source?"
         line: "Extraction supplies inputs; calculation produces a model."
@@ -507,13 +510,13 @@ The Ask, Reason, Apply and Verify exercises take about 30 minutes. The Publish, 
 
 **Finish line:** A short market summary with a source you have opened.
 
-1. Open [Microsoft Copilot](https://copilot.cloud.microsoft/). In the prompt box, select **Chat**, not the default **Cowork**.
-2. Select **Work IQ**, next to **Auto**, so it is crossed out.
+1. Open [Microsoft Copilot](https://copilot.cloud.microsoft/). In the message box, select **Chat**, not the default **Cowork**.
+2. At the top of the page, select **Work IQ**, next to **Auto**, so it is crossed out.
 
 <details>
 <summary>Why these controls?</summary>
 
-If a welcome tour pops up over these buttons, close it. Cowork keeps Work IQ on; this exercise uses Chat with public web search only. With Work IQ off, Copilot doesn't search your files, mail, meetings or chats.
+If you're asked to sign in, use your lab account. If a cookie banner or welcome tour pops up over these buttons, close it. Copilot may open in a dark theme; the controls are the same. Cowork keeps Work IQ on; this exercise uses Chat with public web search only. With Work IQ off, Copilot doesn't search your files, mail, meetings or chats.
 
 </details>
 
@@ -552,7 +555,7 @@ Turn Work IQ off → Ask the question → Open a reference.
 
 </details>
 
-**Stuck?** If Work IQ isn't switching off, check that Chat, not Cowork, is selected in the prompt box.
+**Stuck?** If Work IQ isn't switching off, check that Chat, not Cowork, is selected in the message box.
 
 ## Reason: Compare a deeper market analysis
 
@@ -582,11 +585,11 @@ Then answer, showing your working:
 Flag anything you could not source. Do not present an estimate as a fact.
 ```
 
-3. Compare this answer with the first one. It should cite more sources, show its arithmetic and say what it couldn't find. To see how Copilot worked on either answer, select **Reasoned for** at the top of the answer.
+3. Compare this answer with the first one. It should cite more sources, show its arithmetic and say what it couldn't find. To see how Copilot worked on either answer, select **Reasoned for** at the top of the answer. The time shown can be short for both answers; compare the content, not the time.
 
 The difference comes from both the more detailed prompt and Think deeper. Auto can also think longer when a question is complex.
 
-4. Open the same response-mode menu again. Below **Auto**, **Quick response** and **Think deeper**, point to **Claude** and choose an available model, such as **Sonnet 5.5**, or look at the **GPT** models.
+4. Open the same response-mode menu again. Below **Auto**, **Quick response** and **Think deeper**, point to **Claude** and choose an available model, such as **Sonnet 5.5**, or look at the **GPT** models. Don't choose a model marked **Uses credits**; it uses Copilot credits.
 
 <details>
 <summary>Choose a response mode and model</summary>
@@ -620,7 +623,7 @@ Specify the analysis → Allow reasoning time → Compare evidence.
 
 </details>
 
-**Stuck?** If the response is still working, check whether it is asking you a question; otherwise, wait. Don't send the prompt again.
+**Stuck?** If the response is still working, check whether it is asking you a question; otherwise, wait. Don't send the prompt again. If the answer stops before it answers questions 1, 2 and 3, send `Continue and answer questions 1, 2 and 3 in full.`
 
 ## Apply: Turn a policy into a decision
 
@@ -643,7 +646,7 @@ After each bullet, cite the section it came from.
 
 Inspect the cited sections rather than expecting identical wording.
 
-3. Select a citation icon in the answer, or the document reference below it. The source opens in a panel on the right. Select **Open in Word** to open the file in the Word app, or **X** to close the panel.
+3. Select a citation icon in the answer, or the document reference below it. The source opens in a panel on the right, at the start of the document; scroll to the cited section. Select **Open in Word** to open the file in Word for the web in a new tab, or **X** to close the panel. If the new tab is blank, close it and select **Open in Word** again.
 4. Send the next prompt in the same conversation. Check each approval, lead-time and attachment requirement against its governing section, including whether next Tuesday is achievable:
 
 ```text
@@ -706,7 +709,7 @@ Do not estimate, calculate, or infer anything.
 
 2. Open the citations and confirm they point to the Q2 2026 performance-report PDF. Compare the table with the report: include physical stores, exclude online, and check gross margin and year-over-year growth.
 
-Store-level inventory should read **not stated**. The report deliberately withholds it and says so in the methodology appendix. Category-level inventory is not store-level inventory.
+Store-level inventory should read **not stated**. The report does not present it and says so in Appendix A, Methodology and Definitions. Category-level inventory is not store-level inventory.
 
 3. Keep this conversation for the optional **Publish** exercise. You now have a market summary, policy decision checklist and checked performance table; do not turn missing values into estimates.
 
@@ -731,7 +734,7 @@ Name the report → Check the cited PDF → Preserve missing evidence.
 
 </details>
 
-**Stuck?** If inventory numbers appear or the wrong document is cited, inspect the PDF and methodology appendix. Do not accept the numbers as verified; point out the source mismatch in chat or ask the facilitator. If the report cannot be found, confirm the training account and Work IQ on, then ask the facilitator to check file access. Switching Work IQ on does not grant new permissions.
+**Stuck?** If inventory numbers appear or the wrong document is cited, inspect the PDF and its Appendix A. Do not accept the numbers as verified; point out the source mismatch in chat or ask the facilitator. If the report cannot be found, confirm the training account and Work IQ on, then ask the facilitator to check file access. Switching Work IQ on does not grant new permissions.
 
 ## Publish: Turn the checked answer into a pre-read
 
@@ -755,7 +758,7 @@ Turn this into a one-page pre-read for the Zava DIY quarterly business review:
 
 Create the answer first, then open its menu.
 
-3. Check the new findings and open questions against the original sources, then edit the page directly to correct or add information. For example, the report does describe Spokane's competitive pressure and declining foot traffic; do not accept a claim that it gives no cause. Keep owners blank until agreed. To share with colleagues, use the share icon at the top right and review recipients; in this lab, share only if your facilitator directs you to.
+3. Check the new findings and open questions against the original sources, then edit the page directly to correct or add information. For example, the report does describe Spokane's competitive pressure and declining foot traffic; do not accept a claim that it gives no cause. Keep owners blank until agreed. If the page is titled **New chat**, rename it to the pre-read title. Delete leftover notes, such as a **Writing approach** paragraph, and fix links that show as raw text. To share with colleagues, use the share icon at the top right and review recipients; in this lab, share only if your facilitator directs you to.
 
 To have Copilot change the page, ask for the changes in chat, then open the new answer in Pages.
 
@@ -796,7 +799,7 @@ Complete the chat response → Edit in Pages → Verify the artifact.
 
 **Stuck?** If the page did not update after a chat request, generate the revised answer in chat and use its Edit in Pages action, or edit the page directly.
 
-**Check your result:** The open Page shows your corrections, source-backed findings and blank owners—not just a chat message claiming it changed. If you also created Word, its contents match the corrected pre-read.
+**Check your result:** The open Page shows your corrections, source-backed findings and blank owners—not just a chat message claiming it changed. If you also created Word, compare it with your corrected page. It will not include your page edits, so correct it there too.
 
 ## Research: Connect the issues across a hotel report
 
@@ -824,7 +827,7 @@ Create an executive briefing for the GM that summarizes:
 Source every finding from this report.
 ```
 
-5. If Researcher asks whether to proceed or use its best judgement, send the short reply below. Otherwise, skip this step. Allow a few minutes and follow its progress rather than starting again:
+5. If Researcher asks whether to proceed or use its best judgement, send the short reply below. Otherwise, skip this step. Allow about 2 to 5 minutes and follow its progress rather than starting again:
 
 ```text
 go ahead
@@ -920,13 +923,15 @@ Pick one row, such as R8, and check its investment cost and annual return agains
 Now create a chart showing NPV vs. Investment Cost for all 10 recommendations, with bubble size representing IRR.
 ```
 
-If you see code or a file name instead of a chart, send a follow-up message: **Provide the chart as a downloadable PNG** or **Please show the chart inline**.
+If you see code or a file name instead of a chart, send a follow-up message: **Provide the chart as a downloadable PNG** or **Please show the chart inline**. If you see **The server took too long to respond**, send the prompt once more. If it fails again, skip the chart; this step is optional.
 
 6. Optionally send the second follow-up, then check the combination's total cost and total NPV against the ranked table. Ask Analyst whether the $1.5M covers upfront costs only or all five years of spending: R7 and R10 recur each year, and R5 is paid in two installments.
 
 ```text
 Which combination of recommendations gives the highest total NPV while staying under a $1.5M total budget constraint?
 ```
+
+If Analyst has not answered after 5 minutes, select **Stop** and send the prompt once more. If it still does not answer, skip this step.
 
 <details>
 <summary>Reveal: What did Analyst add to the source?</summary>
