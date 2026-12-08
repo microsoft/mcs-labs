@@ -36,7 +36,7 @@ mission_lab:
 
     No live subscription backend, production phone number or contact-center deployment is required.
   prerequisites:
-    - "Use your assigned **training account**. Select the facilitator-provided environment in [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/)."
+    - "Use your assigned **training account** in [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/). Check that the environment picker at the top right shows the environment your facilitator assigned; switch to it if needed."
     - "For the voice exercise, have a microphone and speakers or headset, and allow microphone access in the browser. If audio is unavailable, use Web Chat or watch the facilitator."
   pacing: 'Exercises Build, Route and Speak take about 30 minutes; exercise Extend is optional.'
   missions:
@@ -49,16 +49,16 @@ mission_lab:
       outcome: 'A saved primary agent with General and Voice instructions, an identify-caller-intent skill, and a first chat test before any specialist exists.'
       steps:
         - title: Choose the customer-conversation creation option
-          instruction: 'Open [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/), sign in with your lab account and select the assigned environment. Review and dismiss any first-run notice or tour. Select **Agents**, then the arrow beside **New agent**, and choose **Customer conversation agent**.'
-          notice: 'Customer Assist Agents are in preview. Select only **Customer conversation agent**; the other create options build a different type of agent. If it is missing, ask your facilitator.'
+          instruction: 'Open [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/) and sign in with your lab account. Check that the environment picker at the top right shows your assigned environment. Close any first-run notices; if a notice has a checkbox, select it first. Select **Agents**, then **More create options** (the arrow beside **New agent**), and choose **Customer conversation agent**.'
+          notice: '**Customer conversation agent** builds a Customer Assist Agent, which is in preview. Do not choose either **Agent** option; they build a different type of agent. If **Customer conversation agent** is missing, ask your facilitator.'
           screenshot:
             title: the customer-conversation creation option
             src: /labs/customer-assist-agent/images/new-agent-menu.webp
             src_dark: /labs/customer-assist-agent/images/new-agent-menu-dark.webp
-            alt: The New agent dropdown offers Customer conversation agent separately from Microsoft Copilot agent and Agent Standard.
+            alt: The More create options menu lists Customer conversation agent, Microsoft Copilot agent and two options labelled Agent, tagged Uses Copilot Credits and Standard.
             width: 2048
             height: 2169
-            caption: Choose Customer conversation agent. The Standard and Microsoft Copilot options are different harnesses.
+            caption: Choose Customer conversation agent. Both Agent options and Microsoft Copilot agent build other types of agent.
         - title: Create a distinctively named agent
           instruction: 'Leave the description box empty. Under **Start from scratch**, select **Create agent**. In the naming dialog, enter the name below and select **Create**. If an agent with this name already exists, add your initials. Wait until provisioning finishes and fields become editable.'
           prompt_label: Agent name
@@ -126,7 +126,7 @@ mission_lab:
             4. Collect shared prerequisites (`customerId`, `subscriptionId`, `email`).
             5. Route silently to the correct sub-agent.
         - title: Start with an open request
-          instruction: Save your changes. Select **Preview** → **Web Chat** (Preview may open on **Voice Call**). Send the message below and wait for a reply. The agent greets you and asks what you need help with.
+          instruction: 'Save your changes, then select **Preview**. Preview opens on **Voice Call**; select **Web Chat**. Send the message below and wait for a reply. The agent greets you and asks what you need help with.'
           prompt_label: Web Chat · Baseline greeting
           prompt: 'Hi, I need help with my coffee subscription'
         - title: Observe the primary without a specialist
@@ -256,7 +256,7 @@ mission_lab:
             height: 2625
             caption: 'The cancellation specialist asks for confirmation and returns a simulated cancellation code.'
         - title: Compare with a delivery request
-          instruction: 'Select **New test session** and send the delivery question below. Inspect **Activity map** again. Without a delivery specialist, the primary handles this request.'
+          instruction: 'Select **New test session** and send the delivery question below. Inspect **Activity map** again. Without a delivery specialist, the primary handles this request itself. It may offer to help and ask for your subscription ID, but it cannot change the delivery. The optional Extend exercise adds a delivery specialist.'
           prompt_label: Web Chat · Delivery without a specialist
           prompt: Can I change my delivery date to next Friday?
       reveal:
@@ -302,6 +302,7 @@ mission_lab:
             caption: Select Start voice conversation to begin the call.
         - title: Connect and check the transcript
           instruction: 'Select **Start voice conversation** and allow microphone access if asked. After a few seconds, the agent greets you and **Live Transcript** shows the conversation.'
+          notice: 'If the call shows **Call ended** after a few seconds and **Live Transcript** stays empty, check that the browser can use your microphone: allow microphone access, check the selected audio device and select **Start voice conversation** again. If the call still ends, use **Web Chat** or watch the facilitator.'
         - title: Speak the cancellation request
           instruction: Say **“I want to cancel my subscription.”** Watch whether **Live Transcript** records what you said.
         - title: Provide details and confirm
@@ -576,7 +577,7 @@ No live subscription backend, production phone number or contact-center deployme
 
 ## Exercise inputs
 
-- Use your assigned **training account**. Select the facilitator-provided environment in [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/).
+- Use your assigned **training account** in [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/). Check that the environment picker at the top right shows the environment your facilitator assigned; switch to it if needed.
 - For the voice exercise, have a microphone and speakers or headset, and allow microphone access in the browser. If audio is unavailable, use Web Chat or watch the facilitator.
 
 ## Build: Give the primary agent a clear job
@@ -589,13 +590,13 @@ Create the primary agent, give it general and voice instructions, and see how it
 
 ### 1. Choose the customer-conversation creation option
 
-Open [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/), sign in with your lab account and select the assigned environment. Review and dismiss any first-run notice or tour. Select **Agents**, then the arrow beside **New agent**, and choose **Customer conversation agent**.
+Open [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/) and sign in with your lab account. Check that the environment picker at the top right shows your assigned environment. Close any first-run notices; if a notice has a checkbox, select it first. Select **Agents**, then **More create options** (the arrow beside **New agent**), and choose **Customer conversation agent**.
 
-Customer Assist Agents are in preview. Select only **Customer conversation agent**; the other create options build a different type of agent. If it is missing, ask your facilitator.
+**Customer conversation agent** builds a Customer Assist Agent, which is in preview. Do not choose either **Agent** option; they build a different type of agent. If **Customer conversation agent** is missing, ask your facilitator.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="images/new-agent-menu-dark.webp"><img src="images/new-agent-menu.webp" alt="The New agent dropdown offers Customer conversation agent separately from Microsoft Copilot agent and Agent Standard."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/new-agent-menu-dark.webp"><img src="images/new-agent-menu.webp" alt="The More create options menu lists Customer conversation agent, Microsoft Copilot agent and two options labelled Agent, tagged Uses Copilot Credits and Standard."></picture>
 
-*Choose Customer conversation agent. The Standard and Microsoft Copilot options are different harnesses.*
+*Choose Customer conversation agent. Both Agent options and Microsoft Copilot agent build other types of agent.*
 
 ### 2. Create a distinctively named agent
 
@@ -693,7 +694,7 @@ Identify whether the caller wants to enroll, manage billing, change delivery, pa
 
 ### 8. Start with an open request
 
-Save your changes. Select **Preview** → **Web Chat** (Preview may open on **Voice Call**). Send the message below and wait for a reply. The agent greets you and asks what you need help with.
+Save your changes, then select **Preview**. Preview opens on **Voice Call**; select **Web Chat**. Send the message below and wait for a reply. The agent greets you and asks what you need help with.
 
 **Web Chat · Baseline greeting**
 
@@ -887,7 +888,7 @@ While the specialist waits for your next reply, its rows in **Activity map** can
 
 ### 12. Compare with a delivery request
 
-Select **New test session** and send the delivery question below. Inspect **Activity map** again. Without a delivery specialist, the primary handles this request.
+Select **New test session** and send the delivery question below. Inspect **Activity map** again. Without a delivery specialist, the primary handles this request itself. It may offer to help and ask for your subscription ID, but it cannot change the delivery. The optional Extend exercise adds a delivery specialist.
 
 **Web Chat · Delivery without a specialist**
 
@@ -944,6 +945,8 @@ Connect a microphone and speakers or a headset. In **Preview**, select **Voice C
 ### 2. Connect and check the transcript
 
 Select **Start voice conversation** and allow microphone access if asked. After a few seconds, the agent greets you and **Live Transcript** shows the conversation.
+
+If the call shows **Call ended** after a few seconds and **Live Transcript** stays empty, check that the browser can use your microphone: allow microphone access, check the selected audio device and select **Start voice conversation** again. If the call still ends, use **Web Chat** or watch the facilitator.
 
 ### 3. Speak the cancellation request
 
