@@ -47,7 +47,7 @@ Exercises Configure, Inspect, Test and Verify take about 30 minutes; exercises A
 
 **Outcome:** An RFP Response Agent with reviewed Work IQ access and concise base instructions.
 
-1. Open [Copilot Studio](https://copilotstudio.microsoft.com/). On **Home**, select **Agent** to create an agent on the **Microsoft Copilot harness**, not the **Standard harness**. On **Build**, replace **Untitled Agent** with:
+1. Open [Copilot Studio](https://copilotstudio.microsoft.com/). On **Home**, select **Agent** to create an agent on the **Microsoft Copilot harness**, not the **Standard harness**. The new agent can take up to a minute to open; don't select **Agent** again. On **Build**, replace **Untitled Agent** with:
 
 ```text
 RFP Response Agent
@@ -60,7 +60,7 @@ Open **Agents → More create options** beside **New agent**, then choose the **
 
 </details>
 
-2. In the right-hand panel, find **Skills**, **Tools**, and **Knowledge**. Select **Work IQ** under **Tools** to review its Microsoft 365 services and connection. Under **Connection**, a green check with the connection name means it's already connected. If there's no green check, open **Connection**, sign in with your lab account and select **Done**. Work IQ uses your lab account's Microsoft 365 data and can only see what that account can already access. Leave the existing **Search all websites** source in place; do not add extra connectors.
+2. In the right-hand panel, find **Skills**, **Tools**, and **Knowledge**. Select **Work IQ** under **Tools** to review its Microsoft 365 services and connection. If **Connection** shows **Provided by end user**, there's nothing to set up: each person who chats with the agent uses their own Microsoft 365 account. Select **Cancel** to close the dialog. Otherwise, a green check with the connection name means it's already connected. If there's no green check, open **Connection**, sign in with your lab account and select **Done**. Work IQ uses your lab account's Microsoft 365 data and can only see what that account can already access. Leave the existing **Search all websites** source in place; do not add extra connectors.
 
 **If Work IQ is missing:** Select **+** beside **Tools**, search for `Work IQ`, select the **MCP** tab, then **Work IQ**. Ask your facilitator if access is missing; do not switch to a production identity.
 
@@ -92,13 +92,13 @@ Ask a clarifying question when the request is ambiguous. Keep answers concise un
 
 **Outcome:** The rfp-response Skill attached, with its description and answer library inspected.
 
-1. Download [rfp-response.zip](assets/rfp-response.zip?raw=true), then open **Build → Skills → + → Upload a skill** and choose the ZIP. Wait for **Saving skill...** to finish and confirm **rfp-response** appears above Work IQ. Then select **Save** if enabled and wait for **Your agent has been saved.**
+1. Download [rfp-response.zip](assets/rfp-response.zip?raw=true), then open **Build → Skills → + → Upload a skill** and choose the ZIP. **Saving skill...** can take up to 2 minutes and shows no progress. Don't select anything until the dialog closes and **rfp-response** appears above Work IQ. Then select **Save** if enabled and wait for **Your agent has been saved.**
 
 Uploads accept `SKILL.md` or a ZIP containing it, with YAML **name** and **description** fields. **Create from blank** is a separate authoring option.
 
-The **Draft** badge can remain on a saved, unpublished agent.
+The **Draft** badge can remain on a saved, unpublished agent. If the page then shows **Untitled Agent** and no Skill, your work is still saved; see the notes at the end of this exercise.
 
-2. Select **rfp-response** to open its files. In `SKILL.md`, read **Name**, **Description**, and **Instructions**. Notice how phrases such as “respond to this RFP” match likely user requests.
+2. Select **rfp-response** to open its files. Wait until the file tree shows **16 files**; the Skill isn't ready to test before then. In `SKILL.md`, read **Name**, **Description**, and **Instructions**. Notice how phrases such as “respond to this RFP” match likely user requests.
 
    In the file tree, open **references/answer-library.md** and review the approved answers. Use the **…** button beside **X** to find **Download** and **Replace**, then close the viewer with **X**.
 
@@ -116,6 +116,10 @@ The **Draft** badge can remain on a saved, unpublished agent.
 
 **If upload fails:** Keep the exact validation error. Check for `SKILL.md` with YAML name and description. If you can't fix it, show the error to your facilitator.
 
+**If the page shows Untitled Agent after saving:** Your work is saved; the page didn't refresh. Open **Agents** and select **RFP Response Agent**. If **Leave without saving?** appears, select **Discard**, not **Save and continue**.
+
+**If the Skill viewer stays on Loading skill...:** Select the **X** on the **rfp-response** chip under **Skills**, then select **Delete** in **Delete skill?**. Upload the ZIP again and wait until the viewer shows **16 files**.
+
 ## 🔎 Test: Test the Skill with an RFP
 
 **10 minutes · Copilot Studio · Preview**
@@ -130,12 +134,14 @@ We are bidding on this RFP. Draft our response.
 
 The sample's fixed submission date has passed; a deadline warning is careful behavior, not a failed run.
 
+The reply can take about 3 minutes. While it works, the trace can show **Thinking** with **0 items complete**; wait for the reply. The **credits** figure at the top of **Preview** shows the credits used so far.
+
 2. Expand the `rfp-response` card in the activity trace. Look for `skill: rfp-response` under **Input**. It shows which skill the agent selected. You don't need to read the rest of the trace; it can mention an incomplete step even when the run worked.
 
    <picture><img src="images/skill-load-trace.webp" alt="Expanded Using skill: rfp-response trace showing the matched description and skill input."></picture>
 
 3. Read the summary for the proposed approach and anything the agent needs from you.
-4. Download and open the Markdown proposal, the PDF, and `proposal-checks.csv`. Check that the proposed fee is the same in the PDF and the Markdown. Each row in `proposal-checks.csv` is a gap the agent left for you to fill, such as `Marker: [Insert submission date]`, with its line number in the Markdown. Find one of those markers in the Markdown or PDF.
+4. Download and open the Markdown proposal, the PDF, and `proposal-checks.csv`. Select a file card under the reply to open it; if a preview opens, select **Download**. Check that the proposed fee is the same in the PDF and the Markdown. Each row in `proposal-checks.csv` is a gap the agent left for you to fill, such as `Marker: [Insert submission date]`, with its line number in the Markdown. Find one of those markers in the Markdown or PDF.
 
    <picture><img src="images/uc1-output-files.webp" alt="Preview reply listing the Markdown proposal, PDF proposal, and CSV checklist, with download cards for all three."></picture>
 
@@ -149,7 +155,11 @@ The sample's fixed submission date has passed; a deadline warning is careful beh
 - **The trace lists rfp-response under Input. — Correct.** Check the reply for the files it produced.
 - The answer sounds professional. — Polished wording does not establish that the Skill loaded or facts are supported.
 
-**If the Skill does not load:** Inspect its description first. **If the CSV is missing:** Ask the agent to run the bundled checker on the existing Markdown proposal and attach the CSV.
+**If the Skill does not load:** Inspect its description first.
+
+**If the agent says the skill is incomplete and won't draft:** In **Build**, delete the **rfp-response** Skill and upload the ZIP again, as in **Inspect**. Then select **New chat** in **Preview**, attach the RFP and send the prompt again.
+
+**If the CSV is missing:** Ask the agent to run the bundled checker on the existing Markdown proposal and attach the CSV.
 
 **If the PDF is missing:** Ask the agent to make and attach a PDF from the Markdown it already created.
 
@@ -171,7 +181,7 @@ Check that there are five criteria and that their weights sum to 100. If the sou
 Do not regenerate the proposal, install packages, call external services, or invent data. If sandbox execution, the source file, or a usable charting library is unavailable, report that explicitly instead of claiming to have created a chart.
 ```
 
-2. Open the attached chart and select **Download** to save `westbrook-evaluation-weights.png`. Compare it with **4. Evaluation criteria** in the **City of Westbrook RFP** you attached. The chart should show the same five criteria in the same order: Technical approach **30**, Relevant municipal experience **25**, Cost **20**, Project team **15**, Timeline **10** (total **100**). These are evaluation weights, not scores awarded to Aventra.
+2. Select the chart in the reply to open it full size (the chat shows a cropped preview), then select **Download** to save `westbrook-evaluation-weights.png`. Compare it with **4. Evaluation criteria** in the **City of Westbrook RFP** you attached. The chart should show the same five criteria in the same order: Technical approach **30**, Relevant municipal experience **25**, Cost **20**, Project team **15**, Timeline **10** (total **100**). These are evaluation weights, not scores awarded to Aventra.
 
 ![Five horizontal bars in RFP source order with weights 30, 25, 20, 15, and 10 and an Evaluation weight (points) axis.](images/evaluation-weights.webp)
 
