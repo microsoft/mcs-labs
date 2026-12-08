@@ -191,7 +191,7 @@ Create and publish the **To Do Time Block** Workflow: a To Do trigger feeds a ne
 
    ![A new Untitled workflow in Draft with a single Start node and the Manual trigger panel](images/uc1-new-workflow.webp)
 
-3. Rename the workflow **To Do Time Block**: select **Untitled workflow** in the designer header (tooltip *Click to rename*), type the new name in the **Workflow name** box, and press **Enter**.
+3. Rename the workflow **To Do Time Block**: select **Untitled workflow** in the designer header (tooltip *Click to rename*), replace the existing text in the **Workflow name** box with the new name, and press **Enter**.
 
    ![The workflow name in the designer header being edited to To Do Time Block](images/uc1-rename-workflow.webp)
 
@@ -202,7 +202,7 @@ Create and publish the **To Do Time Block** Workflow: a To Do trigger feeds a ne
 
    ![Trigger search for to-do listing When a new to-do in a specific folder is created under Microsoft To-Do (Business)](images/uc1-trigger-connector-search.webp)
 
-5. In **Connection**, wait for your lab-account connection to resolve and reuse it. Only if it is missing or incorrect, select **Create new connection → Create** and sign in with your lab account. In **To-do list**, select **Tasks**. The node's **Needs setup** badge clears, and the published workflow fires automatically whenever a task is added to that list.
+5. In **Connection**, wait for your lab-account connection to resolve and reuse it. This can take about 20 seconds; your account then shows a green check. Only if it is missing or incorrect, select **Create new connection → Create** and sign in with your lab account. In **To-do list**, select **Tasks**. The node's **Needs setup** badge clears, and the published workflow fires automatically whenever a task is added to that list.
 
    > [!TIP]
    > If the list picker initially appears empty, type **Tasks** and select the matching option or press **Enter** to commit the selection. Confirm the **Needs setup** badge disappears before continuing.
@@ -214,7 +214,7 @@ Create and publish the **To Do Time Block** Workflow: a To Do trigger feeds a ne
 
 #### Add and configure the agent
 
-6. Select the **+** after the trigger and choose **Agent**. Reuse the connected lab-account connection, or **Create new connection** if needed. In the **Agent** dropdown, choose the option to create a new agent in this workflow rather than reuse an existing one. Configure its **Instructions** and **Tools** in the agent settings.
+6. Select the **+** after the trigger and choose **Agent**. Reuse the connected lab-account connection, or **Create new connection** if needed. In the **Agent** dropdown, choose the option to create a new agent in this workflow rather than reuse an existing one. Keep the default model next to **Instructions**. Configure its **Instructions** and **Tools** in the agent settings.
 
    > [!TIP]
    > This is the heart of the lab: instead of hard-coded actions, the workflow hands the task to an agent that *reasons* about how to schedule it.
@@ -229,7 +229,7 @@ Create and publish the **To Do Time Block** Workflow: a To Do trigger feeds a ne
       Find a time that is appropriate for this task
       ```
 
-   2. Add a space after the text, then type **`/`** to open the dynamic-content picker and select **Title** (under *When a new to-do in a specific folder is created*). This inserts the to-do's title as a token; the chip can display the expression `items('Apply_to_each')?['title']` rather than the word *Title*. Copilot Studio automatically adds an **Apply to each** loop when this array-item token is inserted, so the agent runs once per new to-do; the loop need not appear when you first add the Agent node.
+   2. Add a space after the text, then type **`/`** on your keyboard to open the dynamic-content picker and select **Title** (under *When a new to-do in a specific folder is created*). This inserts the to-do's title as a token; the chip can display the expression `items('Apply_to_each')?['title']` rather than the word *Title*. Copilot Studio automatically adds an **Apply to each** loop when this array-item token is inserted, so the agent runs once per new to-do; the loop need not appear when you first add the Agent node.
 
    3. Continue typing the rest of the instruction right after the token:
 
@@ -244,7 +244,7 @@ Create and publish the **To Do Time Block** Workflow: a To Do trigger feeds a ne
 
 8. Select the **Agent** node on the workflow canvas to open its settings. Add the following tools inside the agent's **Tools** section, not as separate connector nodes using **+** on the workflow canvas. Check that all three appear in the agent's **Tools** list:
 
-   - Under **Tools**, select **+** (Add tool), search for **Find meeting times**, and choose the result whose connector is **Office 365 Outlook** (*Find meeting time suggestions based on organizer, attendee availability, and time or location constraints*). Reuse your connected lab-account connection or select **Create new connection** if needed, then **Add**.
+   - Under **Tools**, select **+** (Add tool), search for **Find meeting times**, and choose the result whose connector is **Office 365 Outlook** (*Find meeting time suggestions based on organizer, attendee availability, and time or location constraints*). Reuse your lab-account connection if it is shown. If **Connection** shows **Not connected**, select **Create new connection**, then **Create**. Pick your lab account in the sign-in tab that opens, return to Copilot Studio and select **Add**.
    - Add a second tool: **+** → search **Create event** → choose the **Office 365 Outlook** result (*This operation creates a new event in a calendar*) → **Add** (it reuses the Outlook connection you just created).
    - Add a third tool: **+** → search **Update to-do** → under **Microsoft To-Do (Business)** choose **Update to-do** → reuse your lab-account connection or **Create new connection** if needed, then **Add**.
    - Turn on the **Web search** toggle so the agent can look things up (e.g., venue or location details referenced in a task).
@@ -259,14 +259,14 @@ Create and publish the **To Do Time Block** Workflow: a To Do trigger feeds a ne
 
 #### Publish, then trigger the workflow
 
-9. Select **Save**, then **Publish**. On the **Workflows** page, confirm this workflow is **Enabled** before adding the test task.
+9. Select **Save**, then **Publish**. Publishing can take a couple of minutes; wait until the label next to the workflow name changes from **Draft** to **Published**. On the **Workflows** page, confirm this workflow is **Enabled** before adding the test task.
 
    > [!WARNING]
    > **Publish and enable before testing.** A disabled workflow keeps its definition and run history but does not start new runs. Add the test to-do only after publishing and checking **Enabled**. Use **Activity** to inspect the run.
 
    ![The published To Do Time Block workflow showing Trigger, Apply to each, and Agent nodes](images/uc1-workflow-published.webp)
 
-10. Open the [Microsoft To Do app](https://to-do.office.com/), go to the **Tasks** list, and add a new task with the following title. Creating this task in the watched list is what fires the workflow's trigger.
+10. Open the [Microsoft To Do app](https://to-do.office.com/), go to the **Tasks** list in the left pane, not **My Day**, and add a new task with the following title. If a tour appears, close it before you type. Creating this task in the watched list is what fires the workflow's trigger.
 
     ```
     Book Skull's Rainbow Room in Nashville for Next Friday
@@ -279,7 +279,7 @@ Create and publish the **To Do Time Block** Workflow: a To Do trigger feeds a ne
 
 #### Watch the workflow run
 
-11. In Copilot Studio, open **Workflows → To Do Time Block**, then select **Activity**. Select **Refresh** and open the run that started after you created the test task. The To Do trigger checks for new tasks periodically, so a run can take a few minutes to appear; wait and refresh rather than adding the task again. In the run diagram, follow **Trigger → Apply to each → Agent**.
+11. In Copilot Studio, open **Workflows → To Do Time Block**, then select **Activity**. Select **Refresh** and open the run that started after you created the test task. The To Do trigger checks for new tasks periodically, so a run can take a few minutes to appear; wait and refresh rather than adding the task again. A finished run shows a green check and its duration. In the run diagram, follow **Trigger → Apply to each → Agent**.
 
     > [!IMPORTANT]
     > Be patient — the To Do trigger polls on a schedule, so the run can take a **few minutes** to appear. Press **Refresh** in the Activity list a few times until it shows up.
@@ -302,7 +302,7 @@ Create and publish the **To Do Time Block** Workflow: a To Do trigger feeds a ne
 
     ![The to-do updated by the agent with due date, reminder, and formatted notes](images/uc1-todo-updated.webp)
 
-14. Open **Outlook → Calendar**. The agent has added a **time block** event to reserve time to work on the task — on the next business day it found free and **within your 8:00 AM–5:00 PM working hours** — with a body summarizing the target date and venue. The workflow ran end-to-end with no further input from you.
+14. Open **Outlook → Calendar**. If **Your privacy matters** appears, read it and select **Continue**. The agent has added a **time block** event to reserve time to work on the task — on the next business day it found free and **within your 8:00 AM–5:00 PM working hours** — with a body summarizing the target date and venue. The event shows in your Outlook time zone, while the agent's summary may state the time in UTC. The workflow ran end-to-end with no further input from you.
 
     ![The calendar time-block event the agent created in Outlook](images/uc1-calendar-event.webp)
 
@@ -390,7 +390,7 @@ Complete the setup of the **Order Management Workflow**: explore the classificat
 
 5. Confirm every node that requires a connection has one selected, including **Human review**. Select **Save** (or press **Ctrl+S**), then **Publish**. Wait for **Published**, then confirm **Enabled** on **Workflows**. If publishing reports a missing connection, open the named node, create or select its connection, then save and publish again.
 
-   If **Publish** is unavailable after the node test, open **Classify** → **Configure**. Reselect an available model next to **Input to classify**, then **Save** and try **Publish** again.
+   If **Save** and **Publish** are greyed out after the node test, open **Classify** → **Configure** and reselect the model next to **Input to classify**. This turns **Save** back on. Select **Save**, then **Publish**.
 
 #### Test the "Other" classification path end-to-end
 
