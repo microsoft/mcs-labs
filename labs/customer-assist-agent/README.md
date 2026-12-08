@@ -50,7 +50,7 @@ No live subscription backend, production phone number or contact-center deployme
 
 ## 📋 Exercise inputs
 
-- Use your assigned **training account**. Select the facilitator-provided environment in [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/).
+- Use your assigned **training account** in [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/). Check that the environment picker at the top right shows the environment your facilitator assigned; switch to it if needed.
 - For the voice exercise, have a microphone and speakers or headset, and allow microphone access in the browser. If audio is unavailable, use Web Chat or watch the facilitator.
 
 ## 🔎 Build: Give the primary agent a clear job
@@ -63,9 +63,9 @@ Create the primary agent, give it general and voice instructions, and see how it
 
 ### 1. Choose the customer-conversation creation option
 
-Open [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/), sign in with your lab account and select the assigned environment. Review and dismiss any first-run notice or tour. Select **Agents**, then the arrow beside **New agent**, and choose **Customer conversation agent**.
+Open [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/) and sign in with your lab account. Check that the environment picker at the top right shows your assigned environment. Close any first-run notices; if a notice has a checkbox, select it first. Select **Agents**, then **More create options** (the arrow beside **New agent**), and choose **Customer conversation agent**.
 
-Customer Assist Agents are in preview. Select only **Customer conversation agent**; the other create options build a different type of agent. If it is missing, ask your facilitator.
+**Customer conversation agent** builds a Customer Assist Agent, which is in preview. Do not choose either **Agent** option; they build a different type of agent. If **Customer conversation agent** is missing, ask your facilitator.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/new-agent-menu-dark.webp"><img src="images/new-agent-menu.webp" alt="The New agent dropdown offers Customer conversation agent separately from Microsoft Copilot agent and Agent Standard."></picture>
 
@@ -167,7 +167,7 @@ Identify whether the caller wants to enroll, manage billing, change delivery, pa
 
 ### 8. Start with an open request
 
-Save your changes. Select **Preview** → **Web Chat** (Preview may open on **Voice Call**). Send the message below and wait for a reply. The agent greets you and asks what you need help with.
+Save your changes, then select **Preview**. Preview opens on **Voice Call**; select **Web Chat**. Send the message below and wait for a reply. The agent greets you and asks what you need help with.
 
 **Web Chat · Baseline greeting**
 
@@ -361,7 +361,7 @@ While the specialist waits for your next reply, its rows in **Activity map** can
 
 ### 12. Compare with a delivery request
 
-Select **New test session** and send the delivery question below. Inspect **Activity map** again. Without a delivery specialist, the primary handles this request.
+Select **New test session** and send the delivery question below. Inspect **Activity map** again. Without a delivery specialist, the primary handles this request itself. It may offer to help and ask for your subscription ID, but it cannot change the delivery. The optional Extend exercise adds a delivery specialist.
 
 **Web Chat · Delivery without a specialist**
 
@@ -418,6 +418,8 @@ Connect a microphone and speakers or a headset. In **Preview**, select **Voice C
 ### 2. Connect and check the transcript
 
 Select **Start voice conversation** and allow microphone access if asked. After a few seconds, the agent greets you and **Live Transcript** shows the conversation.
+
+If the call shows **Call ended** after a few seconds and **Live Transcript** stays empty, check that the browser can use your microphone: allow microphone access, check the selected audio device and select **Start voice conversation** again. If the call still ends, use **Web Chat** or watch the facilitator.
 
 ### 3. Speak the cancellation request
 
