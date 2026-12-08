@@ -175,9 +175,9 @@ mission_lab:
             title: the new-file safety gate
             src: /labs/managed-apps-build/images/upload-file-content.webp
             src_dark: /labs/managed-apps-build/images/upload-file-content-dark.webp
-            alt: "Upload lab-completion.csv card with Location name unavailable, stop-on-name-conflict behavior and an Upload button."
-            width: 635
-            height: 455
+            alt: "Upload lab-completion.csv card showing To Apps/My Bootcamp Lab App, Some location names are unavailable, stop if a file has the same name, and Cancel and Upload buttons."
+            width: 776
+            height: 948
             caption: "Upload creates a new file and stops on a name conflict. If the destination isn't your app folder, cancel and verify it first."
         - title: "Read back the setup report"
           instruction: "Confirm the healthy connection, whether the CSV was created or already existed, and its current rows. Verify columns `labId`, `completed`, `updatedAt`: one `lab-N` row per scheduled lab, no Lunch or optional labs. Newly created rows must be `false` with ISO timestamps; preserve existing saved values. To see the rows yourself, open **OneDrive → My files → Apps → My Bootcamp Lab App → lab-completion.csv**; Excel for the web shows `false` as **FALSE**. Confirm the app has the connection available but its behavior/code has not changed. Setup readback is not proof of app-driven persistence."
@@ -449,7 +449,7 @@ Review **Upload "lab-completion.csv"?** only after healthy access confirms the C
 
 If **To** doesn't show your app folder, or the card says **Location name unavailable** instead, select **Cancel** first: a question sent while approval is pending is queued until you answer the approval. Ask for the actual drive/folder mapping and missing-file proof, and add "Don't request an upload yet" so Copilot answers in text. After you check its answer, request a fresh fail-on-name-conflict upload in a separate message and compare its destination before approving. Stop if you cannot verify it. An empty search or failed read is not proof of absence. Never approve a new-file upload over an existing CSV.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="images/upload-file-content-dark.webp"><img src="images/upload-file-content.webp" alt="Upload lab-completion.csv card with Location name unavailable, stop-on-name-conflict behavior and an Upload button."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/upload-file-content-dark.webp"><img src="images/upload-file-content.webp" alt="Upload lab-completion.csv card showing To Apps/My Bootcamp Lab App, Some location names are unavailable, stop if a file has the same name, and Cancel and Upload buttons."></picture>
 
 The action label includes SharePoint and OneDrive; this exercise still targets only your own OneDrive.
 
