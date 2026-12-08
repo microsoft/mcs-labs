@@ -197,7 +197,7 @@ When Copilot Code finishes, it replies that the app is published, with a link an
 
 ![My Bootcamp Lab Tracker app card with the Open button](images/prompt1-app-card.png)
 
-Copilot Code checks that the code builds and publishes, but it cannot click through the app itself, so the checks below are up to you. If there is no link or it does not open, ask Copilot Code for a working link before continuing.
+Copilot Code checks that the code builds and publishes, but it cannot click through the app itself, and its replies may say so after each prompt. Run the checks below, and the checks after each update, yourself. If there is no link or it does not open, ask Copilot Code for a working link before continuing.
 
 #### Check the Basic Tracker
 
@@ -208,12 +208,14 @@ Copilot Code checks that the code builds and publishes, but it cannot click thro
 - Toggle a card's checkbox. Its timeline bar should update too.
 - Uncheck a completed lab to reverse its completion.
 - Complete every included lab and confirm the counter shows **TOTAL of TOTAL**.
-- Confirm each day's Lunch cannot be toggled and never counts toward progress.
+- Confirm each day's Lunch bar, and any Lunch card, cannot be toggled and never counts toward progress.
 - Reload the page and confirm all labs reset to unchecked.
 - Use **Tab** and **Space** to operate the controls, checking for visible keyboard focus.
 - Confirm the app uses neutral greys and square corners. Dark colors, emojis, and day tabs are added by the next three prompts, so they are not expected yet.
 
 ![Basic tracker in neutral greys with three lab cards marked DONE and the header counter showing 3 of 11 labs complete](images/tracker-basic-checked.png)
+
+Your total comes from the current agenda and can differ from this example.
 
 If something does not work, flag it to your facilitator.
 
@@ -234,7 +236,7 @@ Keep focus outlines visible and respect prefers-reduced-motion.
 
 Wait for the update, which takes about 1-2 minutes. Copilot Code changes the app in the **Preview** pane only and says so in its reply; your published link keeps the basic version until you publish at the end of the lab. Check the result in the **Preview** pane. To give the app more room, select the expand icon at the top of the pane.
 
-Check that incomplete labs are purple, completed labs are green, and Lunch is amber with dashed borders and stripes. Toggle a lab in both directions and confirm its bar, card, counter, and progress bar still agree. Each update reloads the preview, so labs you ticked earlier start unchecked again.
+Check that incomplete labs are purple, completed labs are green, and Lunch is amber with dashed borders and stripes. If your app was already dark, these colors are the main visible change. Toggle a lab in both directions and confirm its bar, card, counter, and progress bar still agree. Each update reloads the preview, so labs you ticked earlier start unchecked again.
 
 ![Preview pane showing the tracker with the dark theme, purple outlined lab bars, a completed lab in green, and amber striped Lunch bars](images/tracker-dark-theme.png)
 
@@ -248,7 +250,7 @@ Update by giving each lab a distinct emoji that suits its topic; lunch is 🥪. 
 Lab bars should say "Lab N" instead of the title, which gets cut off. The full title stays in the tooltip, the aria-label and the card.
 ```
 
-Wait for the update and check it in the **Preview** pane. Confirm each lab's emoji is consistent across its timeline row, card, and tooltip. Lab bars should now show **Lab N**, with the full title still available in the tooltip, accessible name, and card. Lunch must remain non-interactive. You will check the narrow-screen labels after publishing the finished tracker.
+Wait for the update and check it in the **Preview** pane. Confirm each lab's emoji is consistent across its timeline row, card, and tooltip. Lab bars should now show **Lab N**, with the full title still available in the tooltip, accessible name, and card. Lunch must remain non-interactive, and any Lunch card shows 🥪 instead of a checkbox. You will check the narrow-screen labels after publishing the finished tracker.
 
 ![Dark tracker with an emoji before each LAB N row label, Lab N bar labels, and a tooltip showing the full title of Lab 3](images/tracker-emojis-tooltip.png)
 
@@ -268,8 +270,8 @@ Wait for the update and check it in the **Preview** pane. Confirm the day tabs h
 
 #### Publish the Finished Tracker
 
-1. At the top of the **Preview** pane, select **Publish**. The button shows **Publishing…** for about 1-2 minutes. When it finishes, a **Your app is published** message appears with **Open app** and **Share**. You can also ask Copilot Code to publish.
-1. Go back to the browser tab with your tracker. A **New version available** message appears; select **Refresh** to load the finished tracker. If you closed that tab, select **Open app**.
+1. At the top of the **Preview** pane, select **Publish**. This republishes your tracker with the changes from Prompts 2-4. The button shows **Publishing…** for about 3 minutes. When it finishes, a **Your app is published** message appears with **Open app** and **Share**. You can also ask Copilot Code to publish.
+1. Go back to the browser tab with your tracker. If a **New version available** message appears, select **Refresh** to load the finished tracker. If it doesn't appear, reload the tab, then select **Refresh** if the message appears. If you closed that tab, select **Open app**.
 
 ![Published tracker showing the New version available message with a Refresh link](images/published-new-version.png)
 
@@ -308,7 +310,7 @@ You have built, refined and published the tracker through four prompts, checking
 - If the link still shows an older version, Prompts 2-4 have only changed the **Preview** pane. Select **Publish**, then **Refresh** in the tracker's tab.
 - Prompt 1 takes about 5-7 minutes. Do not send it again or start a new session while Copilot Code is still working.
 - If labs you ticked are unchecked after an update, that is expected: each update reloads the app, and progress is kept in memory only.
-- If lab bars look cut off in the **Preview** pane, expand the pane or check the published tracker in its own tab.
+- If lab bars look cut off in the **Preview** pane, expand the pane or check the published tracker in its own tab. If even **Lab N** is clipped on a short bar, or disappears when completed, ask Copilot Code to keep it readable before and after completion without changing the agenda times or the lab's accessible name.
 - If a check fails, tell your facilitator which action you took, what you expected, and what happened.
 - Do not add storage to fix the reload reset: that reset is an explicit requirement.
 - If Copilot Code cannot reach the agenda or find any labs, stop and tell your facilitator. Do not invent a schedule.
