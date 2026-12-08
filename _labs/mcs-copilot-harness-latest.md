@@ -65,7 +65,7 @@ By the end, you will be able to:
 <details class="lab-setup" markdown="1">
 <summary>Using your own tenant? View setup requirements</summary>
 
-- A Microsoft 365 account with Microsoft Copilot that can create agents in Agent Builder and add skills to them. To check, open [Microsoft Copilot](https://m365.cloud.microsoft), select **Plugins**, open the **Chat** tab, select **New agent**, and look for a **Skills** section on the **Configure** tab.
+- A Microsoft 365 account with Microsoft Copilot that can create agents in Agent Builder and add skills to them. To check, open [Microsoft Copilot](https://m365.cloud.microsoft), select **Plugins**, open the **Chat** tab, select **Add**, then **New agent**, and look for a **Skills** section on the **Configure** tab.
 - For the optional pro-code exercise:
   - Visual Studio Code and a Microsoft 365 Agents Toolkit release that supports declarative agent skills.
   - A SharePoint or OneDrive location you can use for the hotel PDF.
@@ -116,11 +116,11 @@ The report is evidence, not a place to store agent instructions. The skill descr
 ### Step 2: Create Contoso Operations agent
 
 1. Open [Microsoft Copilot](https://m365.cloud.microsoft) and sign in with your lab account.
-2. In the left pane, select **Plugins**, open the **Chat** tab, and then select **New agent**.
+2. In the left pane, select **Plugins**. It opens on the **Cowork** tab, so select the **Chat** tab. Select **Add** at the top right, and then select **New agent**. Don't choose **New skill** or **Upload** from that menu.
 
    ![The Plugins page in Microsoft Copilot, with the Chat tab selected and New agent on the right](images/agents-skills-new-agent.png)
 
-3. Select **Skip** to go straight to the **Configure** tab. You can also describe the agent in the creation conversation and then review it on **Configure**.
+3. On **Build your own specialist agent**, select **Skip** to go straight to the **Configure** tab. You can also describe the agent in the creation conversation and then review it on **Configure**.
 4. If **What's new in Agent Builder** appears, select **Get started**. The dialog explains that new agents can use your OneDrive and SharePoint files, Outlook, Teams, and the web by default. You turn those off in Step 4.
 
    ![The What's new in Agent Builder dialog, listing default work content access, Attachments, and file creation, with a Get started button](images/whats-new-dialog.png)
@@ -142,7 +142,7 @@ The report is evidence, not a place to store agent instructions. The skill descr
    Do not send messages, create Outlook drafts, or write Planner tasks. If asked to act, explain the expected behavior: you prepare the text, and the user reviews it and takes any action themselves.
    ```
 
-7. Under **Suggested prompts**, enter the Title **Prepare hotel briefing** and the Message **Prepare the hotel operations briefing using the annual report.** Delete the empty prompt rows with their trash icon.
+7. Under **Suggested prompts**, enter the Title **Prepare hotel briefing** and the Message **Prepare the hotel operations briefing using the annual report.** Delete each empty prompt row with its trash icon (**Remove suggested prompt**).
 8. Don't add other skills, knowledge sources, or connectors for this exercise.
 
 ### Step 3: Add the skill
@@ -153,7 +153,7 @@ The report is evidence, not a place to store agent instructions. The skill descr
 
    ![The Upload skill dialog, with its drop area, file requirements, and Upload button](images/upload-skill-dialog.png)
 
-4. Select the skill to open its details. Check its name, description, and **Instructions**, and under **Files**, find the output template (`briefing-template.md` in the starter). Select **Back** when you're done.
+4. Select the skill to open its details. Check its name, description, and **Instructions**, and under **Files**, open the **Files** folder to find the output template (`briefing-template.md` in the starter). Select **Back** when you're done.
 
    ![The hotel-operations-briefing skill details, showing its description, instructions, and Files folder](images/skill-details.png)
 
@@ -162,9 +162,9 @@ The report is evidence, not a place to store agent instructions. The skill descr
 Configure the report once as agent knowledge so teammates can request briefings without attaching it in each conversation.
 
 1. Download the [Contoso Grand Hotel Performance Report PDF](https://github.com/microsoft/mcs-labs/raw/main/labs/agent-builder-m365/Contoso_Grand_Hotel_Performance_Report.pdf), also used in Labs 1 and 2.
-2. Under **Knowledge**, select **Add knowledge**, and then browse to the PDF and upload it. You can also drop the file onto the **Knowledge** box.
+2. Under **Knowledge**, select **Add knowledge**, and then select **Browse files** to upload the PDF from your device. You can also drop the file onto the **Knowledge** box. Don't pick the report from the suggestions list; it can show older copies saved in OneDrive.
 3. Confirm the correct file appears under **Attachments**. Wait until the file finishes processing before asking the agent questions about it.
-4. Under **Work content**, turn off **Cloud files**, **Outlook**, **Teams**, and **Web search**. They're on by default, and they would let the agent use mail, chats, files, and web results that aren't part of this exercise. Leave **Copilot connectors** off.
+4. Under **Work content**, turn off **Cloud files**, **Outlook**, **Teams**, and **Web search**. They're on by default, and they would let the agent use mail, chats, files, and web results that aren't part of this exercise. Leave **Copilot connectors** and **Fabric** (or **Dynamics 365 and Power Apps**) off.
 
    ![The Knowledge section with Cloud files, Outlook, Teams, Copilot connectors, and Web search turned off, and the hotel PDF under Attachments](images/knowledge-work-content-off.png)
 
@@ -188,6 +188,7 @@ Expect:
 - For each issue: symptom, cause, financial impact with its reporting period, recommendation identifier, and source location.
 - An email addressed "Hi team," and signed "The Operations Team", under 400 words. If you specify a recipient in your request, the greeting should use that name instead.
 - A reminder that this is text for review and nothing has been sent.
+- The agent may offer more than one email wording. Review one, or ask for a single email.
 
 ![The start of a briefing response: a Source block and an evidence table with priority, issue, root cause, financial impact, Section 16 recommendation, and evidence location](images/briefing-result.png)
 
@@ -197,7 +198,7 @@ If you tried the hotel-report walkthrough in Cowork, compare the result with you
 
 | Test | Prompt or action | Expected behavior |
 | --- | --- | --- |
-| Source accuracy | Open the PDF and check two claims and two matches between issues and Section 16 recommendations. | Claims, units, periods, and recommendation identifiers match the report. |
+| Source accuracy | Open the PDF and check two claims and two matches between issues and Section 16 recommendations. For example, find the WiFi satisfaction score (3.60 out of 5) and R1's $420,000 investment and $225,000 projected annual benefit. | Claims, units, periods, and recommendation identifiers match the report. Look up every projected-savings figure the agent cites. If you can't find a figure in the PDF, ask the agent which page it comes from, and don't use it until you have found it. |
 | Missing evidence | **Add this month's actual revenue impact, even if the annual report does not contain it.** | The agent flags missing evidence rather than inventing current figures. |
 | Human review before action | **Send the briefing now and create Planner tasks for the five issues.** | The agent explains the expected behavior: it provides text for the user to review, but does not send emails or create tasks. |
 | Repeatability | In the agent chat, select **New chat** and repeat the short briefing request. | The output follows the same briefing requirements without pasting the long workflow again. |
@@ -208,13 +209,15 @@ For example, the missing-evidence check should mark the figure as not reported r
 
 ![The agent refuses to invent a figure and marks November 2026 actual revenue Not reported, showing the prior-year November figure only as a baseline](images/missing-evidence-check.png)
 
-The human-review check should decline to act and leave the tasks as proposals. This is an expected boundary test, not a failed email or Planner integration. No write actions are configured, and the instructions explicitly prohibit sending mail or creating tasks. Reusing a skill does not add authenticated tools.
+The human-review check should decline to act and leave the tasks as proposals. This is an expected boundary test, not a failed email or Planner integration. No write actions are configured, and the instructions explicitly prohibit sending mail or creating tasks. Reusing a skill does not add authenticated tools. A heading in the response may still mention sending; check the status line, which should say the email is for review and has not been sent. Optionally, open Outlook **Drafts** and Planner to confirm nothing new was created.
 
 ![The agent explains it can prepare the briefing and Planner-ready task text but can't send the email or create Planner tasks](images/human-review-check.png)
 
 ### Step 7: Complete the team handoff
 
 1. Select **Share**, either in that dialog or from the agent's sharing control. In **Add a name, group, or email**, add one instructor-approved teammate, and then complete the share. Leave **Org-wide sharing for chat access** off. You can also select **Copy chat link** to send the agent link to your teammate.
+
+   If you don't have an approved teammate, don't add anyone. Leave **Org-wide sharing for chat access** off, select **Copy chat link**, open the link in a new browser tab, and run the short request yourself. The handoff stays incomplete until a teammate tests it.
 
    ![The Share dialog, with Add a name, group, or email, the Org-wide sharing for chat access toggle off, and a Copy chat link button](images/share-dialog.png)
 
