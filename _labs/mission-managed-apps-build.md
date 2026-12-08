@@ -30,7 +30,7 @@ mission_lab:
     Arrange access to **Copilot Studio Apps**, image upload, preview, and reading the public agenda. You need your own OneDrive for Business with permission to read, create and update files, and permission to use or create a OneDrive for Business connection in the environment. No prepared CSV, SharePoint list, database or VS Code setup is required.
   prerequisites:
     - "Open the [live agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/) to check lab names and times."
-    - "Save the [provided reference image](https://github.com/microsoft/mcs-labs/raw/refs/heads/main/labs/managed-apps-build/assets/actual-app.png), or a screenshot of your earlier Copilot Code app, to attach during Build."
+    - "Save the [provided reference image](https://github.com/microsoft/mcs-labs/raw/refs/heads/main/labs/managed-apps-build/assets/actual-app.png) to attach during Build: open the link, right-click the image and select **Save image as**. You can use a screenshot of your earlier Copilot Code app instead."
     - "Sign in to [Copilot Studio](https://copilotstudio.microsoft.com/) with your assigned training account, and select the assigned environment."
     - "Keep the app in preview."
   pacing: "Build, Prepare and Prove take about 30 minutes."
@@ -45,7 +45,7 @@ mission_lab:
       steps:
         - title: "Save and attach your design reference"
           instruction: |
-            Save the [provided reference screenshot](https://github.com/microsoft/mcs-labs/raw/refs/heads/main/labs/managed-apps-build/assets/actual-app.png), or use a screenshot of your own earlier Copilot Code app. Use the image for appearance and the live agenda for lab names and times.
+            Open the [provided reference screenshot](https://github.com/microsoft/mcs-labs/raw/refs/heads/main/labs/managed-apps-build/assets/actual-app.png), right-click the image and select **Save image as**. You can use a screenshot of your own earlier Copilot Code app instead. Use the image for appearance only. The live agenda sets the lab names, times and number of labs, so your app can show a different number of labs than the image.
 
             Open [Copilot Studio](https://copilotstudio.microsoft.com/) in your assigned environment.
 
@@ -58,7 +58,7 @@ mission_lab:
             height: 1291
             caption: "Save this reference image and attach it before sending Prompt 1."
         - title: "Send Prompt 1 and watch the activity"
-          instruction: "Paste the complete prompt with the image attached. Watch agenda retrieval and build activity; wait for the working preview rather than sending duplicate requests."
+          instruction: "Paste the complete prompt with the image attached. Watch agenda retrieval and build activity. The build takes about 3 minutes; wait for the working preview rather than sending duplicate requests. If a banner says **App setup is unavailable, but the preview is still running**, keep waiting; it usually clears on its own."
           prompt_label: Prompt 1 · New app chat
           prompt: |-
             Build an app called "My Bootcamp Lab App" using the attached screenshot as a visual reference.
@@ -117,7 +117,7 @@ mission_lab:
       outcome: "A healthy connection and verified file/readback, with existing data preserved."
       steps:
         - title: "Send Prompt 2 in the same conversation"
-          instruction: "Continue only after the baseline checks pass. Submit the prompt; do not change app code in this stage."
+          instruction: "Continue only after the baseline checks pass. Submit the prompt; do not change app code in this stage. Setup takes a few minutes and pauses when Copilot needs your approval."
           prompt_label: Prompt 2 · Same app chat
           prompt: |-
             Set up storage for saving lab completion. Don't change the app's code yet.
@@ -136,7 +136,7 @@ mission_lab:
 
             Then report: the connection state, whether the file was created or already existed, and its current rows.
         - title: "Confirm the connection belongs to you"
-          instruction: "Check the connection state before other actions. If **Create connection** appears, verify **Onedriveforbusiness** means the OneDrive for Business service, select **Approve**, and sign in with your assigned account if asked. A working existing connection may be reused. If it is in error, stop and report it."
+          instruction: "Check the connection state before other actions. If **Allow Copilot Studio to connect to Onedriveforbusiness?** appears, select **Connect**. Onedriveforbusiness is the OneDrive for Business service. The card doesn't show an account: Copilot creates the connection with the account you're signed in with, and its setup report confirms the connection. Sign in with your assigned account if asked. A working existing connection may be reused. If it is in error, stop and report it."
           screenshot:
             title: connection approval
             src: /labs/managed-apps-build/images/onedrive-connection.webp
@@ -144,7 +144,7 @@ mission_lab:
             alt: "Create connection card for Onedriveforbusiness with an Approve button."
             width: 2256
             height: 2172
-            caption: "Approve only your own training connection. A card alone is not proof of working access."
+            caption: "Connect only with your own training account. A card alone is not proof of working access."
         - title: "Verify or create the dedicated folders"
           instruction: |
             Compare the intended path below with the actual destination. **Reference value—compare, do not send as a prompt:**
@@ -153,7 +153,7 @@ mission_lab:
             /Apps/My Bootcamp Lab App/lab-completion.csv
             ```
 
-            Reuse the folders if they already exist in your OneDrive. If they are missing, Copilot may request separate folder creation or create them as part of the file-creation action.
+            Reuse the folders if they already exist in your OneDrive. If they are missing, Copilot usually creates them during the CSV upload, so no folder card appears.
 
             If **Create folder?** appears for **My Bootcamp Lab App**, verify the destination is `/Apps` in your own OneDrive, then select **Create**. The card shows only the folder name; check Copilot's message above it for the parent location. If the parent is missing, first verify and approve **Name: Apps** at your OneDrive root, then the app folder inside it.
 
@@ -168,19 +168,19 @@ mission_lab:
             caption: "Verify that the destination is /Apps in your own OneDrive before you select Create."
         - title: "Approve only a confirmed missing CSV"
           instruction: |
-            Review **Upload "lab-completion.csv"?** only after healthy access confirms the CSV is missing. Expand **View details**, verify the destination is your own app folder and `conflict_behavior` is `fail` (stop on a name conflict), then select **Upload**.
+            Review **Upload "lab-completion.csv"?** only after healthy access confirms the CSV is missing. Check that **To** shows **Apps/My Bootcamp Lab App** and **On name conflict** says **stop if a file has the same name**, so an existing file is never overwritten. **View details** shows the same rule as `conflict_behavior`: `fail`. Then select **Upload**. The card can also say **Some location names are unavailable**; continue if **To** shows your app folder.
 
-            If the card says **Location name unavailable**, select **Cancel** first. A question sent while approval is pending is queued until you answer the approval. Ask for the actual drive/folder mapping and missing-file proof, and add "Don't request an upload yet" so Copilot answers in text. After you check its answer, request a fresh fail-on-name-conflict upload in a separate message and compare its destination before approving. Stop if you cannot verify it. An empty search or failed read is not proof that the file is absent. Never approve a new-file upload over an existing CSV.
+            If **To** doesn't show your app folder, or the card says **Location name unavailable** instead, select **Cancel** first. A question sent while approval is pending is queued until you answer the approval. Ask for the actual drive/folder mapping and missing-file proof, and add "Don't request an upload yet" so Copilot answers in text. After you check its answer, request a fresh fail-on-name-conflict upload in a separate message and compare its destination before approving. Stop if you cannot verify it. An empty search or failed read is not proof that the file is absent. Never approve a new-file upload over an existing CSV.
           screenshot:
             title: the new-file safety gate
             src: /labs/managed-apps-build/images/upload-file-content.webp
             src_dark: /labs/managed-apps-build/images/upload-file-content-dark.webp
-            alt: "Upload lab-completion.csv card with Location name unavailable, stop-on-name-conflict behavior and an Upload button."
-            width: 635
-            height: 455
-            caption: "Upload creates a new file and stops on a name conflict. If the location is unavailable, cancel and verify the destination first."
+            alt: "Upload lab-completion.csv card showing To Apps/My Bootcamp Lab App, Some location names are unavailable, stop if a file has the same name, and Cancel and Upload buttons."
+            width: 776
+            height: 948
+            caption: "Upload creates a new file and stops on a name conflict. If the destination isn't your app folder, cancel and verify it first."
         - title: "Read back the setup report"
-          instruction: "Confirm the healthy connection, whether the CSV was created or already existed, and its current rows. Verify columns `labId`, `completed`, `updatedAt`: one `lab-N` row per scheduled lab, no Lunch or optional labs. Newly created rows must be `false` with ISO timestamps; preserve existing saved values. Confirm the app has the connection available but its behavior/code has not changed. Setup readback is not proof of app-driven persistence."
+          instruction: "Confirm the healthy connection, whether the CSV was created or already existed, and its current rows. Verify columns `labId`, `completed`, `updatedAt`: one `lab-N` row per scheduled lab, no Lunch or optional labs. Newly created rows must be `false` with ISO timestamps; preserve existing saved values. To see the rows yourself, open **OneDrive → My files → Apps → My Bootcamp Lab App → lab-completion.csv**; Excel for the web shows `false` as **FALSE**. Confirm the app has the connection available but its behavior/code has not changed. Setup readback is not proof of app-driven persistence."
       reveal:
         title: "Why not fix the code first?"
         line: "A healthy connection and a safe file come before integration."
@@ -207,7 +207,7 @@ mission_lab:
       outcome: "A verified app-driven tick, CSV change, reload, uncheck and reload cycle."
       steps:
         - title: "Send Prompt 3 after the storage gate"
-          instruction: "Confirm the healthy connection and file readback first, then submit in the same conversation."
+          instruction: "Confirm the healthy connection and file readback first, then submit in the same conversation. Copilot may say it couldn't verify saving through the app itself; your tick test in the next steps is the proof."
           prompt_label: Prompt 3 · Same app chat
           prompt: |-
             Now make lab completion save to and restore from that OneDrive CSV.
@@ -235,12 +235,12 @@ mission_lab:
 
             1. Open the preview. Check that completion controls stay disabled until loading finishes, then show saved values.
             2. Complete one lab. Check synchronized controls/counts and wait for **Saving…** to finish.
-            3. Open **OneDrive → My files → Apps → My Bootcamp Lab App**, then open **lab-completion.csv**. Verify that lab's `completed` is `true` and `updatedAt` is an ISO timestamp. To avoid accidental changes, you can download a fresh copy and inspect it locally.
+            3. Open **OneDrive → My files → Apps → My Bootcamp Lab App**, then open **lab-completion.csv**. Verify that lab's `completed` is `true` and `updatedAt` is an ISO timestamp. Excel for the web shows **TRUE** and **FALSE** in capitals, which is normal. To avoid accidental changes, you can download a fresh copy and inspect it locally. Close the file tab when you're done: a tab you refresh can keep showing old values, so open the file again from OneDrive after each change.
             4. Select **Reload preview**. Confirm the tick and both counts are restored.
-            5. Uncheck the same lab, wait for saving, verify `false` in the CSV, then reload again. It must remain unchecked with matching counts.
+            5. Uncheck the same lab and wait for saving. Open the CSV again from OneDrive and verify `false`, then reload again. It must remain unchecked with matching counts.
           notice: "A direct connector call or a surviving tick alone doesn't prove the app-to-CSV round trip."
         - title: "Challenge save ordering and reopening"
-          instruction: "Change several labs quickly and wait for all saves. Compare the final CSV and screen with your last choices, not an earlier state. Close and reopen the preview using the same account; confirm saved values return. Finally count the CSV rows: exactly the scheduled labs, with no Lunch or optional-lab rows."
+          instruction: "Change several labs quickly and wait for all saves. Open the CSV again from OneDrive and compare it and the screen with your last choices, not an earlier state. Close the app and reopen it from **Apps (Preview)** with the same account; confirm saved values return. Finally count the CSV rows: exactly the scheduled labs, with no Lunch or optional-lab rows."
       reveal:
         title: "What proves persistence?"
         line: "Verify the whole path, not just one successful call."
@@ -328,7 +328,7 @@ You still download/upload the reference and create or verify your own connection
 **Attendee readiness:**
 
 - Open the [live agenda](https://microsoft.github.io/mcs-labs/events/copilot-agents-bootcamp/) to check lab names and times.
-- Save the [provided reference image](https://github.com/microsoft/mcs-labs/raw/refs/heads/main/labs/managed-apps-build/assets/actual-app.png), or a screenshot of your earlier Copilot Code app, to attach during Build.
+- Save the [provided reference image](https://github.com/microsoft/mcs-labs/raw/refs/heads/main/labs/managed-apps-build/assets/actual-app.png) to attach during Build: open the link, right-click the image and select **Save image as**. You can use a screenshot of your earlier Copilot Code app instead.
 - Sign in to [Copilot Studio](https://copilotstudio.microsoft.com/) with your assigned training account, and select the assigned environment.
 - Keep the app in preview.
 
@@ -340,7 +340,7 @@ You still download/upload the reference and create or verify your own connection
 
 ### Save and attach your design reference
 
-Save the [provided reference screenshot](https://github.com/microsoft/mcs-labs/raw/refs/heads/main/labs/managed-apps-build/assets/actual-app.png), or use a screenshot of your earlier Copilot Code app. Use the image for appearance and the live agenda for lab names and times.
+Open the [provided reference screenshot](https://github.com/microsoft/mcs-labs/raw/refs/heads/main/labs/managed-apps-build/assets/actual-app.png), right-click the image and select **Save image as**. You can use a screenshot of your earlier Copilot Code app instead. Use the image for appearance only. The live agenda sets the lab names, times and number of labs, so your app can show a different number of labs than the image.
 
 ![Design reference for the bootcamp tracker](images/design-reference.webp)
 
@@ -350,7 +350,7 @@ Select **Apps (Preview) → New app**, then **Add attachments → Upload images 
 
 ### Send Prompt 1 and watch the activity
 
-Paste with the image attached. Watch agenda retrieval and build activity; wait for preview rather than submitting duplicates.
+Paste with the image attached. Watch agenda retrieval and build activity. The build takes about 3 minutes; wait for the preview rather than submitting duplicates. If a banner says **App setup is unavailable, but the preview is still running**, keep waiting; it usually clears on its own.
 
 ```text
 Build an app called "My Bootcamp Lab App" using the attached screenshot as a visual reference.
@@ -399,7 +399,7 @@ The app stays dark in both Studio themes. This is baseline evidence, not persist
 
 ### Send Prompt 2 in the same conversation
 
-Continue after the baseline passes. Do not change app code yet.
+Continue after the baseline passes. Do not change app code yet. Setup takes a few minutes and pauses when Copilot needs your approval.
 
 ```text
 Set up storage for saving lab completion. Don't change the app's code yet.
@@ -421,7 +421,7 @@ Then report: the connection state, whether the file was created or already exist
 
 ### Confirm your connection
 
-Check connection state before other actions. If **Create connection** appears, verify the OneDrive for Business service (the card says **Onedriveforbusiness**), select **Approve**, and sign in with your training account if asked. Reuse a working existing connection. If it is in error, stop and report it.
+Check connection state before other actions. If **Allow Copilot Studio to connect to Onedriveforbusiness?** appears, select **Connect** (Onedriveforbusiness is the OneDrive for Business service). The card doesn't show an account: Copilot creates the connection with the account you're signed in with, and its setup report confirms it. Sign in with your training account if asked. Reuse a working existing connection. If it is in error, stop and report it.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/onedrive-connection-dark.webp"><img src="images/onedrive-connection.webp" alt="Create connection card for Onedriveforbusiness with Approve."></picture>
 
@@ -435,7 +435,7 @@ Compare this intended path with the actual destination. **Reference value—comp
 /Apps/My Bootcamp Lab App/lab-completion.csv
 ```
 
-Reuse the folders if they already exist in your OneDrive. If they are missing, Copilot may request separate folder creation or create them as part of the file-creation action.
+Reuse the folders if they already exist in your OneDrive. If they are missing, Copilot usually creates them during the CSV upload, so no folder card appears.
 
 If **Create folder?** appears for **My Bootcamp Lab App**, verify `/Apps` in your own OneDrive, then select **Create**. The card shows only the folder name; check Copilot's message above it for the parent location. If `/Apps` itself is missing, first verify and approve **Name: Apps** at the OneDrive root, then create the app folder inside it.
 
@@ -445,17 +445,17 @@ If Copilot offers a single file-creation card instead, such as **App data send?*
 
 ### Approve only a confirmed missing CSV
 
-Review **Upload "lab-completion.csv"?** only after healthy access confirms the CSV is missing. Expand **View details**, verify your own app-folder destination and `conflict_behavior: fail` (stop on name conflict), then select **Upload**.
+Review **Upload "lab-completion.csv"?** only after healthy access confirms the CSV is missing. Check that **To** shows **Apps/My Bootcamp Lab App** and **On name conflict** says **stop if a file has the same name**, so an existing file is never overwritten. **View details** shows the same rule as `conflict_behavior: fail`. Then select **Upload**. The card can also say **Some location names are unavailable**; continue if **To** shows your app folder.
 
-If **Location name unavailable** appears, select **Cancel** first: a question sent while approval is pending is queued until you answer the approval. Ask for the actual drive/folder mapping and missing-file proof, and add "Don't request an upload yet" so Copilot answers in text. After you check its answer, request a fresh fail-on-name-conflict upload in a separate message and compare its destination before approving. Stop if you cannot verify it. An empty search or failed read is not proof of absence. Never approve a new-file upload over an existing CSV.
+If **To** doesn't show your app folder, or the card says **Location name unavailable** instead, select **Cancel** first: a question sent while approval is pending is queued until you answer the approval. Ask for the actual drive/folder mapping and missing-file proof, and add "Don't request an upload yet" so Copilot answers in text. After you check its answer, request a fresh fail-on-name-conflict upload in a separate message and compare its destination before approving. Stop if you cannot verify it. An empty search or failed read is not proof of absence. Never approve a new-file upload over an existing CSV.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="images/upload-file-content-dark.webp"><img src="images/upload-file-content.webp" alt="Upload lab-completion.csv card with Location name unavailable, stop-on-name-conflict behavior and an Upload button."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/upload-file-content-dark.webp"><img src="images/upload-file-content.webp" alt="Upload lab-completion.csv card showing To Apps/My Bootcamp Lab App, Some location names are unavailable, stop if a file has the same name, and Cancel and Upload buttons."></picture>
 
 The action label includes SharePoint and OneDrive; this exercise still targets only your own OneDrive.
 
 ### Read back the setup report
 
-Confirm connection health, whether the file was created or existed, and current rows. Verify `labId`, `completed`, `updatedAt`: one `lab-N` row per scheduled lab, no Lunch or optional labs. New rows must be `false` with ISO timestamps; preserve existing saved values. Confirm the app has the connection available but its code/behavior has not changed.
+Confirm connection health, whether the file was created or existed, and current rows. Verify `labId`, `completed`, `updatedAt`: one `lab-N` row per scheduled lab, no Lunch or optional labs. New rows must be `false` with ISO timestamps; preserve existing saved values. To see the rows yourself, open **OneDrive → My files → Apps → My Bootcamp Lab App → lab-completion.csv**; Excel for the web shows `false` as **FALSE**. Confirm the app has the connection available but its code/behavior has not changed.
 
 **Reveal — Storage is not app wiring.** Check own connection → verify destination/existence → preserve or create safely → read back rows. A failed read can mean denied access, not an absent file. Prompt 2 prepares storage; the preview is still in-memory.
 
@@ -473,7 +473,7 @@ Confirm connection health, whether the file was created or existed, and current 
 
 ### Send Prompt 3 after the storage gate
 
-Confirm the healthy connection and file readback, then submit in the same conversation.
+Confirm the healthy connection and file readback, then submit in the same conversation. Copilot may say it couldn't verify saving through the app itself; your tick test below is the proof.
 
 ```text
 Now make lab completion save to and restore from that OneDrive CSV.
@@ -505,11 +505,11 @@ Use one open preview and your own verified OneDrive account.
 
 1. Open the preview. Completion controls must stay disabled until loading finishes, then show saved values.
 2. Complete one lab. Check synchronized controls/counts; wait for **Saving…** to finish.
-3. Open **OneDrive → My files → Apps → My Bootcamp Lab App**, then open **lab-completion.csv**. Verify the correct lab has `completed: true` and an ISO `updatedAt`. To avoid accidental changes, you can download a fresh copy and inspect it locally.
+3. Open **OneDrive → My files → Apps → My Bootcamp Lab App**, then open **lab-completion.csv**. Verify the correct lab has `completed: true` and an ISO `updatedAt`. Excel for the web shows **TRUE** and **FALSE** in capitals, which is normal. To avoid accidental changes, you can download a fresh copy and inspect it locally. Close the file tab when you're done: a tab you refresh can keep showing old values, so open the file again from OneDrive after each change.
 4. Select **Reload preview**. Confirm the tick and both counts return.
-5. Uncheck the same lab, wait for saving, verify `false` in the CSV, then reload. It must remain unchecked with correct counts.
-6. Change several labs quickly; wait for all saves. Compare screen and CSV with your final choices, not an earlier state.
-7. Close and reopen the preview using the same account; confirm saved values return.
+5. Uncheck the same lab and wait for saving. Open the CSV again from OneDrive and verify `false`, then reload. It must remain unchecked with correct counts.
+6. Change several labs quickly; wait for all saves. Open the CSV again from OneDrive and compare it and the screen with your final choices, not an earlier state.
+7. Close the app and reopen it from **Apps (Preview)** with the same account; confirm saved values return.
 8. Count CSV rows: exactly the scheduled labs, no Lunch or optional-lab rows.
 
 A direct connector call or a surviving tick alone doesn't prove the app-to-file round trip.
