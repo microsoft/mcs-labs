@@ -69,9 +69,9 @@ This lab uses **Agent Builder** for a declarative agent. The **Standard harness*
 
 1. Select **Plugins**. It opens on the **Cowork** tab, so select the **Chat** tab. Select **Add** at the top right, then **New agent**, not **New skill** or **Upload**. On **Build your own specialist agent**, select **Skip**. If **What's new in Agent Builder** appears, select **Get started**. **Configure** opens. Dismiss completion notifications covering the tabs. Work-content defaults are on; you turn them off in Exercise 3 before testing.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="images/agents-skills-new-agent-dark.webp"><img src="images/agents-skills-new-agent.webp" alt="Plugins page with the Chat tab selected and New agent on the right."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/agents-skills-new-agent-dark.webp"><img src="images/agents-skills-new-agent.webp" alt="Plugins page with the Chat tab selected and the Add menu open, showing New agent, New skill and Upload."></picture>
 
-*Current Chat catalogue. Select New agent, then Skip.*
+*On the Chat tab, select Add, then New agent.*
 
 2. Select the pencil beside **New Agent**. Name it **Contoso Operations agent**. Paste this into **Description**, not Preview:
 

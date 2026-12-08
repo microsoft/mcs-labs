@@ -90,10 +90,10 @@ mission_lab:
             title: Start a new Agent Builder agent
             src: /labs/declarative-agent-skill-reuse/images/agents-skills-new-agent.webp
             src_dark: /labs/declarative-agent-skill-reuse/images/agents-skills-new-agent-dark.webp
-            alt: "Plugins page with the Chat tab selected and New agent on the right."
-            width: 3030
-            height: 540
-            caption: "Select New agent on the Chat tab, then Skip."
+            alt: "Plugins page with the Chat tab selected and the Add menu open, showing New agent, New skill and Upload."
+            width: 2020
+            height: 536
+            caption: "On the Chat tab, select Add, then New agent."
         - title: "Name the agent and enter its description"
           instruction: "Select the pencil next to **New Agent**. Name it **Contoso Operations agent**, and paste this into the description field."
           prompt_label: Agent Builder · Description
@@ -413,9 +413,9 @@ This lab uses **Agent Builder** for a declarative agent. The **Standard harness*
 
 1. Select **Plugins**. It opens on the **Cowork** tab, so select the **Chat** tab. Select **Add** at the top right, then **New agent**, not **New skill** or **Upload**. On **Build your own specialist agent**, select **Skip**. If **What's new in Agent Builder** appears, select **Get started**. **Configure** opens. Dismiss completion notifications covering the tabs. Work-content defaults are on; you turn them off in Exercise 3 before testing.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="images/agents-skills-new-agent-dark.webp"><img src="images/agents-skills-new-agent.webp" alt="Plugins page with the Chat tab selected and New agent on the right."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/agents-skills-new-agent-dark.webp"><img src="images/agents-skills-new-agent.webp" alt="Plugins page with the Chat tab selected and the Add menu open, showing New agent, New skill and Upload."></picture>
 
-*Current Chat catalogue. Select New agent, then Skip.*
+*On the Chat tab, select Add, then New agent.*
 
 2. Select the pencil beside **New Agent**. Name it **Contoso Operations agent**. Paste this into **Description**, not Preview:
 

@@ -118,7 +118,7 @@ The report is evidence, not a place to store agent instructions. The skill descr
 1. Open [Microsoft Copilot](https://m365.cloud.microsoft) and sign in with your lab account.
 2. In the left pane, select **Plugins**. It opens on the **Cowork** tab, so select the **Chat** tab. Select **Add** at the top right, and then select **New agent**. Don't choose **New skill** or **Upload** from that menu.
 
-   ![The Plugins page in Microsoft Copilot, with the Chat tab selected and New agent on the right](images/agents-skills-new-agent.png)
+   ![The Plugins page in Microsoft Copilot, with the Chat tab selected and the Add menu open, showing New agent, New skill and Upload](images/agents-skills-new-agent.png)
 
 3. On **Build your own specialist agent**, select **Skip** to go straight to the **Configure** tab. You can also describe the agent in the creation conversation and then review it on **Configure**.
 4. If **What's new in Agent Builder** appears, select **Get started**. The dialog explains that new agents can use your OneDrive and SharePoint files, Outlook, Teams, and the web by default. You turn those off in Step 4.
