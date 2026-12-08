@@ -38,7 +38,7 @@ An operations assistant should not invent another team's stock rules or a carrie
 
 In this lab, the nearest branch cannot release the order without breaching its protected stock floor. The cheapest delivery cannot unload at the site. Connecting both specialists changes the recommendation, rather than producing three variations of the same answer.
 
-**All facts are fictional demonstration data.** There is no database, ERP, live inventory, carrier API, or booking tool. The only external service call is delegation to the A2A agent. Nothing is reserved, booked, sent, or approved.
+**All facts are fictional demonstration data.** There is no database, ERP, live inventory, carrier API, or booking tool. The only external service call is delegation to the A2A agent. Nothing is reserved, booked, sent, or approved. The prompts use a fixed demo delivery date. Keep it as written, even if that date has passed; the demo data doesn't depend on today's date.
 
 ---
 
@@ -140,7 +140,7 @@ Complete each build and quick test before starting the next use case. The traili
 
    ![Zava Operations Assistant on the Build tab, with the instructions editor and components panel showing Skills, Tools, Knowledge, and Connected agents](images/zava-operations-assistant-build.png)
 
-1. Under **Tools**, select **Remove Work IQ → Remove**. Under **Knowledge**, select the **X** beside **Search all websites**. Do not add skill, knowledge source or tool to the coordinator.
+1. Under **Tools**, select **Remove Work IQ → Remove**. Under **Knowledge**, select the **X** beside **Search all websites**, then confirm the **Remove tool?** dialog, even if it shows an empty name. Do not add skill, knowledge source or tool to the coordinator.
 1. Paste these base instructions into **Instructions**.
 
    ```text
@@ -152,7 +152,7 @@ Complete each build and quick test before starting the next use case. The traili
 
    Delegate stock allocation and product weight to the connected Zava Stock & Policy Specialist. It owns the stock/policy Skill; do not duplicate its data. If it is not connected or fails, identify that validation as unavailable.
 
-   When a stock location is eligible, delegate the shipment requirements to LiftLine_Dispatch_Advisor (LiftLine Dispatch Advisor): origin, destination, quantity, unit/product weight, requested date/timezone, deadline, forklift availability, and any explicitly labelled per-request demo quote override. Request loaded weight, handling assumptions, eligible services, exclusions, price, and slot. Do not deliberately include internal stock tables or approval thresholds in the dispatch task. Conversation context may still be shared by the platform.
+   When a stock location is eligible, delegate the shipment requirements to LiftLine_Dispatch_Advisor (LiftLine Dispatch Advisor): origin, destination, quantity, unit/product weight, requested date/timezone, deadline, forklift availability, and any explicitly labelled per-request demo quote override. Request loaded weight, handling assumptions, eligible services, exclusions, price, and slot. Do not deliberately include internal stock tables or approval thresholds in the dispatch task. Conversation context may still be shared by the platform. If LiftLine is not connected or returns no usable quote, identify delivery validation as unavailable; do not suggest a vehicle, service, or unloading method yourself.
 
    In the dispatch task, use the supplied site name as the destination, without appending the customer name. Include quote-override wording only when the user explicitly supplies an override; otherwise omit it. Reuse context_id or task_id only if that exact field was returned; never substitute one for the other.
 
@@ -165,7 +165,7 @@ Complete each build and quick test before starting the next use case. The traili
    Final brief: recommendation, stock calculation, product and loaded weights, service and EUR charge, date/timezone and slot, assumptions, exclusions, approval requirement, and source fixture IDs. End with the human next step and "Nothing has been reserved, booked, or approved."
    ```
 
-1. Select **Save** and wait for provisioning to finish; the first save can return you to **Build**. Then open **Preview**. If navigation shows **Save and continue**, use it rather than discarding your changes.
+1. Select **Save** and wait for provisioning to finish; the first save can return you to **Build**. Check that **Search all websites** is no longer listed under **Knowledge**; if it is, remove it again and select **Save**. If it is still listed, continue and tell the facilitator. Then open **Preview**. If navigation shows **Save and continue**, use it rather than discarding your changes.
 
    ![Coordinator instructions with empty Tools, Knowledge and Connected agents sections](images/coordinator-build.webp)
 
@@ -212,7 +212,7 @@ You have created a coordinator that knows what it needs to find out, rather than
 ### Build and verify Zava Stock & Policy Specialist
 
 1. Return to **Home → Agent** to create a **second, independent agent**, using the **Microsoft Copilot harness** in the same environment. Enter **Zava Stock & Policy Specialist** in **Name your agent**. You own both Studio agents; independence means separate responsibilities and publication, not different Dataverse owners.
-1. Remove **Work IQ** from this agent's **Tools** with **Remove Work IQ → Remove**, if present. Remove **Search all websites** using its **X** under **Knowledge**, if present. Keep the synthetic dataset in its Skill; do not add business-data tools or knowledge sources, or delete underlying connections.
+1. Remove **Work IQ** from this agent's **Tools** with **Remove Work IQ → Remove**, if present. Remove **Search all websites** using its **X** under **Knowledge**, if present, and confirm **Remove tool?**. Keep the synthetic dataset in its Skill; do not add business-data tools or knowledge sources, or delete underlying connections.
 1. On **Build**, add these base instructions:
 
    ```text
@@ -229,7 +229,7 @@ You have created a coordinator that knows what it needs to find out, rather than
 
    *The independent specialist owns the uploaded Skill; its base instructions point to the bundled reference rather than duplicating the data.*
 
-1. Select **Save** and wait for it to finish before opening your specialist's **Preview**. Select **New chat** for a fresh conversation. Use **Save and continue** if prompted during navigation.
+1. Select **Save** and wait for it to finish. Check that **Search all websites** is no longer listed under **Knowledge**; if it is, remove it again and save. Then open your specialist's **Preview** and select **New chat** for a fresh conversation. Use **Save and continue** if prompted during navigation.
 
    **Prompt to send:**
 
@@ -253,7 +253,7 @@ You have created a coordinator that knows what it needs to find out, rather than
 
    *The specialist returns the expected stock calculation and leaves quote-based approval unevaluated.*
 
-1. In **Preview**, expand the response's activity details. Look for **Used skill: zava-stock-policy**. This confirms Skill invocation; a separate reference-file read event might not be exposed. Check the returned fixture ID and calculations too, but do not claim a file-read trace was shown if it was not. If the Skill is not invoked or reports missing data, check its instructions, re-upload the whole ZIP if needed, and retest.
+1. In **Preview**, expand the response's activity details. Look for **Used skill: zava-stock-policy**. This confirms Skill invocation; a separate reference-file read event might not be exposed. Check the returned fixture ID and calculations too, but do not claim a file-read trace was shown if it was not. If the Skill is not invoked or reports missing data, check its instructions, re-upload the whole ZIP if needed, and retest. If it shows **Skill incomplete: zava-stock-policy**, check that the Skill is listed under **Skills**, select **Save** and retest in **New chat**. If it is still incomplete, Skill use is not confirmed: tell the facilitator, and continue only if the numbers and `ZAVA-DEMO-v1` match the expected response above.
 
 ### Publish Zava Stock & Policy Specialist and connect it to Zava Operations Assistant
 
@@ -294,7 +294,7 @@ Nothing has been reserved, booked, or approved.
 
 **Pass:** Zava Operations Assistant delegates to Zava Stock & Policy Specialist and recommends the depot: releasing 60 bags leaves 80, above its floor of 50. It excludes the local branch, which would retain only 30 against its floor of 40, and reports `ZAVA-DEMO-v1`. Delivery and final quote-based approval remain unverified because LiftLine Dispatch Advisor is not connected. Confirm the specialist invocation in the available trace; its appearance in the connection list alone is not enough.
 
-In **Preview**, enable **Debug mode**. Expand the **Used tool** entry for your **Zava Stock & Policy Specialist** and read the delegated task and returned `agent_response`. Compare the depot's remaining 80 bags and the 1,200 kg product weight with the reference above and the coordinator's answer. The result should identify `ZAVA-DEMO-v1` and leave delivery unverified. Debug labels can vary; a listed connection alone does not show that the specialist answered.
+In **Preview**, enable **Debug mode**. Expand the **Used tool** entry for your **Zava Stock & Policy Specialist** and read the delegated task and returned `agent_response`. Compare the depot's remaining 80 bags and the 1,200 kg product weight with the reference above and the coordinator's answer. The result should identify `ZAVA-DEMO-v1` and leave delivery unverified; the coordinator should not suggest a vehicle or unloading method on its own. Debug labels can vary; a listed connection alone does not show that the specialist answered.
 
 ![Expanded Used tool entry identifies Zava Stock and Policy Specialist and shows the delegated stock-check task](images/specialist-trace.webp)
 
@@ -529,7 +529,7 @@ Your coordinator combines the stock decision, delivery quote and Zava approval c
 | Zava specialist absent from the picker | Confirm same environment, published version, availability to connect, ownership/sharing, and intended-user access. |
 | Skill appears but data cannot be read | Re-upload the whole ZIP with `SKILL.md` and its reference. Report unavailable data until it loads. |
 | Main agent invents facts or skips a specialist | Check connection descriptions, base instructions, and trace evidence; restart the test. Do not paste the datasets into the main agent as a workaround. |
-| Agent uses Microsoft 365 or web search | Remove Work IQ from **Tools** using **Remove Work IQ → Remove**; remove Search all websites with its **X** under **Knowledge**. Change only your own new agents, not shared connections. |
+| Agent uses Microsoft 365 or web search | Remove Work IQ from **Tools** using **Remove Work IQ → Remove**; remove **Search all websites** with its **X** under **Knowledge**, confirm **Remove tool?**, save and check that it is no longer listed. Change only your own new agents, not shared connections. |
 | An agent name is rejected | Display names have a 30-character limit. Enter the lab's exact name in **Name your agent**, then **Save**. |
 | Preview or Connected agents opens before the agent is ready | Finish **Save** first and wait for provisioning to return to **Build**. Choose **Save and continue** when prompted rather than discarding changes. |
 | Publishing notes that the agent has no channel | The specialist can publish without a channel or trigger: select **Publish agent**, then **Done**. Do not add one for connected-agent delegation. |
