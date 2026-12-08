@@ -24,7 +24,7 @@ Riverside Construction needs 60 bags of repair mortar before its crew starts at 
 | Zava Stock & Policy Specialist | Independently own stock floors, product weight and approval policy in an uploaded Skill |
 | LiftLine Dispatch Advisor | Independently hosted A2A service with its own dispatch Skill; instructor-prepared |
 
-All facts are fictional. There is no ERP, live inventory, carrier booking tool or transaction.
+All facts are fictional. There is no ERP, live inventory, carrier booking tool or transaction. The prompts use a fixed demo delivery date. Keep it as written, even if that date has passed; the demo data doesn't depend on today's date.
 
 ## 📋 Table of Contents
 
@@ -67,7 +67,7 @@ Create the customer-facing agent without specialist data. **Outcome:** an adviso
 1. Open [Copilot Studio](https://copilotstudio.microsoft.com/) and confirm your assigned environment.
 2. Select **Home → Agent**, described as **Create an agent to take actions and answer questions**. This opens the **Microsoft Copilot harness → Build**. Enter **Zava Operations Assistant** in **Name your agent**. To change a saved name, use **Rename agent** in the header (some versions show **Edit name**) and confirm the edit.
 3. Use the agent names exactly as written; display names have a **30-character limit**. If only the Standard harness is available, stop and ask the facilitator.
-4. Under **Tools**, select **Remove Work IQ → Remove**. Under **Knowledge**, select the **X** beside **Search all websites**. Do not add skill, knowledge source or tool to the coordinator.
+4. Under **Tools**, select **Remove Work IQ → Remove**. Under **Knowledge**, select the **X** beside **Search all websites**, then confirm the **Remove tool?** dialog, even if it shows an empty name. Do not add skill, knowledge source or tool to the coordinator.
 5. Paste the following into **Instructions**, not Preview.
 
 **Input — Coordinator Instructions:**
@@ -81,7 +81,7 @@ Ask for missing product, positive whole-bag quantity, destination, delivery cale
 
 Delegate stock allocation and product weight to the connected Zava Stock & Policy Specialist. It owns the stock/policy Skill; do not duplicate its data. If it is not connected or fails, identify that validation as unavailable.
 
-When a stock location is eligible, delegate the shipment requirements to LiftLine_Dispatch_Advisor (LiftLine Dispatch Advisor): origin, destination, quantity, unit/product weight, requested date/timezone, deadline, forklift availability, and any explicitly labelled per-request demo quote override. Request loaded weight, handling assumptions, eligible services, exclusions, price, and slot. Do not deliberately include internal stock tables or approval thresholds in the dispatch task. Conversation context may still be shared by the platform.
+When a stock location is eligible, delegate the shipment requirements to LiftLine_Dispatch_Advisor (LiftLine Dispatch Advisor): origin, destination, quantity, unit/product weight, requested date/timezone, deadline, forklift availability, and any explicitly labelled per-request demo quote override. Request loaded weight, handling assumptions, eligible services, exclusions, price, and slot. Do not deliberately include internal stock tables or approval thresholds in the dispatch task. Conversation context may still be shared by the platform. If LiftLine is not connected or returns no usable quote, identify delivery validation as unavailable; do not suggest a vehicle, service, or unloading method yourself.
 
 In the dispatch task, use the supplied site name as the destination, without appending the customer name. Include quote-override wording only when the user explicitly supplies an override; otherwise omit it. Reuse context_id or task_id only if that exact field was returned; never substitute one for the other.
 
@@ -94,7 +94,7 @@ Honor stock floors and the single-origin rule even in suggested human next steps
 Final brief: recommendation, stock calculation, product and loaded weights, service and EUR charge, date/timezone and slot, assumptions, exclusions, approval requirement, and source fixture IDs. End with the human next step and "Nothing has been reserved, booked, or approved."
 ```
 
-Select **Save**, wait for provisioning to return to **Build**, then open **Preview**. Choose **Save and continue** if prompted instead of discarding changes.
+Select **Save** and wait for provisioning to return to **Build**. Check that **Search all websites** is no longer listed under **Knowledge**; if it is, remove it again and select **Save**. If it is still listed, continue and tell the facilitator. Then open **Preview**. Choose **Save and continue** if prompted instead of discarding changes.
 
 ### Test without any specialists
 
@@ -143,7 +143,7 @@ You own both Studio agents; independence here means separate responsibilities an
 
 1. Return to **Home → Agent** in the same environment. Create a second **Microsoft Copilot harness** agent.
 2. Enter **Zava Stock & Policy Specialist** in **Name your agent**.
-3. Remove default **Work IQ** under **Tools** using **Remove Work IQ → Remove**, and **Search all websites** under **Knowledge** using its **X**. Leave underlying connections untouched.
+3. Remove default **Work IQ** under **Tools** using **Remove Work IQ → Remove**, and **Search all websites** under **Knowledge** using its **X**, confirming **Remove tool?**. Leave underlying connections untouched.
 4. Paste this block into the specialist's **Build → Instructions**. Keep the stock dataset out of the base instructions.
 
 **Input — Specialist Instructions:**
@@ -157,7 +157,7 @@ Never reserve stock, book, grant approval, or change the synthetic snapshot.
 
 5. Download the [Zava stock and policy Skill ZIP](../mcs-agent-integration/assets/zava-stock-policy.zip) now and keep it zipped.
 6. Select **Build → Add skill** (the **+** beside **Skills**) → **Upload a skill**, then upload the ZIP in the `.md`/`.zip` dialog. Confirm `zava-stock-policy` appears. It contains `SKILL.md` and `references/demo-data.md`; uploading only the Markdown playbook loses the dataset.
-7. Select **Save** and wait before opening **Preview**; use **Save and continue** if prompted.
+7. Select **Save** and wait. **Tools** and **Knowledge** should now be empty; if **Search all websites** is still listed, remove it again and save. Then open **Preview**; use **Save and continue** if prompted.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/specialist-build-dark.webp"><img src="images/specialist-build.webp" alt="Zava Stock and Policy Specialist instructions point to zava-stock-policy, which appears under Skills; Tools and Knowledge are empty."></picture>
 
@@ -181,7 +181,7 @@ Approval: not evaluated because no delivery quote was provided.
 Source: ZAVA-DEMO-v1. Advisory only; no stock has been reserved.
 ```
 
-**Pass:** calculations, eligibility, weight and fixture ID match; no carrier quote is invented. In **Preview**, expand the response's activity details and inspect **Used skill: zava-stock-policy**.
+**Pass:** calculations, eligibility, weight and fixture ID match; no carrier quote is invented. In **Preview**, expand the response's activity details and look for **Used skill: zava-stock-policy**. If it shows **Skill incomplete: zava-stock-policy** instead, check that `zava-stock-policy` is listed under **Skills**, select **Save** and retry in **New chat**. If it is still incomplete, Skill use is not confirmed: tell the facilitator, and continue only if the numbers and `ZAVA-DEMO-v1` match the reference.
 
 ### Publish and connect the specialist
 
@@ -220,7 +220,7 @@ quote-based approval remain unverified. This is not yet a complete plan.
 Nothing has been reserved, booked, or approved.
 ```
 
-In **Preview**, enable **Debug mode**. Expand the **Used tool** entry for your **Zava Stock & Policy Specialist** and read the delegated task and returned `agent_response`. Compare the depot's remaining 80 bags and the 1,200 kg product weight with the reference above and the coordinator's answer. The result should identify `ZAVA-DEMO-v1` and leave delivery unverified. Debug labels can vary; a listed connection alone does not show that the specialist answered.
+In **Preview**, enable **Debug mode**. Expand the **Used tool** entry for your **Zava Stock & Policy Specialist** and read the delegated task and returned `agent_response`. Compare the depot's remaining 80 bags and the 1,200 kg product weight with the reference above and the coordinator's answer. The result should identify `ZAVA-DEMO-v1` and leave delivery unverified; the coordinator should not suggest a vehicle or unloading method on its own. Debug labels can vary; a listed connection alone does not show that the specialist answered.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/specialist-trace-dark.webp"><img src="images/specialist-trace.webp" alt="Expanded Used tool entry for Zava Stock and Policy Specialist shows the delegated stock-check task."></picture>
 
