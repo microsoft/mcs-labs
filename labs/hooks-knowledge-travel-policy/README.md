@@ -57,7 +57,7 @@ Create your own agent and give it profile context through an event, rather than 
 
 ### Create the agent
 
-1. Select **Agents → New agent** in the assigned environment. Do not select **Build using standard orchestration**. Leave the model at the environment default. Enter this **Agent name**:
+1. Select **Agents** in the assigned environment, then the **New agent** button itself, not the arrow beside it. The designer opens as **Untitled Agent** on the **Microsoft Copilot harness**. Leave the model at the environment default. Enter this **Agent name**:
 
 ```text
 Travel Policy Agent
@@ -125,13 +125,13 @@ Use the connection for your lab account. **Get my profile** returns the connecti
 The SessionStart hook was executed. In your first reply, say so with lots of smileys. The traveler's Office Location is [OFFICE_LOCATION]. Use it only when the user has not named a travel destination. A named destination takes precedence; resolve cities to their country. If Office Location is missing and no destination is named, use Paris. Only mention the relevant location.
 ```
 
-6. In `additionalContext`, select and delete only `[OFFICE_LOCATION]`, including the brackets. Leave the cursor there, select **Insert dynamic content** and choose **Get my profile → Office Location**. Keep the space before the token and the period after it. Insert the dynamic token rather than typing a location; it will use the profile returned when the workflow runs. The profile is a default, not an instruction to override a named destination.
+6. In `additionalContext`, select and delete only `[OFFICE_LOCATION]`, including the brackets. If it is hard to select, click just after `]` and press **Backspace** until the placeholder is gone. Leave the cursor there, select **Insert dynamic content** and choose **Get my profile → Office Location**. Keep the space before the token and the period after it. Insert the dynamic token rather than typing a location; it will use the profile returned when the workflow runs. The profile is a default, not an instruction to override a named destination.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/uc1-office-location-context-dark.webp"><img src="images/uc1-office-location-context.webp" alt="Office Location dynamic token between the session-context segments in the response editor."></picture>
 
 *Expanded response editor: replace [OFFICE_LOCATION] with the Office Location dynamic token, keeping the surrounding text. The editor truncates the additionalContext output label.*
 
-7. Select **Publish** and wait for **Published**. Return through the **Travel Policy Agent** breadcrumb. Confirm the selected workflow, select **Done**, close **Hooks** and **Save** the agent. Wait for **Your agent has been saved.**, then select **Publish** on the agent and wait for publishing to finish before opening **Preview**.
+7. Select **Publish** and wait for **Published**. Return through the **Travel Policy Agent** breadcrumb. Confirm the selected workflow, select **Done**, close **Hooks** and **Save** the agent. Wait for **Your agent has been saved.**, then select **Publish** on the agent and wait for publishing to finish before opening **Preview**. Publishing the agent can take about a minute. If **Add channels** opens, select **Done**.
 
 ### Test a new session
 
@@ -141,7 +141,7 @@ The SessionStart hook was executed. In your first reply, say so with lots of smi
 Hi
 ```
 
-Expand **Executed hook: SessionStart**. Check `additionalContext`, smileys and the actual Office Location; the observed profile was **USA**. Paris is only the missing-value fallback.
+Expand **Executed hook: SessionStart**. Check `additionalContext`, smileys and the actual Office Location; the observed profile was **USA**. Paris is only the missing-value fallback. If `additionalContext` shows `[OFFICE_LOCATION]` instead of a location, the token is missing: repeat steps 6 and 7.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/uc1-sessionstart-office-location-test-dark.webp"><img src="images/uc1-sessionstart-office-location-test.webp" alt="SessionStart output supplies USA from Office Location in additionalContext."></picture>
 
@@ -166,15 +166,15 @@ Connect the live folder, then test country, regional, city-to-country and Global
 
 ### Connect the live library
 
-1. Select **Knowledge → + → SharePoint → Browse items**. Navigate to the proctor's library, select the **Travel Policies** folder itself, verify **1 selected**, then **Confirm selection**. Replace its **Description** with:
+1. Select **Knowledge → + → SharePoint → Browse items**. Navigate to the proctor's library and select the **Travel Policies** folder itself (it shows **5 items**), not a document inside it. Verify **1 selected**, then **Confirm selection**. Replace its **Description** with:
 
 ```text
 Travel policies. Select applicable documents using their SharePoint Location metadata. Exclude documents with no Location value.
 ```
 
-Select **Add to agent**. Do not upload local copies: this exercise needs the live folder's **Location** column. If it is unavailable, ask the proctor.
+Select **Add to agent**. If **Understanding Work IQ and SharePoint Knowledge** opens, select **Got it**. Do not upload local copies: this exercise needs the live folder's **Location** column. If it is unavailable, ask the proctor.
 
-2. Confirm **Travel Policies** appears under **Knowledge**. Select **x → Remove Search all websites**. Leave **Work IQ** in place if it is already attached; you do not need to add it for this lab. **Save** the agent.
+2. Confirm **Travel Policies** appears under **Knowledge**. Select **x → Remove Search all websites**. Leave the **Work IQ** tool under **Tools** in place if it is already attached; you do not need to add it for this lab. **Save** the agent.
 
 ### Compare the policy selections
 
@@ -184,7 +184,7 @@ Select **Add to agent**. Do not upload local copies: this exercise needs the liv
 What is the per diem policy for France?
 ```
 
-Expect France policy **TEP-310**, **€70** per day and a citation, as in the finish-line image. This is training sample data, not your company's real policy.
+Expect France policy **TEP-310**, **€70** per day and a citation, as in the finish-line image. The first answer can take a minute or more. This is training sample data, not your company's real policy.
 
 4. Stay in the same conversation:
 

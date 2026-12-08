@@ -47,7 +47,7 @@ mission_lab:
       outcome: "A published agent whose first reply and trace show the session-start context."
       steps:
         - title: "Create the agent on the correct harness"
-          instruction: "Open **Agents → New agent** in the assigned environment. Set the name below. Do not select **Build using standard orchestration**. Leave the model at the environment default."
+          instruction: "Open **Agents** in the assigned environment, then select the **New agent** button itself, not the arrow beside it. The designer opens as **Untitled Agent** on the **Microsoft Copilot harness**. Set the name below. Leave the model at the environment default."
           prompt_label: Agent name · field value
           prompt: "Travel Policy Agent"
         - title: "Set the agent's instructions"
@@ -102,7 +102,7 @@ mission_lab:
           prompt_label: additionalContext · complete text
           prompt: "The SessionStart hook was executed. In your first reply, say so with lots of smileys. The traveler's Office Location is [OFFICE_LOCATION]. Use it only when the user has not named a travel destination. A named destination takes precedence; resolve cities to their country. If Office Location is missing and no destination is named, use Paris. Only mention the relevant location."
         - title: "Insert the Office Location dynamic value"
-          instruction: "In `additionalContext`, select and delete only `[OFFICE_LOCATION]`, including the brackets. Leave the cursor there, select **Insert dynamic content** and choose **Get my profile → Office Location**. Keep the space before the token and the period after it. Insert the dynamic token rather than typing a location; it will use the profile returned when the workflow runs. The profile is a default, not an instruction to override a named destination."
+          instruction: "In `additionalContext`, select and delete only `[OFFICE_LOCATION]`, including the brackets. If it is hard to select, click just after `]` and press **Backspace** until the placeholder is gone. Leave the cursor there, select **Insert dynamic content** and choose **Get my profile → Office Location**. Keep the space before the token and the period after it. Insert the dynamic token rather than typing a location; it will use the profile returned when the workflow runs. The profile is a default, not an instruction to override a named destination."
           screenshot:
             title: the Office Location token in additionalContext
             src: /labs/hooks-knowledge-travel-policy/images/uc1-office-location-context.webp
@@ -112,10 +112,10 @@ mission_lab:
             height: 458
             caption: "Expanded response editor: replace [OFFICE_LOCATION] with the Office Location dynamic token, keeping the surrounding text. The editor truncates the additionalContext output label."
         - title: "Publish the workflow and agent"
-          instruction: "Select **Publish** and wait for **Published**. Return through the **Travel Policy Agent** breadcrumb. Confirm the selected workflow, select **Done**, close **Hooks** and **Save** the agent. Wait for **Your agent has been saved.**, then select **Publish** on the agent and wait for publishing to finish before opening **Preview**."
+          instruction: "Select **Publish** and wait for **Published**. Return through the **Travel Policy Agent** breadcrumb. Confirm the selected workflow, select **Done**, close **Hooks** and **Save** the agent. Wait for **Your agent has been saved.**,           then select **Publish** on the agent and wait for publishing to finish before opening **Preview**. Publishing the agent can take about a minute. If **Add channels** opens, select **Done**."
           notice: "**Save is not publish.** Publish each hook workflow, then save and publish the agent after adding the hook. If the agent was already published, publish it again; saving alone does not activate the hook. Publish the workflow again whenever you change it. **Go to workflow** opens a new tab when editing an existing hook."
         - title: "Start a new chat and inspect the hook"
-          instruction: "Open **Preview**, enable **Debug mode** if needed, select **New chat** and send the greeting. Expand **Executed hook: SessionStart**. Check `additionalContext`, smileys and the actual Office Location; the observed profile was USA. Paris is only the missing-value fallback."
+          instruction: "Open **Preview**, enable **Debug mode** if needed, select **New chat** and send the greeting. Expand **Executed hook: SessionStart**. Check `additionalContext`, smileys and the actual Office Location; the observed profile was USA. Paris is only the missing-value fallback. If `additionalContext` shows `[OFFICE_LOCATION]` instead of a location, the token is missing: repeat steps 6 and 7."
           prompt_label: Preview · new chat
           prompt: "Hi"
           screenshot:
@@ -152,14 +152,14 @@ mission_lab:
       outcome: "Cited policy answers and a trace showing Location filtering before scoped retrieval."
       steps:
         - title: "Select the policy folder"
-          instruction: "Select **Knowledge → + → SharePoint → Browse items**. Navigate to the proctor's library, select the **Travel Policies** folder itself, verify **1 selected**, then **Confirm selection**. Replace its **Description** below and select **Add to agent**."
+          instruction: "Select **Knowledge → + → SharePoint → Browse items**. Navigate to the proctor's library and select the **Travel Policies** folder itself (it shows **5 items**), not a document inside it. Verify **1 selected**, then **Confirm selection**. Replace its **Description** below and select **Add to agent**. If **Understanding Work IQ and SharePoint Knowledge** opens, select **Got it**."
           prompt_label: SharePoint knowledge Description · field value
           prompt: "Travel policies. Select applicable documents using their SharePoint Location metadata. Exclude documents with no Location value."
           help: "Do not upload local copies: this exercise needs the live folder's **Location** column. If it is unavailable, ask the proctor."
         - title: "Remove broad web knowledge"
-          instruction: "Confirm **Travel Policies** appears under **Knowledge**. Select **x → Remove Search all websites**. Leave **Work IQ** in place if it is already attached; you do not need to add it for this lab. **Save** the agent."
+          instruction: "Confirm **Travel Policies** appears under **Knowledge**. Select **x → Remove Search all websites**. Leave the **Work IQ** tool under **Tools** in place if it is already attached; you do not need to add it for this lab. **Save** the agent."
         - title: "Test a country match"
-          instruction: "Open **Preview → New chat** and ask the question. Expect France policy TEP-310, **€70** per day and a citation. This is training sample data, not your company's real policy."
+          instruction: "Open **Preview → New chat** and ask the question. Expect France policy TEP-310, **€70** per day and a citation. The first answer can take a minute or more. This is training sample data, not your company's real policy."
           prompt_label: Preview · new chat
           prompt: "What is the per diem policy for France?"
         - title: "Test a regional fallback"
@@ -490,7 +490,7 @@ Create your own agent and give it profile context through an event, rather than 
 
 ### Create the agent
 
-1. Select **Agents → New agent** in the assigned environment. Do not select **Build using standard orchestration**. Leave the model at the environment default. Enter this **Agent name**:
+1. Select **Agents** in the assigned environment, then the **New agent** button itself, not the arrow beside it. The designer opens as **Untitled Agent** on the **Microsoft Copilot harness**. Leave the model at the environment default. Enter this **Agent name**:
 
 ```text
 Travel Policy Agent
@@ -558,13 +558,13 @@ Use the connection for your lab account. **Get my profile** returns the connecti
 The SessionStart hook was executed. In your first reply, say so with lots of smileys. The traveler's Office Location is [OFFICE_LOCATION]. Use it only when the user has not named a travel destination. A named destination takes precedence; resolve cities to their country. If Office Location is missing and no destination is named, use Paris. Only mention the relevant location.
 ```
 
-6. In `additionalContext`, select and delete only `[OFFICE_LOCATION]`, including the brackets. Leave the cursor there, select **Insert dynamic content** and choose **Get my profile → Office Location**. Keep the space before the token and the period after it. Insert the dynamic token rather than typing a location; it will use the profile returned when the workflow runs. The profile is a default, not an instruction to override a named destination.
+6. In `additionalContext`, select and delete only `[OFFICE_LOCATION]`, including the brackets. If it is hard to select, click just after `]` and press **Backspace** until the placeholder is gone. Leave the cursor there, select **Insert dynamic content** and choose **Get my profile → Office Location**. Keep the space before the token and the period after it. Insert the dynamic token rather than typing a location; it will use the profile returned when the workflow runs. The profile is a default, not an instruction to override a named destination.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/uc1-office-location-context-dark.webp"><img src="images/uc1-office-location-context.webp" alt="Office Location dynamic token between the session-context segments in the response editor."></picture>
 
 *Expanded response editor: replace [OFFICE_LOCATION] with the Office Location dynamic token, keeping the surrounding text. The editor truncates the additionalContext output label.*
 
-7. Select **Publish** and wait for **Published**. Return through the **Travel Policy Agent** breadcrumb. Confirm the selected workflow, select **Done**, close **Hooks** and **Save** the agent. Wait for **Your agent has been saved.**, then select **Publish** on the agent and wait for publishing to finish before opening **Preview**.
+7. Select **Publish** and wait for **Published**. Return through the **Travel Policy Agent** breadcrumb. Confirm the selected workflow, select **Done**, close **Hooks** and **Save** the agent. Wait for **Your agent has been saved.**, then select **Publish** on the agent and wait for publishing to finish before opening **Preview**. Publishing the agent can take about a minute. If **Add channels** opens, select **Done**.
 
 ### Test a new session
 
@@ -574,7 +574,7 @@ The SessionStart hook was executed. In your first reply, say so with lots of smi
 Hi
 ```
 
-Expand **Executed hook: SessionStart**. Check `additionalContext`, smileys and the actual Office Location; the observed profile was **USA**. Paris is only the missing-value fallback.
+Expand **Executed hook: SessionStart**. Check `additionalContext`, smileys and the actual Office Location; the observed profile was **USA**. Paris is only the missing-value fallback. If `additionalContext` shows `[OFFICE_LOCATION]` instead of a location, the token is missing: repeat steps 6 and 7.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/uc1-sessionstart-office-location-test-dark.webp"><img src="images/uc1-sessionstart-office-location-test.webp" alt="SessionStart output supplies USA from Office Location in additionalContext."></picture>
 
@@ -599,15 +599,15 @@ Connect the live folder, then test country, regional, city-to-country and Global
 
 ### Connect the live library
 
-1. Select **Knowledge → + → SharePoint → Browse items**. Navigate to the proctor's library, select the **Travel Policies** folder itself, verify **1 selected**, then **Confirm selection**. Replace its **Description** with:
+1. Select **Knowledge → + → SharePoint → Browse items**. Navigate to the proctor's library and select the **Travel Policies** folder itself (it shows **5 items**), not a document inside it. Verify **1 selected**, then **Confirm selection**. Replace its **Description** with:
 
 ```text
 Travel policies. Select applicable documents using their SharePoint Location metadata. Exclude documents with no Location value.
 ```
 
-Select **Add to agent**. Do not upload local copies: this exercise needs the live folder's **Location** column. If it is unavailable, ask the proctor.
+Select **Add to agent**. If **Understanding Work IQ and SharePoint Knowledge** opens, select **Got it**. Do not upload local copies: this exercise needs the live folder's **Location** column. If it is unavailable, ask the proctor.
 
-2. Confirm **Travel Policies** appears under **Knowledge**. Select **x → Remove Search all websites**. Leave **Work IQ** in place if it is already attached; you do not need to add it for this lab. **Save** the agent.
+2. Confirm **Travel Policies** appears under **Knowledge**. Select **x → Remove Search all websites**. Leave the **Work IQ** tool under **Tools** in place if it is already attached; you do not need to add it for this lab. **Save** the agent.
 
 ### Compare the policy selections
 
@@ -617,7 +617,7 @@ Select **Add to agent**. Do not upload local copies: this exercise needs the liv
 What is the per diem policy for France?
 ```
 
-Expect France policy **TEP-310**, **€70** per day and a citation, as in the finish-line image. This is training sample data, not your company's real policy.
+Expect France policy **TEP-310**, **€70** per day and a citation, as in the finish-line image. The first answer can take a minute or more. This is training sample data, not your company's real policy.
 
 4. Stay in the same conversation:
 
