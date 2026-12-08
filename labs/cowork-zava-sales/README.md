@@ -45,16 +45,16 @@ Arrange Copilot access with Work IQ, the sample Northwind proposal, Cowork credi
 
 **3 minutes · Copilot Chat**
 
-1. Open [Microsoft Copilot](https://copilot.cloud.microsoft/home?auth=2) with your assigned training account.
-2. Select **Chat, not Cowork** in the Home composer. Explore the model picker, then leave **Auto** selected. Quick response favors speed; Think deeper spends longer reasoning.
-3. Keep **Work IQ on**. It uses work context such as files, email, meetings and Teams within your permissions. Finding a proposal does not prove that Chat can retrieve a live CRM deal.
+1. Open [Microsoft Copilot](https://copilot.cloud.microsoft/home?auth=2) with your assigned training account. Close the welcome tour if it appears.
+2. Select **Chat, not Cowork** in the Home composer; the default mode can vary. In the page header at the top, open the model picker, then leave **Auto** selected. Quick response favors speed; Think deeper spends longer reasoning.
+3. Keep **Work IQ on**; its control is also in the page header. It uses work context such as files, email, meetings and Teams within your permissions. Finding a proposal does not prove that Chat can retrieve a live CRM deal.
 4. Send:
 
 ```text
 Can you help me find and summarize the proposal we made to Northwind Trader a few month back? who was the economic buyer again, what was their decision criteria? my boss is asking...
 ```
 
-Open the proposal citation and check the economic buyer and decision criteria against the document. The sample file is **Commercial_Proposal_Northwind_Traders**. A past proposal is not evidence of today's CRM status.
+Open the proposal citation and check the economic buyer and decision criteria against the document. The sample file is **Commercial_proposal_Northwind_Traders**. A past proposal is not evidence of today's CRM status.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/chat-model-picker-dark.webp"><img src="images/chat-model-picker.webp" alt="Copilot Chat model picker"></picture>
 
@@ -74,9 +74,9 @@ Select **New**, then confirm **Chat**, not Cowork. In this **new Copilot Chat se
 Help me prepare for a call about Northstar Teamwear’s $250K Pulse renewal. Where does the deal stand, what needs my attention, and what are the three most important questions to ask on the call?
 ```
 
-Check the deal status, attention points and three call questions against the cited sources. A generic call plan is not a verified CRM brief; distinguish supported facts from gaps in the available sources. Keep this chat for the next step.
+The reply can take several minutes. It may end with a note that some sources could not be verified, for example because a connection needs sign-in; that is a valid result. Check the deal status, attention points and three call questions against the cited sources. A generic call plan is not a verified CRM brief; distinguish supported facts from gaps in the available sources. Keep this chat for the next step.
 
-In the **same Copilot Chat session**, type `@` in the message box and select **Zava Sales Agent (MCS)** from the suggestions to insert an actual @mention. Add the follow-up below after the mention and send it. Do not just type the agent's name as plain text or start a separate conversation:
+In the **same Copilot Chat session**, type `@` in the message box, then type `Zava` to filter the **Agents & Skills** list, then select **Zava Sales Agent (MCS)** to insert an actual @mention. Add the follow-up below after the mention and send it. Do not just type the agent's name as plain text or start a separate conversation:
 
 ```text
 Thanks. By the way, can you help me create a new lead for them? John Doe mentioned a $50000 project in the Denver area. Details to be sent in a couple weeks so everything else is TBD.
@@ -84,7 +84,7 @@ Thanks. By the way, can you help me create a new lead for them? John Doe mention
 
 Review **John Doe**, **Denver**, **$50,000 USD**, and the Northstar context in the agent's proposed details. For missing details, answer **TBD** or supply made-up details for this training exercise. Leave any unverified **Account** link unset. The $50,000 lead is separate from the $250K renewal; do not overwrite the renewal amount.
 
-Confirm the requested action when the agent asks. Answer necessary follow-up questions with **TBD** or made-up details for this training exercise. Continue until **Zava Sales Agent (MCS)** confirms creation, then open the returned record link or find the lead in **Zava Sales Hub**. Check its saved details and check for an existing lead before retrying to avoid duplicates.
+Confirm the requested action when the agent asks. Answer necessary follow-up questions with **TBD** or made-up details for this training exercise. Continue until **Zava Sales Agent (MCS)** confirms creation, then open the returned record link or find the lead in **Zava Sales Hub**. The **Leads** list shows only the name and status, so open the lead to check **Denver** and the **50,000** amount. Check its saved details and check for an existing lead before retrying to avoid duplicates.
 
 If Chat answers rather than the agent, check that you selected **Zava Sales Agent (MCS)** from the `@` suggestions instead of typing its name as plain text. If the agent asks for missing information, answer **TBD** or supply made-up details for this training exercise. Leave any unverified **Account** link unset.
 
@@ -94,7 +94,7 @@ If Chat answers rather than the agent, check that you selected **Zava Sales Agen
 
 **11 minutes · Cowork, Microsoft Dataverse and Zava PowerPoint**
 
-1. Go to **Plugins → Cowork → Microsoft Dataverse**. This is Cowork's connection, separate from the Chat agent.
+1. Go to **Plugins → Cowork → Microsoft Dataverse**. This is Cowork's connection, separate from the Chat agent. A banner may say that agents are now a type of plugin; you can ignore it.
 2. Turn **Enable Microsoft Dataverse** on, then **Connect Microsoft Dataverse**.
 3. Enter `https://zavasalesdemo.crm.dynamics.com/`, select **Connect**, and confirm **Connected**. If already connected, leave it alone.
 
@@ -104,7 +104,7 @@ If Chat answers rather than the agent, check that you selected **Zava Sales Agen
 
    <picture><source media="(prefers-color-scheme: dark)" srcset="images/zava-powerpoint-plugin-dark.webp"><img src="images/zava-powerpoint-plugin.webp" alt="The enabled Zava PowerPoint plugin with its corporate-branding guidance and zava-powerpoint-brand skill"></picture>
 
-5. After both plugin checks, select **New → Cowork** explicitly. Leave **Auto / Medium** selected. Higher effort spends more time and credits. Cowork uses metered Copilot Credits; available models and tools depend on the tenant.
+5. After both plugin checks, select **New → Cowork** explicitly. Leave **Auto** selected, with **Auto adjust effort** on. Higher effort spends more time and credits. Cowork uses metered Copilot Credits; available models and tools depend on the tenant.
 
    <picture><source media="(prefers-color-scheme: dark)" srcset="images/cowork-model-effort-dark.webp"><img src="images/cowork-model-effort.webp" alt="Cowork model and effort settings"></picture>
 
@@ -136,11 +136,13 @@ Send each prompt in order in the same task:
 Let’s make this my weekly pipeline review. Every Monday morning, refresh the three slides for these accounts, highlight what’s changed, and draft any follow-ups I should review.
 ```
 
-If asked for a time zone, confirm the one you intend. If **Create recurring task** appears, review it. Clear **Run once now** unless you want an extra test run; it may be selected by default. Then select **Schedule** before continuing. The later prompt refines this same Monday job rather than creating a duplicate.
+If asked for a time zone, confirm the one you intend. If **Create recurring task** appears, review it; it may default to **Monday 08:00**. Clear **Run once now** unless you want an extra test run; it may be selected by default. Then select **Schedule** before continuing. The later prompt changes this same Monday job to 8:30 rather than creating a duplicate.
 
 ```text
 This is how I want to prepare for my pipeline reviews. Save it as a skill called Weekly Deal Review: the same three accounts, three slides, clear separation between what we know and what we need to ask, and customer follow-up drafts for me to review.
 ```
+
+When the **Save skill** card appears, check that it names **weekly-deal-review**, then select **Save**.
 
 If a **Copy file** approval appears, check that its destination is your Cowork folder's `skills/weekly-deal-review` before approving. In a scheduled task, **Always allow Copy artifact** grants ongoing copy permission to that task; do not approve unexpected destinations or overwrites.
 
@@ -163,13 +165,13 @@ If the skill page says it could not verify `SKILL.md` in OneDrive, reload once, 
 Run Weekly Deal Review every Monday at 8:30 a.m. and email me the slides. Keep the customer emails as drafts for me to review.
 ```
 
-Review the schedule card or **Automations**. Check **Monday, 8:30 a.m., the intended time zone, your own email recipient, and customer emails kept as drafts**. Compare **Next run** with the recurrence; if they disagree, flag it with your facilitator before relying on delivery. For an update, complete **Next → Review permissions → Approve** when offered, with email permission limited to your account. A new schedule uses **Schedule**; some tenants show **Save** or **Activate** instead. Keep only one Monday review schedule.
+Cowork updates the existing job with an **Edit scheduled task** card. Check **Monday, 8:30 a.m., your own email recipient, and customer emails kept as drafts**. Confirm the time zone in Cowork's reply; the **Automations** list does not show it. Compare **Next run** with the recurrence; if they disagree, flag it with your facilitator before relying on delivery. For an update, complete **Next → Review permissions → Approve** when offered, with email permission limited to your account. Approving adds an **Always allowed** permission to email you, listed in the task's **Workspace** panel. A new schedule uses **Schedule**; some tenants show **Save** or **Activate** instead. Keep only one Monday review schedule.
 
-When offered, **Run once now**, **Activate and run now**, or a preview lets you test without waiting for Monday. Leave it off if you only want the scheduled run. Any test email goes only to your training account. Check **Automations → Runs** afterwards; setup is not proof of future execution.
+When offered, **Run once now**, **Activate and run now**, or a preview lets you test without waiting for Monday. Leave it off if you only want the scheduled run. Any test email goes only to your training account. The first scheduled run may pause for your approval, for example to update the deck or use the CRM connection. Check **Automations → Runs** afterwards; setup is not proof of future execution.
 
 **Quick check:** Does saving a skill start a recurrence? **No. The skill is the how; an activated schedule is the when.**
 
-Return to the task and check its cost:
+Return to the task, type the command below and select **Send** to check its cost:
 
 ```text
 /cost
@@ -245,7 +247,7 @@ Find **Weekly Deal Review** under **Plugins → Cowork** and the separate Monday
 
 1. Open **Plugins → Cowork**, search for **Zava Sales**, and install/add it if your facilitator has supplied it. If already installed, leave it enabled. This optional plugin is separate from **Zava Sales Agent (MCS)** and the **Zava PowerPoint plugin** already used.
 2. Review its skills, connections and prerequisites. The workshop plugin requires **Business apps (preview)**, published by **Microsoft Corporation**. Search for **Business apps**, install it if needed, and select **Connect** using your training identity. Verify **Connected** and leave it enabled. The **Microsoft Dataverse** connection from Delegate is separate and does not satisfy this dependency. Use only the supplied training environment and your own connection.
-3. Start **New → Cowork** so the task discovers the plugin. Leave **Auto / Medium** selected.
+3. Start **New → Cowork** so the task discovers the plugin. Leave **Auto** selected, with **Auto adjust effort** on.
 4. Send:
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/zava-sales-plugin-dark.webp"><img src="images/zava-sales-plugin.webp" alt="The enabled Zava Sales plugin and its two skills"></picture>
@@ -276,7 +278,7 @@ Which recurring task in your own work deserves a playbook like this?
 
 Explore more scenarios in the **[Cowork Demo Hub](https://aka.ms/CoworkDemoHub)**.
 
-**Before leaving:** open **Automations** and pause the Monday review and any Friday feedback schedule **you created for this lab**, unless your facilitator asks you to keep them running. This prevents unattended credit usage and training emails. Do not change unrelated automations. Resetting the lab's checkmarks does not pause Cowork.
+**Before leaving:** open **Automations** and pause the Monday review and any Friday feedback schedule **you created for this lab**, unless your facilitator asks you to keep them running. This prevents unattended credit usage and training emails. To revoke the email permission too, select **X** next to its **Always allowed** entry in the task's **Workspace** panel. Do not change unrelated automations. Resetting the lab's checkmarks does not pause Cowork.
 
 ### Product guidance
 
