@@ -181,9 +181,9 @@ These are planning timeboxes for a prepared tenant, not measured execution guara
     > [!TIP]
     > If **Work IQ** is not listed, select **+** next to **Tools**, search for `Work IQ`, select the **MCP** tab to narrow the results, then select **Work IQ**.
 
-    The **Edit tool** dialog opens. Review the **Sources** the agent can use: **SharePoint**, **OneDrive**, **Outlook mail**, **Teams**, **Calendar**, and **People**. Then check **Connection**. **Provided by end user** means there's nothing to set up: each person who chats with the agent uses their own Microsoft 365 account. A green check with the connection name means it's already connected. If you see neither, open the **Connection** list and sign in with the account you are using for this lab.
+    The **Edit tool** dialog opens. Under **Sources**, check that **SharePoint**, **OneDrive**, **Outlook mail**, **Teams**, **Calendar**, and **People** are selected. Leave **Business Apps** unselected. Then check **Connection**. **Provided by end user** means there's nothing to set up: each person who chats with the agent uses their own Microsoft 365 account. A green check with the connection name means it's already connected. If you see neither, open the **Connection** list and sign in with the account you are using for this lab.
 
-    ![The Edit tool dialog for Work IQ showing the connection and the six Microsoft 365 sources](images/uc1-workiq-connection.png)
+    ![The Edit tool dialog for Work IQ with Connection set to Provided by end user and six Microsoft 365 sources selected](images/uc1-workiq-connection.png)
 
     > [!NOTE]
     > Work IQ covers Microsoft 365 operations - mail, calendar, files, chats and more. The connection is created under *your* identity, so the agent acts on the signed-in user's Microsoft 365 data.
