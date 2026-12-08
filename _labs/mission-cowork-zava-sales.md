@@ -55,9 +55,9 @@ mission_lab:
             title: the Chat model picker
             src: /labs/cowork-zava-sales/images/chat-model-picker.webp
             src_dark: /labs/cowork-zava-sales/images/chat-model-picker-dark.webp
-            alt: "Copilot Chat model picker showing Auto, Quick response and Think deeper, with Work IQ enabled."
-            width: 1032
-            height: 1146
+            alt: "Copilot Chat model picker open in the page header, next to Work IQ, with Auto selected above Quick response and Think deeper."
+            width: 680
+            height: 888
             caption: "Leave Auto selected for the proposal exercise. The models offered can vary by tenant."
           notice: "Work IQ connects the answer to work context you are allowed to access, such as files, email, meetings and Teams. It does **not** grant new permissions. Finding a proposal does not prove that Chat can retrieve a live CRM deal."
         - title: "Find the Northwind proposal"
@@ -68,7 +68,7 @@ mission_lab:
             title: a proposal-grounded answer
             src: /labs/cowork-zava-sales/images/proposal-answer.webp
             src_dark: /labs/cowork-zava-sales/images/proposal-answer-dark.webp
-            alt: "Copilot Chat cites Commercial_Proposal_Northwind_Traders and summarizes the proposal, economic buyer and decision criteria."
+            alt: "Copilot Chat cites Commercial_proposal_Northwind_Traders and summarizes the proposal, economic buyer and decision criteria."
             width: 2025
             height: 785
             caption: "Check the cited proposal, not just the fluent summary. A past proposal is not evidence of today's CRM status."
@@ -183,9 +183,9 @@ mission_lab:
             title: model and effort settings
             src: /labs/cowork-zava-sales/images/cowork-model-effort.webp
             src_dark: /labs/cowork-zava-sales/images/cowork-model-effort-dark.webp
-            alt: "Cowork model and generation settings showing Auto and Medium, with the effort control ranging from faster to smarter."
-            width: 2046
-            height: 726
+            alt: "Cowork selected in the Home composer, with its menu showing Model set to Auto and Auto adjust effort turned on."
+            width: 1456
+            height: 360
             caption: "Higher effort spends more time and credits on the task. Leave Auto adjust effort on."
           notice: "Watch Cowork discover and use **Zava PowerPoint** for the branded presentation, query CRM through **Microsoft Dataverse**, and save follow-ups in **Outlook**. Check the visible plugin/skill activity as well as the deck; saying “Zava” on a title slide is not proof of plugin use."
         - title: "Steer before you trust"
