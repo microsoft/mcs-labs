@@ -122,7 +122,7 @@ class WorkshopSeriesTest < Minitest::Test
 
     manifest = File.read(File.join(ROOT, "_includes", "event-nav", "manifest.html"))
     rendered_manifest = Liquid::Template.parse(manifest).render!(context, registers: registers)
-    script_payload = rendered_manifest[/<script\b[^>]*>(.*?)<\/script>/m, 1]
+    script_payload = rendered_manifest[/<script\b[^>]*>(.*?)<\/script>/mi, 1]
     refute_nil script_payload, "Expected event-nav manifest to contain a script payload"
     schedule = JSON.parse(script_payload).find { |event| event["event_id"] == "cowork" }.fetch("schedule")
     assert_equal page["labs"].map { |entry| entry["slug"] }, schedule.map { |row| row["slug"] }
