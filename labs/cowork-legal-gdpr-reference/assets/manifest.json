@@ -1,0 +1,66 @@
+{
+  "program": "Cowork Activation Program",
+  "synthetic": true,
+  "files": [
+    {
+      "file": "Contract_v4_2026-11-03.docx",
+      "bytes": 11582,
+      "sha256": "9e6ce19337e0f48ee069d10759cc2827d27aaf55e58b897430ae03a19a151df5"
+    },
+    {
+      "file": "Contract_v5_2026-11-24.docx",
+      "bytes": 12093,
+      "sha256": "178519a4e4fd2cfc013a8b09427942f963c79b7847c27b3af717b09d9f1c1bc2"
+    },
+    {
+      "file": "Signed_Offer_2026-10-02.docx",
+      "bytes": 10404,
+      "sha256": "d1764d9c5e0ef2f5ba1c16d91e4082a859d7a9b90e287c30c73868e6a6833b6c"
+    },
+    {
+      "file": "Customer_Purchasing_Terms.docx",
+      "bytes": 10298,
+      "sha256": "efc9d436ce38f8c35ca69b93dcbf8eb654a2ccc13e40cb28a230bf6657efe96b"
+    },
+    {
+      "file": "Annex_1_Service_Scope.docx",
+      "bytes": 10266,
+      "sha256": "3b5ca8e691cae9a268ee08a99d082bbdfb40efca95227b9db0ad092291559274"
+    },
+    {
+      "file": "Annex_3_Service_Levels.docx",
+      "bytes": 10313,
+      "sha256": "f16885e3f42d5adcf2f8fe9dbe74cb0dae1797aa57a4a6c35342b57d23c9b270"
+    },
+    {
+      "file": "Annex_5_Pricing.docx",
+      "bytes": 10280,
+      "sha256": "609fb17b0ee9664efca4b2c66b11bcf97ba7bf99b427a14e6b4135a59aefa6c9"
+    },
+    {
+      "file": "Annex_6_Processing_v5.docx",
+      "bytes": 10983,
+      "sha256": "6c22b7e3a5820c71085abbacaab52ac6d5d526921504dd94b7e4932abeed5a98"
+    },
+    {
+      "file": "Internal_Contract_Playbook.docx",
+      "bytes": 11356,
+      "sha256": "fbfa6351fe71aaf3599cea72a983f261df3ee7792b71a0e989960ce5c209ac4a"
+    },
+    {
+      "file": "Initial_Privacy_Review_Context.md",
+      "bytes": 990,
+      "sha256": "d84cb00544b8b0075519e7ab137b55adbab2fa83ca4104bce27bf6f381dad70c"
+    },
+    {
+      "file": "official-source-register.md",
+      "bytes": 831,
+      "sha256": "f1f71df34d7bbb0bd1c26ea9bb970de6569e060bb5f7ff474f9155ce159a614b"
+    },
+    {
+      "file": "PACK-README.txt",
+      "bytes": 297,
+      "sha256": "38c222182f00fb83a4fce6ef8cb47e2929585ddb91bc8dec488d062f2b3b30af"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "program": "Cowork Activation Program",
+  "synthetic": true,
+  "files": [
+    {
+      "file": "Accountant_Directory.xlsx",
+      "bytes": 7843,
+      "sha256": "5398e5e17c2616917871eda4565978013b483f96379e9c79ffa20c494c086562"
+    },
+    {
+      "file": "Finance_Model_Export.xlsx",
+      "bytes": 14743,
+      "sha256": "7843a4c5b33fd0f0e9bb8ccac7648dff8671a1294675222190bdfb59b3664d94"
+    },
+    {
+      "file": "Finance_Context.docx",
+      "bytes": 10571,
+      "sha256": "0f29712b7d8fea7562bf05fb1b9346b179b28607f06deec0de12c6e396b6f638"
+    },
+    {
+      "file": "SAP_Line_Items_1010_622600_2026-10.xlsx",
+      "bytes": 8973,
+      "sha256": "7a8ca84ca45bab0e512d5190d467db2ef61d9250e9d129333233c40c6dfb5b08"
+    },
+    {
+      "file": "Caldova_Budget_vs_Actual_2026-10.xlsx",
+      "bytes": 19872,
+      "sha256": "af3442d053db359e508819cb4f2c52d8f431855fae56768d38524ec8a3eefc49"
+    },
+    {
+      "file": "Arles_Reconciliation_Context.docx",
+      "bytes": 10176,
+      "sha256": "855a357e6f266534c4e8ff0f3d670efda7f8b144ad90de3c8a3283abce106fac"
+    },
+    {
+      "file": "FX_Synthetic_Snapshot_2026-10.xlsx",
+      "bytes": 9219,
+      "sha256": "d88174dc050549a4b9eabc7801caf649d9e48aded25ddb3feddec8334dc61fd8"
+    },
+    {
+      "file": "PACK-README.txt",
+      "bytes": 297,
+      "sha256": "38c222182f00fb83a4fce6ef8cb47e2929585ddb91bc8dec488d062f2b3b30af"
+    }
+  ]
+}

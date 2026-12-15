@@ -1,0 +1,2 @@
+# Procedure: extract obligations and deadlines
+One row per action and responsible party. Include source filename/clause, version, trigger, relative rule, absolute date when supported, amount, counterparty, operational owner, status, Changed by v5, proposed/accepted distinction and uncertainty. Split reciprocal actions. Keep source text beside any computed scenario date. Never invent business-day calendars. Prioritize eight deadlines using impact and proximity, label assumed events. Escalate missing Annex 9 and contradictory periods rather than choosing an answer.

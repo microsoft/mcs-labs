@@ -1,0 +1,71 @@
+{
+  "program": "Cowork Activation Program",
+  "synthetic": true,
+  "files": [
+    {
+      "file": "Contract_v4_2026-11-03.docx",
+      "bytes": 11582,
+      "sha256": "d892855705d8d91cb980ef80c7fdb6486ea652c5b22219655942b5d700f01faa"
+    },
+    {
+      "file": "Contract_v5_2026-11-24.docx",
+      "bytes": 12093,
+      "sha256": "56d0d99eff7294ce1bef311f7f751d6b2fc4734a0f5ee246ded603962d68bd7f"
+    },
+    {
+      "file": "Signed_Offer_2026-10-02.docx",
+      "bytes": 10404,
+      "sha256": "3163d35d52f9fa79f13301311bfe3c182583ce1782ef088fe6228f091f08d134"
+    },
+    {
+      "file": "Customer_Purchasing_Terms.docx",
+      "bytes": 10298,
+      "sha256": "841a8d8372877962f2b1d3a5d5442716e9d81fd6adbabba24db95cd7b9b1faf0"
+    },
+    {
+      "file": "Annex_1_Service_Scope.docx",
+      "bytes": 10266,
+      "sha256": "299d6797e6e6ea713ef65559376c53b20bca3165454dc059e36cd632c397924b"
+    },
+    {
+      "file": "Annex_3_Service_Levels.docx",
+      "bytes": 10313,
+      "sha256": "3c058df461e7842f55b6713a7ef5c42adb409911f50b052479468cd4c00b3f3d"
+    },
+    {
+      "file": "Annex_5_Pricing.docx",
+      "bytes": 10281,
+      "sha256": "a633b2557ac22dc49ef7035176d2a8f14b27b82ea617feb3ea843467c3a84589"
+    },
+    {
+      "file": "Annex_6_Processing_v5.docx",
+      "bytes": 10982,
+      "sha256": "2ba91657f67af7a70cd94b347041c35456963dbe1fd6778df4e327a9427a7ede"
+    },
+    {
+      "file": "Internal_Contract_Playbook.docx",
+      "bytes": 11357,
+      "sha256": "c51eb8c2bf284e3e81ddac0c19ac9c743a846f33024aa4aac42e9079e8c231c5"
+    },
+    {
+      "file": "analyze-related-contracts.md",
+      "bytes": 582,
+      "sha256": "63cbdb94c920a9b74b37a138b2722d68e18f5fcdfba961c943decae55913356e"
+    },
+    {
+      "file": "extract-obligations-and-deadlines.md",
+      "bytes": 570,
+      "sha256": "3c865dd3b52f9aecc849d754300200694946a3bb7e8cf9dc44625b991ded5ff5"
+    },
+    {
+      "file": "explain-legal-concepts.md",
+      "bytes": 379,
+      "sha256": "63eb9cb5fe4b70a5156653ce1094ebefc6c547b29b077d4b11feeeb3e08753f3"
+    },
+    {
+      "file": "PACK-README.txt",
+      "bytes": 297,
+      "sha256": "38c222182f00fb83a4fce6ef8cb47e2929585ddb91bc8dec488d062f2b3b30af"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Mobility prototype
+Use the workbook as source data. Keep raw and accepted tables separate. Ask the learner which conflicting duplicate bridge to use; exclude both while unresolved. Exclude unknown-role, negative-duration and self-loop edges from route calculations. Keep valid unaffected routes available. Role headcounts are not a list of people. Export draft tables locally; do not create an HR database or transmit shadowing requests.

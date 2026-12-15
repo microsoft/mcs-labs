@@ -1,0 +1,81 @@
+{
+  "program": "Cowork Activation Program",
+  "synthetic": true,
+  "files": [
+    {
+      "file": "Contract_v4_2026-11-03.docx",
+      "bytes": 11582,
+      "sha256": "ee8db494dbe2fab523d9345c792c1a6f6ccc4d713f0ee12ae524f5134e7fb9ec"
+    },
+    {
+      "file": "Contract_v5_2026-11-24.docx",
+      "bytes": 12094,
+      "sha256": "2cf9d2ddb21bff92116bff3a9a63545096a0973b2854f95200160a42551590d6"
+    },
+    {
+      "file": "Signed_Offer_2026-10-02.docx",
+      "bytes": 10404,
+      "sha256": "d2a40f4ae645169caf1af716abe8a0727ad22fadf6840e96a54a31fe0ca568c0"
+    },
+    {
+      "file": "Customer_Purchasing_Terms.docx",
+      "bytes": 10297,
+      "sha256": "64ff18406f737ee09cd4ccb47e35066d597ce7adae52af86562df5dd1247a931"
+    },
+    {
+      "file": "Annex_1_Service_Scope.docx",
+      "bytes": 10265,
+      "sha256": "28274b2b0ef068007283307f4bf46feecb6c0de65b8ef4a1fff96f96ef5d74d1"
+    },
+    {
+      "file": "Annex_3_Service_Levels.docx",
+      "bytes": 10312,
+      "sha256": "dddebe418aae800d523ef58cd2eef1a6a35ffd90c623def963306228feceb289"
+    },
+    {
+      "file": "Annex_5_Pricing.docx",
+      "bytes": 10280,
+      "sha256": "48e46b05a84abf8c3ada0f59ced2422c6d6e6e40cc6a5cbf0537b244740b6ace"
+    },
+    {
+      "file": "Annex_6_Processing_v5.docx",
+      "bytes": 10982,
+      "sha256": "58a2b6dff24197089ad8026d8f5c49e94b14db45bc6a8d9f30cd042960b644c0"
+    },
+    {
+      "file": "Internal_Contract_Playbook.docx",
+      "bytes": 11356,
+      "sha256": "fba544a1ff07956a7d257549029500e4edace71c4df42475a4d69049c66a933a"
+    },
+    {
+      "file": "analyze-related-contracts.md",
+      "bytes": 582,
+      "sha256": "63cbdb94c920a9b74b37a138b2722d68e18f5fcdfba961c943decae55913356e"
+    },
+    {
+      "file": "extract-obligations-and-deadlines.md",
+      "bytes": 570,
+      "sha256": "3c865dd3b52f9aecc849d754300200694946a3bb7e8cf9dc44625b991ded5ff5"
+    },
+    {
+      "file": "explain-legal-concepts.md",
+      "bytes": 379,
+      "sha256": "63eb9cb5fe4b70a5156653ce1094ebefc6c547b29b077d4b11feeeb3e08753f3"
+    },
+    {
+      "file": "Initial_Review_Context.md",
+      "bytes": 706,
+      "sha256": "110c36e55951da3d7150f33c41308176aa7fde3b4fe02c9379efdf0bfa617750"
+    },
+    {
+      "file": "improve-legal-prompt.md",
+      "bytes": 470,
+      "sha256": "fbd5ebe3314f33df659338fcc55374096ac5cc3563d42489ed6f25e3d82d4873"
+    },
+    {
+      "file": "PACK-README.txt",
+      "bytes": 297,
+      "sha256": "38c222182f00fb83a4fce6ef8cb47e2929585ddb91bc8dec488d062f2b3b30af"
+    }
+  ]
+}

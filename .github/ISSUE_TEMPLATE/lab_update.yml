@@ -28,6 +28,24 @@ body:
         - core-concepts-agent-knowledge-tools
         - core-concepts-analytics-evaluations
         - core-concepts-variables-agents-channels
+        - cowork-finance-bank-reconciliations
+        - cowork-finance-close-briefing
+        - cowork-finance-currency-effects
+        - cowork-finance-reconciliation-dashboard
+        - cowork-finance-variance-context
+        - cowork-hr-career-paths
+        - cowork-hr-review-course
+        - cowork-legal-answer-base
+        - cowork-legal-contract-handoff
+        - cowork-legal-gdpr-reference
+        - cowork-legal-review-actions
+        - cowork-platform-marketing-event
+        - cowork-platform-sales-week
+        - cowork-platform-supplier-orders
+        - cowork-sales-committee-followup
+        - cowork-sales-credit-check
+        - cowork-sales-pipeline-review
+        - cowork-sales-weekly-routine
         - customer-assist-agent
         - data-fabric-agent
         - dataverse-mcp-connector

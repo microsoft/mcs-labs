@@ -2,6 +2,9 @@
 layout: single
 ---
 
+{% if page.workshop_format == "series" and page.collection == "workshops" %}
+  {{ content }}
+{% else %}
 <style>
 .page__title, .page__meta { display: none; }
 .ws-hero {
@@ -524,3 +527,4 @@ layout: single
   {%- endif -%}
 {%- endfor -%}
 </ol>
+{% endif %}

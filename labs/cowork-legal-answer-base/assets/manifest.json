@@ -1,0 +1,21 @@
+{
+  "program": "Cowork Activation Program",
+  "synthetic": true,
+  "files": [
+    {
+      "file": "Legal_Approved_Answers.xlsx",
+      "bytes": 10837,
+      "sha256": "823a4d2434b6f2276e908d26111d0ab175949d57e25abe153e7a43c315682fe3"
+    },
+    {
+      "file": "dashboard-style.md",
+      "bytes": 625,
+      "sha256": "8678ead2afb0ac294cbcca5d2182dd5ddc51592bbf25eeb109c4ff7a41369272"
+    },
+    {
+      "file": "PACK-README.txt",
+      "bytes": 297,
+      "sha256": "38c222182f00fb83a4fce6ef8cb47e2929585ddb91bc8dec488d062f2b3b30af"
+    }
+  ]
+}

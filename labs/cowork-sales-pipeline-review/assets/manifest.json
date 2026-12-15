@@ -1,0 +1,61 @@
+{
+  "program": "Cowork Activation Program",
+  "synthetic": true,
+  "files": [
+    {
+      "file": "CRM_Opportunities.xlsx",
+      "bytes": 14186,
+      "sha256": "496533e9a2c0220ad98eacf2a99675d393a6faea98e5bfda4095366647c8b00a"
+    },
+    {
+      "file": "Credit_Snapshot.xlsx",
+      "bytes": 8859,
+      "sha256": "2002dba49748f2ed490fbd2c56ad3850a018ea89366f4cad3d63ba5b803f11cf"
+    },
+    {
+      "file": "Pipeline_Review_Procedure.md",
+      "bytes": 1138,
+      "sha256": "f461a726d07fd7cd2e5e15b8f67af02383da68af9ca0986145ba79d8e576da14"
+    },
+    {
+      "file": "Credit_Policy.md",
+      "bytes": 815,
+      "sha256": "726b383b74c7b8a249822c097c7d069b176fecc53ef950fe793dcd290c18550f"
+    },
+    {
+      "file": "Business_Reviews/BR_MS-001.docx",
+      "bytes": 10069,
+      "sha256": "fceec436595ae8edf3b6de652a12c1a3d87430f1f99b7df7c921271a54b21ee3"
+    },
+    {
+      "file": "Business_Reviews/BR_MS-002.docx",
+      "bytes": 10069,
+      "sha256": "220b379251ae5b844c18c180f70a944a10cb3c46af0160dccdf30bf543d8a6bc"
+    },
+    {
+      "file": "Business_Reviews/BR_MS-003.docx",
+      "bytes": 10061,
+      "sha256": "eec62f0bb72d33749527e0975e0b578d64dae976d16d6feb5e792a62a79fa059"
+    },
+    {
+      "file": "Business_Reviews/BR_MS-004.docx",
+      "bytes": 10033,
+      "sha256": "cba84ec99800caf5a5c066b4fd45f1c1d980e0c658b53536e2dac022d99a9add"
+    },
+    {
+      "file": "Business_Reviews/BR_MS-005.docx",
+      "bytes": 10022,
+      "sha256": "e2945d6deedd37335c52945b0207b50b5f6bc1362397d45f79ea62efe4b38ad9"
+    },
+    {
+      "file": "Business_Reviews/BR_MS-006.docx",
+      "bytes": 10053,
+      "sha256": "d3473f542312218e5ecd998a1813fd12d0c7aef0bb81334e9e17ef7d784c918e"
+    },
+    {
+      "file": "PACK-README.txt",
+      "bytes": 297,
+      "sha256": "38c222182f00fb83a4fce6ef8cb47e2929585ddb91bc8dec488d062f2b3b30af"
+    }
+  ]
+}

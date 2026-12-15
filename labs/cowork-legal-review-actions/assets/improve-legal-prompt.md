@@ -1,0 +1,2 @@
+# Procedure: improve a legal prompt
+Keep the original business aim and matter context. Propose a copyable, bounded execution prompt identifying source files and version authority, evidence format, responsible party, output artifact, uncertainties, human decisions and no-send/no-edit limits. Explain the important changes briefly. Do not execute the proposed prompt until the learner expressly directs you to do so. Do not pretend this procedure is an installed plugin.

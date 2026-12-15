@@ -123,7 +123,7 @@ classes: wide
 }
 </style>
 
-{% assign all_modules = site.modules | sort: "order" %}
+{% assign all_modules = site.modules | where_exp: "mod", "mod.unlisted != true" | sort: "order" %}
 {% assign modules_with_labs = all_modules | where_exp: "m", "m.lab" | size %}
 
 <ul class="mod-index-stats">
