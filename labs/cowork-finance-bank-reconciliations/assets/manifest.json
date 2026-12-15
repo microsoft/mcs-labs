@@ -1,0 +1,146 @@
+{
+  "program": "Cowork Activation Program",
+  "synthetic": true,
+  "files": [
+    {
+      "file": "Accountant_Directory.xlsx",
+      "bytes": 7843,
+      "sha256": "5398e5e17c2616917871eda4565978013b483f96379e9c79ffa20c494c086562"
+    },
+    {
+      "file": "Finance_Model_Export.xlsx",
+      "bytes": 14743,
+      "sha256": "7843a4c5b33fd0f0e9bb8ccac7648dff8671a1294675222190bdfb59b3664d94"
+    },
+    {
+      "file": "Finance_Context.docx",
+      "bytes": 10571,
+      "sha256": "0f29712b7d8fea7562bf05fb1b9346b179b28607f06deec0de12c6e396b6f638"
+    },
+    {
+      "file": "SAP_Line_Items_1010_622600_2026-10.xlsx",
+      "bytes": 8973,
+      "sha256": "7a8ca84ca45bab0e512d5190d467db2ef61d9250e9d129333233c40c6dfb5b08"
+    },
+    {
+      "file": "PB/1010/2026/10/1010_RAPPRO.xlsx",
+      "bytes": 8808,
+      "sha256": "3961c000d6ef8d0236a07a33ecfa310ff29bd763f55ff0d2d0538fb37fd1a5d3"
+    },
+    {
+      "file": "PB/1010/2026/10/1010_DIAG.xlsx",
+      "bytes": 8811,
+      "sha256": "24b268cc715afd4efffb31f03cb1285ba6534331f4ad5e86d39f053753ddf715"
+    },
+    {
+      "file": "PB/1010/2026/10/1010_STATEMENT.xlsx",
+      "bytes": 8712,
+      "sha256": "c98dcecf59f85b1e7e69b98bc2e82bd812206409e524cbc0d17f40b75ee8cd35"
+    },
+    {
+      "file": "PB/1010/2026/10/1010_GL_Trial_Balance.xlsx",
+      "bytes": 9410,
+      "sha256": "f8cc363566307dbcd792a1030227c9f0ec25817ba5a4b58229a0396f9a17e4fd"
+    },
+    {
+      "file": "PB/1010/2026/09/Prior_Month_Decoy.xlsx",
+      "bytes": 7795,
+      "sha256": "857b588d108d41464f0263440c677b9985c43174f5a2a6899bd4182d0e6fbd76"
+    },
+    {
+      "file": "PB/1020/2026/10/1020_RAPPRO.xlsx",
+      "bytes": 8811,
+      "sha256": "9506f2c3ce1c4935f2e7fe7030a487b914b0c5f8bdf61cd4c1bdf087e8db171d"
+    },
+    {
+      "file": "PB/1020/2026/10/1020_DIAG.xlsx",
+      "bytes": 8811,
+      "sha256": "47a6e3e42c77a3681bf56b6439366660e8fa2c3c0dcb528b4c9a542c7c529e25"
+    },
+    {
+      "file": "PB/1020/2026/10/1020_STATEMENT.xlsx",
+      "bytes": 8766,
+      "sha256": "ec2a5540dd6117f6449bb7af026b6032db712a449fe4ad7108b2e799a1f34def"
+    },
+    {
+      "file": "PB/1020/2026/10/1020_GL_Trial_Balance.xlsx",
+      "bytes": 9410,
+      "sha256": "6b8f8f6f1df4bfdb3d993d3cd5170b4f7033e04b37bba1a81fa6c1263bad1f43"
+    },
+    {
+      "file": "PB/1020/2026/09/Prior_Month_Decoy.xlsx",
+      "bytes": 7790,
+      "sha256": "9e5d542503f6898900ef3a1ac9fbe3e2c8a135b828188590ead30cf488bd0006"
+    },
+    {
+      "file": "PB/1030/2026/10/1030_RAPPRO.xlsx",
+      "bytes": 8802,
+      "sha256": "1262b3e32685cf4d276ac87029a503f294ef3554f4adc2ad5ec27ee3dbc9a344"
+    },
+    {
+      "file": "PB/1030/2026/10/1030_DIAG.xlsx",
+      "bytes": 8808,
+      "sha256": "88b5f3615001a586ce44cbac7f1ce93c195715bb775a0bb6dc70055e821cd34b"
+    },
+    {
+      "file": "PB/1030/2026/10/1030_STATEMENT.xlsx",
+      "bytes": 8706,
+      "sha256": "e0b342209baf72305d8c295a2b50de0d5ab278e2ff608b72a74bb396f1465423"
+    },
+    {
+      "file": "PB/1030/2026/10/1030_GL_Trial_Balance.xlsx",
+      "bytes": 9409,
+      "sha256": "6a7ed05c7d058aad2c35c110ce73046b0dbeb2842341fddeb52c7493476f5326"
+    },
+    {
+      "file": "PB/1030/2026/09/Prior_Month_Decoy.xlsx",
+      "bytes": 7789,
+      "sha256": "6c46cc28b0af4996c4a0a891bf92f81317cceb4d4217dd813dd3631fafc69bed"
+    },
+    {
+      "file": "PB/1040/2026/10/1040_RAPPRO.xlsx",
+      "bytes": 8815,
+      "sha256": "0a0673967741370b3b9089fed6e950cac95f515f3f3677aef3c356b3988672df"
+    },
+    {
+      "file": "PB/1040/2026/10/1040_DIAG.xlsx",
+      "bytes": 8818,
+      "sha256": "fc6bc73e4426c8d424788550dd0cb49ecd796964b80383fe8c128625c086b316"
+    },
+    {
+      "file": "PB/1040/2026/10/1040_STATEMENT.xlsx",
+      "bytes": 8712,
+      "sha256": "7495340354030e90805229e66e371d1c3016733d321a961e1c65a6ea06a5279b"
+    },
+    {
+      "file": "PB/1040/2026/10/1040_GL_Trial_Balance.xlsx",
+      "bytes": 9413,
+      "sha256": "87579bb14a7a8b9655e426ef0c7d43755d980e0d165d93b71611adcdd8c68092"
+    },
+    {
+      "file": "PB/1040/2026/09/Prior_Month_Decoy.xlsx",
+      "bytes": 7793,
+      "sha256": "d8cd41cfcb2e8baa9437c920cdf355dc92342e1469fd99456b3e2c30cc02a0cf"
+    },
+    {
+      "file": "Bank_Control_Convention.docx",
+      "bytes": 10346,
+      "sha256": "7b26e1b9443a7a12f9d802b898269bc230201bd66d6fa749526550fa9de574be"
+    },
+    {
+      "file": "Caldova_Budget_vs_Actual_2026-10.xlsx",
+      "bytes": 16790,
+      "sha256": "e420167cd328f265d9fd011a9a8bf620d36736e238c8742bd9d075e307303862"
+    },
+    {
+      "file": "Arles_Reconciliation_Context.docx",
+      "bytes": 10176,
+      "sha256": "855a357e6f266534c4e8ff0f3d670efda7f8b144ad90de3c8a3283abce106fac"
+    },
+    {
+      "file": "PACK-README.txt",
+      "bytes": 297,
+      "sha256": "38c222182f00fb83a4fce6ef8cb47e2929585ddb91bc8dec488d062f2b3b30af"
+    }
+  ]
+}

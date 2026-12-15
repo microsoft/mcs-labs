@@ -199,7 +199,7 @@ header:
 {% assign levels = all_labs | map: "difficulty" | uniq %}
 {% assign all_events = site.events | where_exp: "event", "event.unlisted != true" | sort: "order" %}
 {% assign all_workshops = site.workshops | where_exp: "ws", "ws.unlisted != true" | sort: "order" %}
-{% assign all_modules = site.modules | sort: "order" %}
+{% assign all_modules = site.modules | where_exp: "mod", "mod.unlisted != true" | sort: "order" %}
 
 <div class="home-hero">
   <h2>Hands-on labs for building AI agents</h2>

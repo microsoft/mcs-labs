@@ -1,0 +1,21 @@
+{
+  "program": "Cowork Activation Program",
+  "synthetic": true,
+  "files": [
+    {
+      "file": "Career_Mobility_Caldova.xlsx",
+      "bytes": 19430,
+      "sha256": "230b6fc40e0368d5e12353ac38a759ea6e49358880ffba4ec9573f03fd70d305"
+    },
+    {
+      "file": "mobility-prototype-brief.md",
+      "bytes": 440,
+      "sha256": "44e78ab3dbd8d61a6666fd85f16311dcdb0012cb75a64032a685afdad7850a6a"
+    },
+    {
+      "file": "PACK-README.txt",
+      "bytes": 297,
+      "sha256": "38c222182f00fb83a4fce6ef8cb47e2929585ddb91bc8dec488d062f2b3b30af"
+    }
+  ]
+}

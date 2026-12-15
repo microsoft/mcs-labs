@@ -1,0 +1,21 @@
+{
+  "program": "Cowork Activation Program",
+  "synthetic": true,
+  "files": [
+    {
+      "file": "Annual_Review_Guide_2027.docx",
+      "bytes": 17435,
+      "sha256": "9aa8948dc3fe03301603b7f6725e08959abca0886c2f1c9899c7db23a437d225"
+    },
+    {
+      "file": "course-build-brief.md",
+      "bytes": 366,
+      "sha256": "5eb05dec768c86719e63d4e497f7bb999ce487f843217a08812231c70213a1bc"
+    },
+    {
+      "file": "PACK-README.txt",
+      "bytes": 297,
+      "sha256": "38c222182f00fb83a4fce6ef8cb47e2929585ddb91bc8dec488d062f2b3b30af"
+    }
+  ]
+}

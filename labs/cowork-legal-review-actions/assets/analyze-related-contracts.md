@@ -1,0 +1,2 @@
+# Procedure: analyze related contracts
+Inventory files, version/date, assumed signature status, referenced-but-missing documents and incorporation. Compare 2.2, 2.3, 30.1 and 30.5 against the signed offer and purchasing terms. Do not turn the internal playbook into a contract. Treat tracked insertions as proposals; compare full v4/v5 text for untracked changes. Cite filename and clause for every finding. Separate observed wording, interpretation, counsel decision and missing evidence. Output a draft related-contracts report; do not accept revisions or communicate externally.

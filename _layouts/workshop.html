@@ -2,6 +2,9 @@
 layout: event
 ---
 
+{% if page.workshop_format == "series" %}
+  {{ content }}
+{% else %}
 <section id="feedback" style="margin-top: 3em; padding-top: 2em; border-top: 1px solid var(--color-border-subtle);">
   <h2 style="font-size: 1.1em; font-weight: 700; color: var(--color-fg-strong); margin: 0 0 0.5em;">Feedback</h2>
   <p style="font-size: 0.85em; color: var(--color-fg-muted); margin: 0 0 1.2em;">Found an issue or have a suggestion? Leave a comment below (requires GitHub sign-in).</p>
@@ -16,3 +19,4 @@ layout: event
   </script>
   {% endif %}
 </section>
+{% endif %}

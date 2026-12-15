@@ -2,3 +2,10 @@
 
 # Preserve the downloadable skill's text bytes across checkouts.
 labs/instructions-skills-authoring/assets/rfp-response/** text=auto eol=lf
+
+# Preserve fictional input bytes covered by the pack manifests and ZIPs.
+labs/cowork-finance-*/assets/** -text
+labs/cowork-hr-*/assets/** -text
+labs/cowork-legal-*/assets/** -text
+labs/cowork-platform-*/assets/** -text
+labs/cowork-sales-*/assets/** -text

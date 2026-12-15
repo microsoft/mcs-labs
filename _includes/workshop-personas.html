@@ -1,0 +1,53 @@
+<div class="series-catalogue">
+  <div class="series-overview">
+    <span>{{ page.personas.size }} personas</span>
+    <span>{{ page.labs.size }} hands-on labs</span>
+    <span>Fictional files included</span>
+  </div>
+
+  <nav class="series-persona-nav" id="persona-navigation" aria-label="Choose a persona">
+    {% for persona in page.personas %}
+      {% assign persona_labs = page.labs | where: "persona", persona.id %}
+      <a class="series-persona-link" href="#persona-{{ persona.id | escape }}" data-scroll-ignore>
+        {% include workshop-persona-icon.html icon=persona.icon %}
+        <span>{{ persona.label | escape }}</span>
+        <span class="series-persona-count">{{ persona_labs.size }}<span class="visually-hidden"> labs</span></span>
+      </a>
+    {% endfor %}
+  </nav>
+
+  {% for persona in page.personas %}
+    {% assign persona_labs = page.labs | where: "persona", persona.id %}
+    <section class="series-section" id="persona-{{ persona.id | escape }}" aria-labelledby="persona-{{ persona.id | escape }}-heading">
+      <header class="series-section-header">
+        <span class="series-section-icon">{% include workshop-persona-icon.html icon=persona.icon %}</span>
+        <div>
+          <h2 id="persona-{{ persona.id | escape }}-heading">{{ persona.title | escape }}</h2>
+          <p>{{ persona.description | escape }}</p>
+        </div>
+        <span class="series-section-count">{{ persona_labs.size }} labs</span>
+      </header>
+      <ol class="series-labs">
+        {% for entry in persona_labs %}
+          {% assign lab = site.labs | where: "slug", entry.slug | first %}
+          <li>
+            <a class="series-lab-card" href="{{ lab.url | relative_url }}?event={{ page.event_id | url_encode }}" aria-labelledby="card-{{ entry.slug | escape }}">
+              <span class="series-card-meta">
+                <span>Lab {% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+                <span>{{ lab.duration }} min</span>
+              </span>
+              <!-- IDs belong on the label, not the heading: the theme adds permalink links to headings with IDs. -->
+              <h3><span id="card-{{ entry.slug | escape }}">{{ lab.title | escape }}</span></h3>
+              <p>{{ lab.description | strip_html | escape }}</p>
+              <span class="series-card-footer">
+                <span class="series-card-level">Level {{ lab.difficulty }}</span>
+                <span class="series-card-action">Open lab <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+              </span>
+            </a>
+          </li>
+        {% endfor %}
+      </ol>
+      <a class="series-back-link" href="#persona-navigation" data-scroll-ignore>Back to personas <span aria-hidden="true">&uarr;</span></a>
+    </section>
+  {% endfor %}
+</div>

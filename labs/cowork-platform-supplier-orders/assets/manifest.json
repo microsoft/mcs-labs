@@ -1,0 +1,36 @@
+{
+  "program": "Cowork Activation Program",
+  "synthetic": true,
+  "files": [
+    {
+      "file": "Open_Purchase_Orders.xlsx",
+      "bytes": 8353,
+      "sha256": "01c61ffed426b994c96bc0d3032235617b0b8cbfcba0c3fc964329b1190c8b8e"
+    },
+    {
+      "file": "Supplier_Contracts.docx",
+      "bytes": 10347,
+      "sha256": "76908a2d5ab3b49e7a5c09d3a1bb7a9d75276fc97e58ef8b3afbe7c63d7d44f8"
+    },
+    {
+      "file": "FIN-07_Recharging.docx",
+      "bytes": 10385,
+      "sha256": "db3fab251da3bf4f5173ee24bf38d990ed75ada9b5d7d8ee56bed0032f3ac828"
+    },
+    {
+      "file": "Acceptance_Register.xlsx",
+      "bytes": 7807,
+      "sha256": "e46c23a4057fdb0d7e18868181caefc98ef930466995c2f213585ca824181080"
+    },
+    {
+      "file": "Recharge_Draft_Template.xlsx",
+      "bytes": 7668,
+      "sha256": "3570699c1e66b95d7f602a41a2a97afb5eee866fdf68996db253a5fc7db9db45"
+    },
+    {
+      "file": "PACK-README.txt",
+      "bytes": 297,
+      "sha256": "38c222182f00fb83a4fce6ef8cb47e2929585ddb91bc8dec488d062f2b3b30af"
+    }
+  ]
+}

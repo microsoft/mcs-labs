@@ -79,6 +79,18 @@ Mark both an unlisted preview lab and its separate preview event with `unlisted:
 
 Use the same three settings for an unlisted workshop; both internal and external workshops are excluded from the homepage and Workshops index.
 
+Unlisted parent modules are also omitted from the Modules catalogue and homepage
+module counts; the module URL remains usable from an explicit lab or workshop link.
+
+For a workshop **series landing page**, set `workshop_format: series` in
+`_workshops/<slug>.md` and write the curriculum in its Markdown body. This opt-in
+format renders the body instead of an agenda, empty lab counts, or delivery
+timings; ordinary workshop pages keep their existing agenda layout. Keep the
+normal workshop layout default rather than setting `layout:`: the content feed
+strips that key. `_workshops/cowork.md` combines a short program summary
+with unlisted, file-based persona demos, not a scheduled delivery. `npm test` includes the layout
+regressions in `scripts/workshop_series_test.rb`.
+
 For an older event or workshop that should remain discoverable, use `deprecated: true` and `superseded_by: <replacement-event-id>` instead of `unlisted`. The homepage and collection index show a Deprecated badge. The header links to the successor in the same collection without redirecting or replacing the original agenda. Set `deprecated_label: "ARCHIVED"` to use the archive badge, as on the classic Architecture Bootcamp and `ghcp-in-a-day`. Remove `search: false` and `sitemap: false` too when restoring normal discovery.
 
 Retirement badges share red semantic theme tokens across event headers and listings. A display-name change need not change an event ID, agenda filename, or URL: Copilot & Agents Bootcamp keeps `architecture-bootcamp`, while the archived Architecture Bootcamp keeps `bootcamp-latest`.

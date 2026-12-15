@@ -1,0 +1,36 @@
+{
+  "program": "Cowork Activation Program",
+  "synthetic": true,
+  "files": [
+    {
+      "file": "FABRIKA_2025_Raw.xlsx",
+      "bytes": 9116,
+      "sha256": "033eee5947a8eaecf184767fb30cab8185d971c74b69f94ff94ea768fe1f0527"
+    },
+    {
+      "file": "FABRIKA_2025_Lessons.docx",
+      "bytes": 9973,
+      "sha256": "0842092dbb1d6b87818d4fbf2ec64848a01d46d7db7cc3c458d44cc8f16f1e2c"
+    },
+    {
+      "file": "FABRIKA_2027_Brief.docx",
+      "bytes": 10397,
+      "sha256": "1bb65951c69a1393a9269c8ffc868c5840917e668c0cf139bdf082f2fe62ecbe"
+    },
+    {
+      "file": "Board_Export/Stand_Options.md",
+      "bytes": 432,
+      "sha256": "cc5e1f2e0226bb6d4f0e6631ab83eef57aa59d4616944ecec43a3612e2737871"
+    },
+    {
+      "file": "Board_Export/Hall_and_Stand.svg",
+      "bytes": 1005,
+      "sha256": "44052a6d37d8065f166cf1ec5a4f41821964a09bb325ff170884bba1313fc146"
+    },
+    {
+      "file": "PACK-README.txt",
+      "bytes": 297,
+      "sha256": "38c222182f00fb83a4fce6ef8cb47e2929585ddb91bc8dec488d062f2b3b30af"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "program": "Cowork Activation Program",
+  "synthetic": true,
+  "files": [
+    {
+      "file": "Accountant_Directory.xlsx",
+      "bytes": 7843,
+      "sha256": "5398e5e17c2616917871eda4565978013b483f96379e9c79ffa20c494c086562"
+    },
+    {
+      "file": "Finance_Model_Export.xlsx",
+      "bytes": 14743,
+      "sha256": "7843a4c5b33fd0f0e9bb8ccac7648dff8671a1294675222190bdfb59b3664d94"
+    },
+    {
+      "file": "Finance_Context.docx",
+      "bytes": 10571,
+      "sha256": "0f29712b7d8fea7562bf05fb1b9346b179b28607f06deec0de12c6e396b6f638"
+    },
+    {
+      "file": "SAP_Line_Items_1010_622600_2026-10.xlsx",
+      "bytes": 8973,
+      "sha256": "7a8ca84ca45bab0e512d5190d467db2ef61d9250e9d129333233c40c6dfb5b08"
+    },
+    {
+      "file": "Caldova_Budget_vs_Actual_2026-10.xlsx",
+      "bytes": 14250,
+      "sha256": "bef591a3170d439804498ab174f0a6a57978358472e7d5831307097b6d5be765"
+    },
+    {
+      "file": "PACK-README.txt",
+      "bytes": 297,
+      "sha256": "38c222182f00fb83a4fce6ef8cb47e2929585ddb91bc8dec488d062f2b3b30af"
+    }
+  ]
+}

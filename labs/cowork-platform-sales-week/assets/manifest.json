@@ -1,0 +1,31 @@
+{
+  "program": "Cowork Activation Program",
+  "synthetic": true,
+  "files": [
+    {
+      "file": "Salesforce_Weekly_Snapshot.xlsx",
+      "bytes": 8933,
+      "sha256": "af4a4045c0ff8fb2aecb46cc3fe9e7d9e68aa0e4bec0d774eaa573ba2545aec2"
+    },
+    {
+      "file": "Jira_Roadmap_Snapshot.xlsx",
+      "bytes": 7905,
+      "sha256": "668fa64402dc22acd3a2066816b1da85da6dc2a59614838c44215b2f361a6da4"
+    },
+    {
+      "file": "Client_Commitments.docx",
+      "bytes": 10031,
+      "sha256": "8bad92138df05bd5e2b9531acccf415c195c8ba5fc6c2262f12f2baa9bfccecc"
+    },
+    {
+      "file": "Weekly_Preparation_Procedure.md",
+      "bytes": 300,
+      "sha256": "6ea4e89a363a41a9fd1a8d681eb6d08fea54af4c81a3948a1e33920799f04f78"
+    },
+    {
+      "file": "PACK-README.txt",
+      "bytes": 297,
+      "sha256": "38c222182f00fb83a4fce6ef8cb47e2929585ddb91bc8dec488d062f2b3b30af"
+    }
+  ]
+}

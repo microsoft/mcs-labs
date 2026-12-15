@@ -99,6 +99,16 @@ redirected; see the [compatibility notes](./_data/agendas/README.md#legacy-event
 
 The [Zava Sales example](./examples/zava-sales/) contains the editable Managed Runtime app, companion chat, Microsoft 365 declarative agent and Dataverse solution. Deployment settings and built packages stay local.
 
+### Cowork Activation Program
+
+The [unlisted program preview](https://microsoft.github.io/mcs-labs/workshops/cowork/)
+introduces the program with a short summary and 15 English, prompt-led demos in HR, Legal,
+Sales, and Finance sections, with icon-led navigation and lab cards.
+Each demo has an opening goal, open-ended work, a closing result and value, and
+downloadable fictional input documents. The preview is not deployed until these
+changes are published. See the [source inventory and authoring notes](./docs/COWORK_ACTIVATION_PROGRAM.md)
+for the included tracks, local fixture generation, and live-integration limits.
+
 ### Workshop preparation
 
 Administrator skills for solution rollout, Copilot Credit allocation and

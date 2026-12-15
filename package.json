@@ -6,13 +6,16 @@
   "scripts": {
     "a11y": "pa11y-ci --config .pa11yci.json",
     "lighthouse": "lhci autorun",
-    "test": "node --test scripts/*.test.js && ruby scripts/content_last_updated_test.rb",
+    "test": "node --test scripts/*.test.js && ruby scripts/content_last_updated_test.rb && ruby scripts/workshop_series_test.rb",
     "test:workshop-skills": "npm --prefix .github/skills/solution-rollout test && npm --prefix .github/skills/onedrive-provisioning test",
     "build:feed": "node scripts/build-feed.js",
     "consume:feed": "node scripts/consume-feed.js",
     "audit:labs": "node scripts/lab-audit.js"
   },
   "devDependencies": {
+    "docx": "^9.5.1",
+    "exceljs": "^4.4.0",
+    "fflate": "^0.8.2",
     "@lhci/cli": "^0.15.1",
     "gray-matter": "^4.0.3",
     "http-server": "^14.1.1",
