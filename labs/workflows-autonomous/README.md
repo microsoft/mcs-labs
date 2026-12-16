@@ -60,16 +60,16 @@ Task planning also needs Microsoft To Do. Optional extensions need [Warehouse MC
 **Outcome:** a personal calendar block and a task with a due date, reminder, and useful notes.
 
 1. In [Microsoft To Do](https://to-do.office.com/), sign in with the same training account. The workflow watches your default **Tasks** list; no new list is needed.
-2. In Copilot Studio, select **Workflows → New workflow**; it opens as **Untitled workflow** in **Draft**. Rename it **To Do Time Block**: select the name in the designer header (*Click to rename*), type it, and press **Enter**.
+2. In Copilot Studio, select **Workflows → New workflow**; it opens as **Untitled workflow** in **Draft**. Rename it **To Do Time Block**: select the name in the designer header (*Click to rename*), replace the existing text with the new name, and press **Enter**.
 3. Use the **Microsoft To-Do (Business)** connector, not the Consumer one, which is for personal Microsoft accounts.
 
-   In the **Start** node, switch **Trigger type** from **Manual** to **Connector**, select **Select trigger...**, search `to-do`, and under **Microsoft To-Do (Business)** select **When a new to-do in a specific folder is created**. In **Connection**, wait for your training-account connection to resolve and reuse it. Only if it is missing or incorrect, select **Create new connection → Create** with your training account. Select **To-do list → Tasks**; the **Needs setup** badge clears.
+   In the **Start** node, switch **Trigger type** from **Manual** to **Connector**, select **Select trigger...**, search `to-do`, and under **Microsoft To-Do (Business)** select **When a new to-do in a specific folder is created**. In **Connection**, wait for your training-account connection to resolve and reuse it. This can take about 20 seconds; your account then shows a green check. Only if it is missing or incorrect, select **Create new connection → Create** with your training account. Select **To-do list → Tasks**; the **Needs setup** badge clears.
 
-   Select **+ → Agent** after the trigger, reuse your training-account connection, and choose **New agent for this workflow**.
+   Select **+ → Agent** after the trigger, reuse your training-account connection, and choose **New agent for this workflow**. Keep the default model next to **Instructions**.
 
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/uc1-trigger-tasks-list-dark.webp"><img src="images/uc1-trigger-tasks-list.webp" alt="Trigger When a new to-do in a specific folder is created under Microsoft To-Do (Business), with To-do list set to Tasks."></picture>
-4. Paste the first Instructions fragment, add a space, type **/** and insert trigger **Title**. An **Apply to each** loop can appear on the canvas when you insert this token; that's expected.
+4. Paste the first Instructions fragment, add a space, type **/** on your keyboard to open the dynamic-content picker, and insert trigger **Title**. The chip can show an expression such as `items('Apply_to_each')?['title']` instead of **Title**, and an **Apply to each** loop appears around the **Agent** node on the canvas. Both are expected; keep them.
 
 **Agent · Instructions · Before Title token**
 
@@ -93,13 +93,15 @@ on my calendar in the next couple of business days and block that time on my cal
    - **Create event** from **Office 365 Outlook**
    - **Update to-do** from **Microsoft To-Do (Business)**
 
-   These tools must appear in the agent's **Tools** list; do not add them as separate connector nodes on the workflow canvas. Reuse your training-account connections. Then scroll down in the agent settings and turn on **Web search**.
+   These tools must appear in the agent's **Tools** list; do not add them as separate connector nodes on the workflow canvas. Reuse your training-account connections. If **Connection** shows **Not connected** for the first Outlook tool, open it and select **Create new connection**, then **Create**. Pick your training account in the sign-in tab that opens, return to Copilot Studio and select **Add**. The other tools reuse your connections.
 
-   Select **Save → Publish**, then check that the workflow shows **Enabled** before adding the task.
+   Then scroll down in the agent settings and turn on **Web search**.
+
+   Select **Save**, then **Publish**. Publishing can take a couple of minutes; wait until the label next to the workflow name changes from **Draft** to **Published**. Then check that the workflow shows **Enabled** before adding the task.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/uc1-workflow-published-dark.webp"><img src="images/uc1-workflow-published.webp" alt="Published To Do Time Block workflow with Trigger, Apply to each and Agent nodes."></picture>
 
-7. Open the [Microsoft To Do app](https://to-do.office.com/), select your **Tasks** list and add the task title below. The agent only blocks time on your calendar to work on this task; it doesn't book the venue.
+7. Open the [Microsoft To Do app](https://to-do.office.com/), select your **Tasks** list in the left pane, not **My Day**, and add the task title below. If a tour appears, close it before you type. The agent only blocks time on your calendar to work on this task; it doesn't book the venue.
 
 **Microsoft To Do · Tasks · Task title**
 
@@ -107,11 +109,11 @@ on my calendar in the next couple of business days and block that time on my cal
 Book Skull's Rainbow Room in Nashville for Next Friday
 ```
 
-8. In Copilot Studio, open **Workflows → To Do Time Block**, then select **Activity**. Select **Refresh** and open the run that started after you created the test task. The To Do trigger checks for new tasks periodically, so a run can take a few minutes to appear; wait and refresh rather than adding the task again.
+8. In Copilot Studio, open **Workflows → To Do Time Block**, then select **Activity**. Select **Refresh** and open the run that started after you created the test task. The To Do trigger checks for new tasks periodically, so a run can take a few minutes to appear; wait and refresh rather than adding the task again. A finished run shows a green check and its duration.
 
    In the run diagram, follow **Trigger → Apply to each → Agent**. Select the **Agent** node to read its tool calls and output. Look for **Find meeting times**, **Create event** and **Update to-do**.
 
-   Open the task in [Microsoft To Do](https://to-do.office.com/) and the event in [Outlook Calendar](https://outlook.office.com/calendar/). Check that your calendar has a new time block during working hours and that the task now has a due date, a reminder and notes. Don't worry if the agent reads **Next Friday** differently than you expect or if times look shifted because of timezones. Verify the saved task and event, not only what the agent says it did.
+   Open the task in [Microsoft To Do](https://to-do.office.com/) and the event in [Outlook Calendar](https://outlook.office.com/calendar/). If **Your privacy matters** appears in Outlook, read it and select **Continue**. Check that your calendar has a new time block during working hours and that the task now has a due date, a reminder and notes. Don't worry if the agent reads **Next Friday** differently than you expect. The agent may report the time in UTC while Outlook shows your local time, so times can look shifted because of timezones. Verify the saved task and event, not only what the agent says it did.
 
 **Reveal — Dynamic data makes the goal per-item:** **New task → Title token → agent/tools → calendar block + updated task.**
 
@@ -136,7 +138,7 @@ Book Skull's Rainbow Room in Nashville for Next Friday
    - Open **When a new email arrives**, select **Folder**, and choose your inbox.
    - Open **Archive email** in the **Other** branch, select **Folder**, and choose your archive folder.
 
-2. Open the trigger: **When a new email arrives** from **Office 365 Outlook**, not **Outlook.com**. Leave its **Subject filter** as it is: only emails whose subject contains **Order Management** start the workflow. Follow the canvas to **Classify**, then explore the **Quote Request**, **Supplier Delay**, **Customer Inquiry**, and **Other** branches. Notice that each branch handles a different kind of email.
+2. Open the trigger: **When a new email arrives** from **Office 365 Outlook**, not **Outlook.com**. Leave its **Subject filter** as it is: only emails whose subject contains **Order Management** start the workflow. The filter shows as a **string** chip; hover over it to see `string('Order Management')`. Follow the canvas to **Classify**, then explore the **Quote Request**, **Supplier Delay**, **Customer Inquiry**, and **Other** branches. Notice that each branch handles a different kind of email.
 
 **Reveal — One trigger, different actions:** The trigger starts the workflow; classification chooses the branch. The subject filter selects relevant messages. Classify uses the email content to choose what happens next. **Incoming email → Classify → selected branch.**
 
@@ -174,7 +176,7 @@ Book Skull's Rainbow Room in Nashville for Next Friday
 
 3. Confirm every node that requires a connection has one selected, including **Human review**. Select **Save** (or **Ctrl+S**) then **Publish**. Wait for **Published**, then return to **Workflows** and confirm **Enabled**.
 
-   If publishing reports a missing connection, open the named node, create or select its connection, then save and publish again. If **Publish** is unavailable after the node test, open **Classify** → **Configure**. Reselect an available model next to **Input to classify**, then **Save** and try **Publish** again.
+   If publishing reports a missing connection, open the named node, create or select its connection, then save and publish again. If **Save** and **Publish** are greyed out after the node test, open **Classify** → **Configure** and reselect the model next to **Input to classify**. This turns **Save** back on. Select **Save**, then **Publish**.
 
 4. Open Outlook. If **Your privacy matters** appears, read it and select **Continue**. Compose a new message, enter your own email address in **To** and paste this subject. Don't send it yet; you'll add the body in the next step.
 
