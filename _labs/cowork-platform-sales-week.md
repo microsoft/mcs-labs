@@ -40,7 +40,7 @@ Use an account with a Microsoft 365 Copilot (add-on) license, Cowork enabled, an
 
 Download and extract the [fictional sales-week files](assets/lab-files.zip). The pack contains `Salesforce_Weekly_Snapshot.xlsx`, `Jira_Roadmap_Snapshot.xlsx`, `Client_Commitments.docx`, and `Weekly_Preparation_Procedure.md`.
 
-These are dated training exports, not live Salesforce, Jira, or SharePoint connections. The procedure replaces the reference demo's custom weekly-preparation skill; attaching it does not install a skill.
+These are dated training exports, not live Salesforce, Jira, or SharePoint connections. The supplied procedure guides weekly preparation; attaching it does not install a skill.
 
 ## Demo
 
@@ -68,6 +68,5 @@ The useful result is a decision-ready plan that connects commercial urgency with
 
 ## Sources
 
-- [Microsoft × Adopt AI Cowork Lab: Copilot Platform, exercise 1](https://vibehub.microsoft.com/app/elpie-copilotlabs)
 - [Get started with Cowork](https://learn.microsoft.com/en-us/copilot/cowork/get-started)
 - [Attach files and review Cowork work](https://learn.microsoft.com/en-us/copilot/cowork/use-cowork)

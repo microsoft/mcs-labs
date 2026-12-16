@@ -74,6 +74,5 @@ The value is making the boundary between evidence, approval, and posting visible
 
 ## Sources
 
-- [Microsoft × Adopt AI Cowork Lab: Copilot Platform, exercise 3](https://vibehub.microsoft.com/app/elpie-copilotlabs)
 - [Get started with Cowork](https://learn.microsoft.com/en-us/copilot/cowork/get-started)
 - [Review Cowork actions and files](https://learn.microsoft.com/en-us/copilot/cowork/use-cowork)

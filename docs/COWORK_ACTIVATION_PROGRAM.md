@@ -10,8 +10,9 @@ changing the display name.
 The workshop currently selects **15 labs** across HR, Legal, Sales, and Finance.
 The three Copilot Platform labs remain authored, unlisted resources but are no
 longer in this workshop's cards or Previous/Next sequence. Ops & IT has no section.
-Source provenance stays in these maintainer notes and individual labs, not in the
-workshop landing page.
+Source provenance stays in these maintainer notes, not in learner-facing workshop
+or lab pages, prompts, or input packs. Keep each exercise self-contained while
+retaining official product documentation and regulatory references.
 
 ## Persona navigation
 

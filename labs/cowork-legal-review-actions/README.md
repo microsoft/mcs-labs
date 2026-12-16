@@ -10,7 +10,7 @@ Turn a fictional contract comparison into a source-linked action plan while keep
 - **Duration:** 35 minutes estimated, including comparison, prompt refinement and draft-plan generation.
 - **Output:** A redline review, a reusable execution prompt and a local draft legal action plan.
 - **Scenario:** Matter JUR-CTR-2026-041; Caldova France SAS and Fabrikam Industries SA.
-- **Source adaptation:** The source starts with a Word redline summary, transfers it to Cowork, then improves the follow-up prompt. This standalone route attaches the same drafts and a seeded preparation note directly to Cowork; it does not pretend a transfer occurred or that a custom legal plugin is installed.
+- **Inputs:** Attach the contract drafts and supplied preparation note directly to Cowork. No custom legal plugin is required.
 
 ## 📁 Prerequisites and files
 
@@ -25,7 +25,7 @@ Download and extract [the lab files](assets/lab-files.zip). The pack contains co
 Open [Microsoft Copilot](https://copilot.cloud.microsoft), then select **Cowork** in the top toggle and start a task. Select **Add attachments** > **Upload images and files**, attach the extracted inputs, and wait for uploads to finish. Send this prompt.
 
 ```text
-Review fictional matter JUR-CTR-2026-041 using Contract_v4_2026-11-03.docx, Contract_v5_2026-11-24.docx, the supporting bundle and Initial_Review_Context.md. The seed note replaces an earlier preparation/transfer step and is incomplete, not an authoritative finding. Keep its useful context, but verify every observation against the documents.
+Review fictional matter JUR-CTR-2026-041 using Contract_v4_2026-11-03.docx, Contract_v5_2026-11-24.docx, the supporting bundle and Initial_Review_Context.md. The seed note is incomplete, not an authoritative finding. Keep its useful context, but verify every observation against the documents.
 Summarize genuine tracked deletions/insertions in the v5 counterproposal, identifying the clause, old wording, proposed wording, operational impact, which party benefits and uncertainty. Treat insertions as unaccepted proposals; do not accept changes. There are no reviewer comments to summarize. If you cannot inspect revision markup, disclose that and distinguish a full-text comparison from a verified redline review.
 Compare the complete v4 and v5 text as well, including paragraphs without tracking. Identify any material untracked change with both source clauses; do not assume the markup covers the whole negotiation. Use supporting annexes/offer/purchasing terms to identify missing evidence and contradictions, including Annex 9 and retention.
 Apply the internal playbook categories Compliant, Negotiable deviation and Mandatory deviation only as fictional negotiation positions, with section 4 escalation. Return a detailed source-linked review and a separate “Suggested next actions” summary of no more than ten lines, ordered by decision urgency. Do not edit contracts, create business records, send anything, make legal conclusions or carry out the next actions yet.
@@ -60,7 +60,6 @@ You have a traceable review and a local action plan whose execution scope you ex
 
 ## 📚 Sources
 
-- [Original Cowork lab scenarios](https://vibehub.microsoft.com/app/elpie-copilotlabs) — redline summary, context transfer and prompt-improvement sequence.
 - [Get started with Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/get-started).
 - [Use Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/use-cowork).
-- The attached contract bundle, seed note and procedures — fictional inputs, not legal advice or a real transferred review.
+- The attached contract bundle, seed note and procedures — fictional inputs, not legal advice.

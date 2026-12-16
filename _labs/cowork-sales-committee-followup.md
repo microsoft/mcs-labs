@@ -66,6 +66,5 @@ The value is a consistent handoff from analysis to action. A polished presentati
 
 ## Sources
 
-- [Microsoft × Adopt AI Cowork Lab: Sales, exercise 5](https://vibehub.microsoft.com/app/elpie-copilotlabs)
 - [Get started with Cowork](https://learn.microsoft.com/en-us/copilot/cowork/get-started)
 - [Use Cowork](https://learn.microsoft.com/en-us/copilot/cowork/use-cowork)

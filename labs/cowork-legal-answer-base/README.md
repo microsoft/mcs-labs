@@ -9,7 +9,7 @@ Build “Caldova Ask Legal,” a local prototype that makes approved fictional a
 - **Role:** Legal operations analyst.
 - **Duration:** 35 minutes estimated, including generation and manual reload.
 - **Output:** A downloadable read-only HTML dashboard and a reloadable local answer-data file.
-- **Source adaptation:** The source managed app reads a live Excel workbook. This exercise uses an explicitly labeled file snapshot with manual reload; it does not achieve or demonstrate a live Excel connection. A supplied design procedure replaces an unavailable style plugin.
+- **Data access:** This exercise uses an explicitly labeled file snapshot with manual reload, not a live Excel connection. The supplied design procedure is an attached instruction file, not an installed plugin.
 - **Data boundary:** “Validated” describes fictional workbook records, not legal approval of your generated prototype. The workbook remains read-only input; no legal answer is generated to fill a gap.
 
 ## 📁 Prerequisites and files
@@ -50,7 +50,6 @@ You have a searchable local reference whose answers retain their provenance and 
 
 ## 📚 Sources
 
-- [Original Cowork lab scenarios](https://vibehub.microsoft.com/app/elpie-copilotlabs) — answer-base scenario adapted from a connected app to local files.
 - [Get started with Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/get-started).
 - [Use Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/use-cowork).
 - `Legal_Approved_Answers.xlsx` and `dashboard-style.md` in the pack — fictional answer authority and supplied design procedure.

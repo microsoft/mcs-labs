@@ -72,7 +72,6 @@ Download and open the revised HTML in your browser. Try a PB, status and account
 
 ## Sources
 
-- [Original Cowork lab collection](https://vibehub.microsoft.com/app/elpie-copilotlabs) — reference collection; access may require sign-in.
 - [Get started with Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/get-started) — access and readiness.
 - [Use Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/use-cowork) — file inputs and downloadable outputs.
 - [Export data from a Power BI visualization](https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-export-data) — exported analysis context, not a live dashboard connection.

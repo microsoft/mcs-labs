@@ -24,7 +24,7 @@ Build a local career-mobility prototype that shows possible routes and their lim
 - **Role:** HR mobility partner.
 - **Duration:** 45 minutes estimated, including generation and route checking.
 - **Output:** A downloadable HTML prototype with employee, manager and HR views, draft shadowing requests and local CSV exports.
-- **Source adaptation:** The source's `/app` mobility build becomes a file-based prototype. Sharing means preparing files for review, not publishing. French interview-law assertions must be checked against official text or remain blocked.
+- **Delivery:** The prototype uses local files. Sharing means preparing files for review, not publishing. French interview-law assertions must be checked against official text or remain blocked.
 - **Data boundary:** Every role, person, testimonial and interest is fictional. Consent switches simulate a UI; they are not authorization, access control or a production privacy model.
 
 ## Prerequisites and files
@@ -77,7 +77,6 @@ You have a reviewable mobility exploration tool rather than a hiring recommendat
 
 ## Sources
 
-- [Original Cowork lab scenarios](https://vibehub.microsoft.com/app/elpie-copilotlabs) — mobility build, shadowing and sharing sequence.
 - [Get started with Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/get-started).
 - [Use Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/use-cowork).
 - [Official French Code du travail](https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072050/) — retrieve current applicable text before making a legal assertion; the workbook is not a legal source.

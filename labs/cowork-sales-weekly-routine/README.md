@@ -51,6 +51,5 @@ The value is a routine someone can safely own and maintain, not an unsupported c
 
 ## 📚 Sources
 
-- [Microsoft × Adopt AI Cowork Lab: Sales, exercise 6](https://vibehub.microsoft.com/app/elpie-copilotlabs)
 - [Get started with Cowork and find Automations](https://learn.microsoft.com/en-us/copilot/cowork/get-started)
 - [Use Cowork and manage tasks](https://learn.microsoft.com/en-us/copilot/cowork/use-cowork)
