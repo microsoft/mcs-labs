@@ -6,7 +6,7 @@ Build a **Customer Assist Agent** on the Customer conversation harness: a voice-
 > Customer Assist Agents are in preview. Open [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/) and select the environment your facilitator gives you.
 
 > [!NOTE]
-> The tested preview uses **Voice**; Microsoft Learn calls this tab **Speech**. Follow the tested labels below. If **Customer conversation agent** is missing, ask your facilitator rather than substituting another agent type.
+> In Copilot Studio preview, the voice instructions tab is **Voice**, next to **General** and **Chat**; Microsoft Learn calls it **Speech**. If **Customer conversation agent** is missing, ask your facilitator rather than substituting another agent type.
 
 ---
 
@@ -157,9 +157,9 @@ Create the **Zava Coffee Subscription Assistant** from scratch, give it general 
 
 #### Create the agent
 
-1. Open [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/), sign in with your lab account, and select the environment your facilitator gives you. If a first-run notice or tour appears, review it and dismiss it before continuing. Ask your facilitator about any unexpected consent or access request.
+1. Open [Copilot Studio preview](https://copilotstudio.preview.microsoft.com/) and sign in with your lab account. Check that the environment picker at the top right shows the environment your facilitator assigned; switch to it if needed. Close any first-run notices; if a notice has a checkbox, select it first. Ask your facilitator about any unexpected consent or access request.
 
-1. Select **Agents** → **More create options** (arrow beside **New agent**) → **Customer conversation agent**. If missing, stop and ask your facilitator.
+1. Select **Agents** → **More create options** (arrow beside **New agent**) → **Customer conversation agent**. Do not choose either **Agent** option; they build a different type of agent. If **Customer conversation agent** is missing, stop and ask your facilitator.
 
     ![More create options showing Customer conversation agent](images/new-agent-menu.png)
 
@@ -255,7 +255,7 @@ Create the **Zava Coffee Subscription Assistant** from scratch, give it general 
 
 #### Checkpoint: test before any specialist exists
 
-1. Save your changes, then select **Preview** → **Web Chat**; the tested preview initially selected **Voice Call**. Preview runs saved changes only.
+1. Save your changes, then select **Preview**. Preview opens on **Voice Call**; select **Web Chat**. Preview runs saved changes only.
 
 1. Send:
 
@@ -414,7 +414,7 @@ Add a **Subscription Cancellation** sub-agent with its own instructions and **ca
     Can I change my delivery date to next Friday?
     ```
 
-    The agent answers **itself** and asks for your subscription ID. The Activity map shows no routing: there is no delivery specialist, so the primary agent keeps the request.
+    The agent answers **itself** and asks for your subscription ID, but it cannot change the delivery. The Activity map shows no routing: there is no delivery specialist, so the primary agent keeps the request. You add one in the optional Extra section.
 
     ![A delivery question handled by the primary agent, with no routing](images/test-delivery-no-route.png)
 
@@ -448,6 +448,9 @@ Simulate a subscription cancellation by voice and hear the **Voice** instruction
     ![The Voice Call panel with connection controls and Live Transcript](images/voice-call-panel.png)
 
 1. Select **Start voice conversation** and allow microphone access if asked. Confirm **Listening...** and **Voice call connected** in the **Live Transcript**, then wait a few seconds for the greeting under **Bot said:**.
+
+    > [!NOTE]
+    > If the call shows **Call ended** after a few seconds and **Live Transcript** stays empty, check that the browser can use your microphone: allow microphone access, check the selected audio device and select **Start voice conversation** again. If the call still ends, use **Web Chat** or watch the facilitator's call.
 
 1. Say:
 
@@ -682,6 +685,7 @@ The delivery question that the primary agent answered itself in Use Case #2 now 
 | Preview does not reflect an edit | Save each edited field, select **New test session**, and repeat the same scenario |
 | A request isn't routed | Check the sub-agent's name matches the routing rules exactly and its **Description** is saved |
 | No sound on the voice call | Allow microphone access in the browser and check your audio device, then call again |
+| The call shows **Call ended** after a few seconds with an empty **Live Transcript** | Allow microphone access in the browser, check the selected audio device and start the call again. If it still ends, use **Web Chat** or watch the facilitator's call |
 
 ---
 
