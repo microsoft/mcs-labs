@@ -91,9 +91,9 @@ Understand what Microsoft Copilot does on its own, grounded in public web conten
 
 #### 1.1 Orientation & Work IQ
 
-1. Navigate to the Microsoft Copilot app: <https://copilot.cloud.microsoft/>. If you have a bookmark for the old `m365.cloud.microsoft` address, it redirects here.
+1. Navigate to the Microsoft Copilot app: <https://copilot.cloud.microsoft/>. If you have a bookmark for the old `m365.cloud.microsoft` address, it redirects here. If you're asked to sign in, use your lab account. Copilot may open in a dark theme; the controls are the same.
 
-2. In the prompt box, select **Chat**. The app opens in **Cowork** by default, and Cowork keeps Work IQ switched on. This exercise uses regular chat.
+2. In the message box, select **Chat**. The app opens in **Cowork** by default, and Cowork keeps Work IQ switched on. This exercise uses regular chat.
 
 3. Find the **Work IQ** button at the top left of the page, next to the **Auto** selector. Market data lives on the public web, so select **Work IQ** to switch it off. It shows crossed out when it's off. With Work IQ off, nothing from your files, mail, meetings or chats is in scope, and every fact in the answers that follow has to come from a public source Copilot can cite and you can open.
 
@@ -147,9 +147,9 @@ Then answer, showing your working:
 Flag anything you could not source. Do not present an estimate as a fact.
 ```
 
-This one runs longer than the first, typically under a minute.
+This one runs longer than the first, typically under a minute. If the answer stops before it answers questions 1, 2 and 3, send `Continue and answer questions 1, 2 and 3 in full.` Don't send the long prompt again.
 
-**Scroll up to see the response from 1.2.** It was on **Auto**, and Auto decided the question needed only a few seconds of reasoning: look for **Reasoned for** above each answer and select it to see the reasoning. In 1.3, you selected **Think deeper** because this question has complexities that a quick answer cannot address.
+**Scroll up to see the response from 1.2.** It was on **Auto**, and Auto decided how long to think: select **Reasoned for** above each answer to see the reasoning. The time shown can be short for both answers, so compare the content, not the time. In 1.3, you selected **Think deeper** because this question has complexities that a quick answer cannot address.
 
 Compare the two responses:
 
@@ -167,7 +167,7 @@ A simple prompt gets a fast answer no matter what you select. A complex prompt t
 
 #### 1.4 Change the model
 
-Open the selector to the right of **Work IQ** again. Below the response modes, it lists model providers: **Claude** (Anthropic) and **GPT** (OpenAI). Point to **Claude** to open its submenu, then choose a model such as **Sonnet 5.5**. Model names and availability depend on your tenant and admin settings.
+Open the selector to the right of **Work IQ** again. Below the response modes, it lists model providers: **Claude** (Anthropic) and **GPT** (OpenAI). Point to **Claude** to open its submenu, then choose a model such as **Sonnet 5.5**. Model names and availability depend on your tenant and admin settings. Don't choose a model marked **Uses credits**; it uses Copilot credits.
 
 ![Microsoft Copilot response-mode and model picker with the Claude submenu open](images/copilot-model-picker.png)
 
@@ -225,7 +225,7 @@ After each bullet, cite the section it came from.
 
 ![Work IQ answer summarizing the markdown policy in five bullets with a cited section after each](images/lab-m365copilot-workiq-policy.png)
 
-Select a citation, for example the document name after **From**, to open the source document in a read-only preview on the right of the chat. This lets you verify details and explore the document without switching context. Select **Open in Word** for the full file, or close the preview with **X**.
+Select a citation, for example the document name after **From**, to open the source document in a read-only preview on the right of the chat. This lets you verify details and explore the document without switching context. The preview opens at the start of the document; scroll to the cited section. Select **Open in Word** to open the full file in Word for the web in a new tab, or close the preview with **X**. If the new tab is blank, close it and select **Open in Word** again.
 
 #### 2.3 Make the policy answer a decision
 
@@ -271,7 +271,7 @@ Do not estimate, calculate, or infer anything.
 **Two things to call out once the Copilot response lands:**
 
 1. **Nobody attached a file or supplied its location.** Copilot searched your organization's content, found the Q2 2026 report, and grounded on it. That's Work IQ doing the retrieval you would otherwise have done by hand — you name what you need and let search locate it. Check the citations to verify that the performance-report PDF actually answered.
-2. **"Not stated" should fill the inventory column.** The report deliberately withholds store-level inventory, and its methodology appendix says so. Forbidding invention is how you get a grounded answer instead of a plausible one.
+2. **"Not stated" should fill the inventory column.** The report does not present store-level inventory, and Appendix A, Methodology and Definitions, says so. Forbidding invention is how you get a grounded answer instead of a plausible one.
 
 Note also that Copilot respects permissions throughout. It sees only what the signed-in user could already open, so grounding never widens access.
 
@@ -291,7 +291,7 @@ Note also that Copilot respects permissions throughout. It sees only what the si
 
    ![More options menu under the Copilot response, showing Edit in Pages](images/lab-m365copilot-edit-pages.png)
 
-3. After a few seconds, the pre-read opens as a Copilot Page on the right, and the chat confirms **Page created**. Check new findings and open questions against the original sources, then edit the page directly to correct or add information. For example, the report does describe Spokane's competitive pressure and declining foot traffic; do not accept a claim that it gives no cause. Keep owners blank until agreed. Review recipients with the share icon at the top right; in this lab, share only if your facilitator directs you to.
+3. After a few seconds, the pre-read opens as a Copilot Page on the right, and the chat confirms **Page created**. Check new findings and open questions against the original sources, then edit the page directly to correct or add information. For example, the report does describe Spokane's competitive pressure and declining foot traffic; do not accept a claim that it gives no cause. Keep owners blank until agreed. If the page is titled **New chat**, rename it to the pre-read title. Delete leftover notes, such as a **Writing approach** paragraph, and fix links that show as raw text. Review recipients with the share icon at the top right; in this lab, share only if your facilitator directs you to.
 
    ![Quarterly business review pre-read open as a Copilot Page, showing the decision focus and three findings](images/lab-m365copilot-pages-preread.png)
 
@@ -393,7 +393,7 @@ Source every finding from this report.
 ```
 
 > [!NOTE]
-> The Researcher agent may pause to ask a clarifying question before it starts — for example, how long the artifact should be, or whether it should use its best judgement. Reply with `go ahead` and let it proceed. Researcher then works for a few minutes; you can follow its progress in the chat.
+> The Researcher agent may pause to ask a clarifying question before it starts — for example, how long the artifact should be, or whether it should use its best judgement. Reply with `go ahead` and let it proceed. Researcher then works for about 2 to 5 minutes; you can follow its progress in the chat.
 
 6. **Observe** how the Researcher agent:
    - Creates a **Research Plan** first, and shows its **Thought process**
@@ -545,7 +545,7 @@ Which combination of recommendations gives the highest total NPV while staying u
 > The second follow-up prompt is a **knapsack optimization problem** — the Analyst agent must find the combination of investments that maximizes value within a budget constraint. This is a sophisticated analytical task that would typically require a spreadsheet model to solve manually. It makes for a compelling demonstration of the Analyst agent's capabilities.
 
 > [!NOTE]
-> If you see code or a file name instead of a chart, send a follow-up message: **Provide the chart as a downloadable PNG** or **Please show the chart inline**.
+> If you see code or a file name instead of a chart, send a follow-up message: **Provide the chart as a downloadable PNG** or **Please show the chart inline**. If you see **The server took too long to respond**, send the prompt once more. If it fails again, skip the chart. If Analyst has not answered the budget prompt after 5 minutes, select **Stop** and send the prompt once more. If it still does not answer, skip that follow-up.
 
 ### Congratulations! You've used the Analyst agent for financial modeling!
 
