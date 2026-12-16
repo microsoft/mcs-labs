@@ -352,10 +352,10 @@ when a run-through finds something new, and date it.
   run now**). Check the Automations list after a reload.
 - Copilot Studio sends a new session back to sign-in once, a few seconds after the first
   load (`sso_reload=true`). `login` waits for it; if you signed in by hand, sign in again.
-- Copilot Studio shows a one-time **Welcome from your admin** dialog to a new tenant user:
-  tick **I have read and agree to the Terms of use**, then **Close**. Next comes a **Find
-  your environments here** bubble: **Got it**. Handle these during account onboarding;
-  include guidance only where a learner actually needs it, not in every lab.
+- Treat **Welcome from your admin** as a consent decision, not a tour tip. Read the
+  linked terms and apply the [automation scope check](training-accounts.md#before-automating-an-event-tenant).
+  Agree only if those terms permit the run and you are authorized to accept them.
+  The separate **Find your environments here** bubble can be dismissed with **Got it**.
 - Copilot Studio follows the system theme by default, so `pair` works without changing a
   setting.
 - The first agent **Save** can finish provisioning and return the page to **Build**.

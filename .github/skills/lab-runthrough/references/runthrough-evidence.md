@@ -41,11 +41,16 @@ permit opening a generated deck simply to claim that its lab passed.
 - Before sending, identify the last assistant turn and check that the intended mode,
   source switch, composer and Send control are ready. After submission, require a **new
   assistant reply to that prompt** and wait for its content and tool activity to settle.
+  Locate the visible final answer and any citations within that same turn; do not grade
+  its reasoning or status text as the answer.
   The submitted prompt, earlier replies, cumulative page text, a **Copy** button, or a
   disappearing **Processing** indicator alone cannot prove completion. Inspect that
   turn before retrying a timeout so the same action is not submitted twice.
 - Read cited source documents and inspect generated files; do not rely only on a chat
-  summary or a link the model claims it created.
+  summary or a link the model claims it created. If a PDF viewer exposes no document
+  text, open the exact cited PDF in another reader and check the claim against its
+  contents. If you cannot read it with the access authorized for the run, mark the
+  claim unverified rather than substituting another source.
 - When a prompt gives a cloud tool a public data source, open the exact URL from
   the copied prompt, separately from the lab's event navigation or local preview.
   Compare the returned dataset with what the exercise expects (for example, the item
