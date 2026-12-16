@@ -80,7 +80,7 @@ Keep the bars, checkboxes, counter and progress bar in sync. Use neutral greys a
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/prompt1-app-card-dark.webp"><img src="images/prompt1-app-card.webp" alt="My Bootcamp Lab Tracker app card with an Open button."></picture>
 
-Open shows Preview; use its Open in app arrow for the published app. Copilot Code checks that the code builds and publishes, but it cannot click through the app itself in this flow. The behavior checks are yours.
+Open shows Preview; use its Open in app arrow for the published app. Copilot Code checks that the code builds and publishes, but it cannot click through the app itself in this flow, and its replies may say so after each prompt. The behavior checks are yours.
 
 ### ✅ Check the basic tracker
 
@@ -92,13 +92,13 @@ Open shows Preview; use its Open in app arrow for the published app. Copilot Cod
 6. Toggle a card's checkbox and check that its timeline bar updates too.
 7. Uncheck a completed lab to reverse completion.
 8. Complete every included lab and confirm **TOTAL of TOTAL**.
-9. Try each day's Lunch: it must not toggle or count toward progress.
+9. Try each day's Lunch bar and any Lunch card: they must not toggle or count toward progress.
 10. Reload the page and confirm all labs reset to unchecked.
 11. Use **Tab** to move between controls and **Space** to toggle them. Confirm an outline shows which bar or checkbox you're on.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/tracker-basic-checked-dark.webp"><img src="images/tracker-basic-checked.webp" alt="Neutral-grey tracker with three DONE lab cards and a header showing 3 of 11 labs complete."></picture>
 
-Your first milestone: a working tracker in neutral greys. The example has 11 labs; use the current agenda's total.
+Your first milestone: a working tracker in neutral greys. Your total comes from the current agenda and can differ from this example.
 
 If a check fails, tell Copilot Code in this same session what you did, what you expected and what happened. Ask it to fix only that and publish. Then go to your app's browser tab, select **Refresh** if a **New version available** notice appears (if not, reload the tab), and check again before you send Prompt 2.
 
@@ -106,9 +106,9 @@ If a check fails, tell Copilot Code in this same session what you did, what you 
 
 **Flow:** Published agenda → Explicit specification → Generated app → Behavior you verify.
 
-**Quick check:** The screenshot shows 11 labs. Which total should your tracker use?
+**Quick check:** Your tracker's total differs from the example screenshot. Which total is correct?
 
-- Always 11, because that is the example.
+- The total in the example screenshot.
 - The number of included scheduled labs parsed from the agenda, excluding Lunch and optional labs.
 
 <details>
@@ -149,7 +149,7 @@ Keep focus outlines visible and respect prefers-reduced-motion.
 ```
 
 2. Wait for Copilot Code to finish the update, then inspect the **Preview** pane beside the chat. The **Open in app** arrow opens the published app, not this live preview.
-3. Confirm incomplete labs are purple, completed labs green, and Lunch amber with dashed borders and stripes.
+3. Confirm incomplete labs are purple, completed labs green, and Lunch amber with dashed borders and stripes. If your app was already dark, these colors are the main visible change.
 4. Toggle a lab in both directions. Confirm its bar, card, counter, and progress bar still agree, and focus outlines remain visible.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/tracker-dark-theme-dark.webp"><img src="images/tracker-dark-theme.webp" alt="Preview of the dark tracker with purple lab outlines, one green completed lab, and amber striped Lunch bars."></picture>
@@ -162,7 +162,7 @@ Prompts 2–4 change **Preview** only; the published link keeps the basic versio
 
 **Flow:** One focused change → Wait for Preview → Recheck existing behavior.
 
-**Quick check:** The preview is dark, but your published link is still grey. What happened?
+**Quick check:** Preview shows the new colors, but your published app doesn't. What happened?
 
 - The follow-up changed the preview; the finished version still needs publishing.
 - The prompt failed, so you should start a new app.
@@ -193,7 +193,7 @@ Lab bars should say "Lab N" instead of the title, which gets cut off. The full t
 2. Wait about **1–2 minutes** for the update and inspect **Preview**.
 3. Confirm each lab's emoji is consistent across its timeline row, card, and tooltip.
 4. Check that the bars show **Lab N**, the lab number (for example, Lab 3), and that the full title still appears in the tooltip and card.
-5. Confirm Lunch still can't be clicked. You'll check the narrow-screen layout after publishing.
+5. Confirm Lunch still can't be clicked and any Lunch card shows 🥪 instead of a checkbox. You'll check the narrow-screen layout after publishing.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/tracker-emojis-tooltip-dark.webp"><img src="images/tracker-emojis-tooltip.webp" alt="Dark tracker with topic emojis, short Lab N bar labels, and a tooltip containing Lab 3's full title."></picture>
 
@@ -263,7 +263,7 @@ The sample's Day 3 count is green because all its labs are complete. Verify your
 
 **Outcome:** A published tracker checked against the original specification, not just its appearance.
 
-1. Select **Publish** at the top of **Preview**. Wait about **1–2 minutes** while it shows **Publishing…**, until **Your app is published** appears with **Open app** and **Share**. You can also ask Copilot Code to publish.
+1. Select **Publish** at the top of **Preview**. This republishes your app with the changes from Prompts 2–4. Wait about **3 minutes** while it shows **Publishing…**, until **Your app is published** appears with **Open app** and **Share**. You can also ask Copilot Code to publish.
 2. Go to the browser tab where your published app is open (if you closed it, select **Open app**). A **New version available** notice with a **Refresh** button may appear; select **Refresh**. If you don't see the notice, reload the tab, then select **Refresh** if the notice appears.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/published-new-version-dark.webp"><img src="images/published-new-version.webp" alt="New version available notification with a Refresh button in the published app."></picture>
