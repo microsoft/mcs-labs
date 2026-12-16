@@ -24,7 +24,7 @@ Turn Caldova's fictional approved review guide into an accessible local course t
 - **Role:** HR learning designer.
 - **Duration:** 45 minutes estimated, including generation and checking; the announcement is optional.
 - **Output:** An offline HTML course, a quick-preparation view and optional unsent announcement drafts.
-- **Source adaptation:** The source scenario's French guide and “Mon entretien 2027” course become English fictional inputs and “My Review 2027.” The result is a downloadable HTML file, not a deployed app or a connected HR service.
+- **Delivery:** The result is a downloadable HTML file, not a deployed app or a connected HR service.
 - **Data boundary:** The supplied guide is the only approved policy source. All people, jobs and internal rules are fictional; no employment-law advice is provided.
 
 ## Prerequisites and files
@@ -74,7 +74,6 @@ You have a local course whose coverage can be traced to one approved guide, plus
 
 ## Sources
 
-- [Original Cowork lab scenarios](https://vibehub.microsoft.com/app/elpie-copilotlabs) — scenario sequence adapted into English fictional files.
 - [Get started with Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/get-started) — entry, attachments and file downloads.
 - [Use Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/use-cowork) — working with tasks and generated outputs.
 - `Annual_Review_Guide_2027.docx` in the pack — fictional policy authority for this exercise, not employment law.

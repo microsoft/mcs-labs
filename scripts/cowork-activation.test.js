@@ -18,6 +18,7 @@ const retainedPlatformSlugs = [
 ];
 const slugs = [...retainedPlatformSlugs, ...program.data.labs.map(({ slug }) => slug)];
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const originalScenarioReference = /vibehub\.microsoft\.com|elpie-copilotlabs|Adopt AI|Original Cowork lab|Source adaptation|reference demo(?:nstration)?|source (?:scenario|track|workflow|managed app)|Juridique France|prior Word review/i;
 
 async function workbookWithSheets(slug, names) {
   const directory = path.join(root, 'labs', slug, 'assets');
@@ -34,13 +35,15 @@ function cellValue(cell) {
   return cell.type === ExcelJS.ValueType.Formula ? cell.result : cell.value;
 }
 
-test('all 18 source demos have paired, unlisted English labs with one Tell-Show-Tell sequence', () => {
+test('all 18 program labs have paired, standalone English content with one Tell-Show-Tell sequence', () => {
   assert.equal(slugs.length, 18);
   assert.equal(new Set(slugs).size, 18);
   for (const slug of slugs) {
     const source = read(`_labs/${slug}.md`);
     const site = matter(source);
     const readme = read(`labs/${slug}/README.md`);
+    assert.doesNotMatch(site.content, originalScenarioReference, `${slug}: standalone site copy`);
+    assert.doesNotMatch(readme, originalScenarioReference, `${slug}: standalone README`);
     assert.equal(site.data.module, 'cowork-activation', slug);
     assert.equal(site.data.unlisted, true, slug);
     assert.equal(site.data.search, false, slug);
@@ -92,6 +95,17 @@ test('every pack contains its manifest, exact input bytes, usable Office files, 
       assert.equal(bytes.length, entry.bytes, `${slug}/${entry.file}: size`);
       assert.equal(createHash('sha256').update(bytes).digest('hex'), entry.sha256, `${slug}/${entry.file}: hash`);
       assert.deepEqual(Buffer.from(archive[entry.file]), bytes, `${slug}/${entry.file}: ZIP bytes`);
+      if (/\.(md|txt|csv|json)$/i.test(entry.file)) {
+        assert.doesNotMatch(bytes.toString('utf8'), originalScenarioReference, `${slug}/${entry.file}: standalone input`);
+      }
+      if (/\.(docx|xlsx)$/i.test(entry.file)) {
+        for (const [part, xml] of Object.entries(unzipSync(bytes))) {
+          if (/\.(xml|rels)$/i.test(part)) {
+            assert.doesNotMatch(Buffer.from(xml).toString('utf8'), originalScenarioReference,
+              `${slug}/${entry.file}/${part}: standalone Office content`);
+          }
+        }
+      }
       if (entry.file.endsWith('.docx')) {
         const document = unzipSync(bytes);
         assert.ok(document['[Content_Types].xml'], entry.file);

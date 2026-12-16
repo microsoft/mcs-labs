@@ -23,7 +23,7 @@ Build an executive decision package for a fictional trade show: understand last 
 
 Use an account with a Microsoft 365 Copilot (add-on) license, Cowork enabled, and usage-based Cowork billing enabled. Download and extract the [fictional marketing-event files](assets/lab-files.zip).
 
-The inputs are `FABRIKA_2025_Raw.xlsx`, `FABRIKA_2025_Lessons.docx`, `FABRIKA_2027_Brief.docx`, and the two files in `Board_Export`. The board export replaces the reference demo's live Miro plugin; it does not provide a Miro connection. The December 8, 2026 committee is part of the fictional scenario.
+The inputs are `FABRIKA_2025_Raw.xlsx`, `FABRIKA_2025_Lessons.docx`, `FABRIKA_2027_Brief.docx`, and the two files in `Board_Export`. The board export is a file snapshot, not a live Miro connection. The December 8, 2026 committee is part of the fictional scenario.
 
 ## 🛠 Demo
 
@@ -71,6 +71,5 @@ The value is continuity from evidence to a decision, not simply generating four 
 
 ## 📚 Sources
 
-- [Microsoft × Adopt AI Cowork Lab: Copilot Platform, exercise 2](https://vibehub.microsoft.com/app/elpie-copilotlabs)
 - [Get started with Cowork](https://learn.microsoft.com/en-us/copilot/cowork/get-started)
 - [Use Cowork](https://learn.microsoft.com/en-us/copilot/cowork/use-cowork)

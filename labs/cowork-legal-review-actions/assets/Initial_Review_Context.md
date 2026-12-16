@@ -1,3 +1,3 @@
 # Seed review note — not a completed review
-Matter JUR-CTR-2026-041. Supplier v4 dated 3 November; customer counterproposal v5 dated 24 November. In a source workflow this context was transferred from Word to Cowork; here it is an attached fictional note, not a real transfer or a verified Copilot finding.
+Matter JUR-CTR-2026-041. Supplier v4 dated 3 November; customer counterproposal v5 dated 24 November. This attached fictional note provides starting context, not a verified review finding.
 Starting concerns: increased cap in 18.2; wider uncapped exposure in 18.3; exit changes in 22; missing Annex 9. These observations are incomplete. Re-read genuine revisions and compare the entire drafts, including ordinary paragraphs. No comments are embedded. Do not assume v5 has been accepted or that review is complete. Produce review and proposed next actions only; do not edit the contract.

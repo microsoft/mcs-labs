@@ -10,7 +10,7 @@ Prepare a draft sales handoff that preserves the actual clauses, amounts, deadli
 - **Duration:** 45 minutes estimated, including three output generations and source comparison.
 - **Output:** A Word related-contracts report, an Excel obligations register and a presentation of at most seven slides.
 - **Scenario:** Matter JUR-CTR-2026-041, Caldova France SAS and Fabrikam Industries SA; supplier v4 dated 3 November 2026 and customer counterproposal v5 dated 24 November 2026.
-- **Source adaptation:** Three attached Markdown procedures replace named source skills. They are instructions to follow, not installed plugins. Every output is a local review draft, not legal advice or authorization to accept terms.
+- **Procedures:** The three attached Markdown files are instructions to follow, not installed plugins. Every output is a local review draft, not legal advice or authorization to accept terms.
 
 ## 📁 Prerequisites and files
 
@@ -63,7 +63,6 @@ You have three draft artifacts that connect commercial consequences to exact sou
 
 ## 📚 Sources
 
-- [Original Cowork lab scenarios](https://vibehub.microsoft.com/app/elpie-copilotlabs) — related-contracts, obligations and sales-explanation sequence.
 - [Get started with Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/get-started).
 - [Use Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/use-cowork).
 - Contract bundle and internal playbook in the pack — authored legal fiction, not a real agreement or legal advice.

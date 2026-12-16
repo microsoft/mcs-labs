@@ -59,7 +59,6 @@ For an optional live-rate extension, use a separate session only after an author
 
 ## 📚 Sources
 
-- [Original Cowork lab collection](https://vibehub.microsoft.com/app/elpie-copilotlabs) — reference collection; access may require sign-in.
 - [Get started with Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/get-started) — access and readiness.
 - [Use Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/use-cowork) — attaching workbooks and downloading generated files.
 - [Copilot Cowork overview](https://learn.microsoft.com/en-us/copilot/cowork/) — available task and document capabilities; it does not provision financial connectors.

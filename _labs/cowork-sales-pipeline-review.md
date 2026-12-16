@@ -40,7 +40,7 @@ Use an account with a Microsoft 365 Copilot (add-on) license, Cowork enabled, an
 
 Use `CRM_Opportunities.xlsx`, `Pipeline_Review_Procedure.md`, and all six Word documents in `Business_Reviews`. The pack also contains credit materials for later work; they are not needed in this phase.
 
-The November 2026 CRM export and customer minutes are fictional snapshots, not a Dynamics 365 or SharePoint connection. The attached procedure replaces the reference demo's custom pipeline-review skill. This lab includes the customer evidence gathered in the source track's preceding Copilot Chat exercise, so you can start here.
+The November 2026 CRM export and customer minutes are fictional snapshots, not a Dynamics 365 or SharePoint connection. The attached procedure guides the pipeline review, and all required customer evidence is included in the file pack.
 
 ## Demo
 
@@ -66,6 +66,5 @@ The value is an explainable forecast, not an automatically corrected CRM. It exp
 
 ## Sources
 
-- [Microsoft × Adopt AI Cowork Lab: Sales, exercise 3](https://vibehub.microsoft.com/app/elpie-copilotlabs)
 - [Get started with Cowork](https://learn.microsoft.com/en-us/copilot/cowork/get-started)
 - [Use Cowork](https://learn.microsoft.com/en-us/copilot/cowork/use-cowork)

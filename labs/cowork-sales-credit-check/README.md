@@ -25,7 +25,7 @@ Use an account with a Microsoft 365 Copilot (add-on) license, Cowork enabled, an
 
 Use your workbook from the pipeline review, or the supplied `Pipeline_Review_Starter.xlsx`. Also use `Credit_Snapshot.xlsx`, `Credit_Policy.md`, and `Pipeline_Review_Procedure.md`.
 
-The reference demonstration uses a Finance portal. This version uses exported fictional records and prepares drafts; it does not file requests or receive real reference numbers. A live portal extension requires a separately approved system and connection.
+Use the exported fictional records to prepare drafts; this lab does not file requests or receive real reference numbers. A live portal extension requires a separately approved system and connection.
 
 ## 🛠 Demo
 
@@ -53,6 +53,5 @@ The value is identifying the approval needed before making a commitment. The dra
 
 ## 📚 Sources
 
-- [Microsoft × Adopt AI Cowork Lab: Sales, exercise 4](https://vibehub.microsoft.com/app/elpie-copilotlabs)
 - [Get started with Cowork](https://learn.microsoft.com/en-us/copilot/cowork/get-started)
 - [Use Cowork and review actions](https://learn.microsoft.com/en-us/copilot/cowork/use-cowork)

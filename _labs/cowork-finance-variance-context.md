@@ -70,7 +70,6 @@ Download and open the workbook and draft. If a file is missing, ask Cowork to cr
 
 ## Sources
 
-- [Original Cowork lab collection](https://vibehub.microsoft.com/app/elpie-copilotlabs) — reference collection; access may require sign-in.
 - [Get started with Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/get-started) — access and readiness.
 - [Use Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/use-cowork) — attaching files and retrieving generated outputs.
 - [Export data from a Power BI visualization](https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-export-data) — background on exported analytical data; this lab supplies an authored export instead.
