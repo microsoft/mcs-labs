@@ -164,7 +164,7 @@ These are planning timeboxes for a prepared tenant, not measured execution guara
 
     ![The Home page cards, with the Agent card carrying its harness badge (captured before the rename, so it reads GitHub Copilot)](images/uc1-home-agent-card.png)
 
-    The agent designer opens on the **Build** tab with a new, unsaved **Draft** agent.
+    The agent designer can take up to a minute to open; don't select **Agent** again. It opens on the **Build** tab with a new, unsaved **Draft** agent.
 
     > [!TIP]
     > You can also start from **Agents**: open the menu next to **New agent** (**More create options**) and choose the **Agent** option for the Microsoft Copilot harness (labelled **Agent, GitHub Copilot** before the rename). A one-time **New name, same harness** bubble may appear there to confirm that the harness formerly named GitHub Copilot is now the Microsoft Copilot harness. Avoid the plain **New agent** button for this lab, because it may not create an agent on the Microsoft Copilot harness. The **Agents** list shows each agent's harness in the **Agent harness** column.
@@ -194,14 +194,14 @@ These are planning timeboxes for a prepared tenant, not measured execution guara
     > [!TIP]
     > If **Work IQ** is not listed, select **+** next to **Tools**, search for `Work IQ`, select the **MCP** tab to narrow the results, then select **Work IQ**.
 
-    The **Edit tool** dialog opens. Check that **Connection** shows a green check next to your account, and review the **Sources** the agent can use: **SharePoint**, **OneDrive**, **Outlook mail**, **Teams**, **Calendar**, and **People**. If the connection is not set, open the **Connection** list and sign in with the account you are using for this lab.
+    The **Edit tool** dialog opens. Under **Sources**, check that **SharePoint**, **OneDrive**, **Outlook mail**, **Teams**, **Calendar**, and **People** are selected. Leave **Business Apps** unselected. Then check **Connection**. **Provided by end user** means there's nothing to set up: each person who chats with the agent uses their own Microsoft 365 account. A green check with the connection name means it's already connected. If you see neither, open the **Connection** list and sign in with the account you are using for this lab.
 
-    ![The Edit tool dialog for Work IQ showing the connection and the six Microsoft 365 sources](images/uc1-workiq-connection.png)
+    ![The Edit tool dialog for Work IQ with Connection set to Provided by end user and six Microsoft 365 sources selected](images/uc1-workiq-connection.png)
 
     > [!NOTE]
     > Work IQ covers Microsoft 365 operations - mail, calendar, files, chats and more. The connection is created under *your* identity, so the agent acts on the signed-in user's Microsoft 365 data.
 
-1. Select **Done**. **Work IQ** stays under **Tools** in the rail.
+1. Select **Done**, or **Cancel** if you didn't change anything. **Work IQ** stays under **Tools** in the rail.
 
     ![Work IQ attached under the Tools section](images/uc1-workiq-attached.png)
 
@@ -247,8 +247,8 @@ These are planning timeboxes for a prepared tenant, not measured execution guara
     > [!NOTE]
     > A skill file must be a `SKILL.md`, or a `.zip` package that contains one. The `SKILL.md` must carry a **name** and **description** in YAML frontmatter - that description is what the orchestrator matches a user's request against when deciding whether to load the skill.
 
-1. Select the upload area and choose the `rfp-response.zip` you downloaded. Wait for
-    **Saving skill...** to finish (about 10 seconds). The dialog closes on its own.
+1. Select the upload area and choose the `rfp-response.zip` you downloaded. **Saving skill...**
+    can take up to 2 minutes and shows no progress. Don't select anything until the dialog closes on its own.
 
 1. **rfp-response** now appears under **Skills** in the rail, above the
     **Work IQ** tool.
@@ -258,9 +258,15 @@ These are planning timeboxes for a prepared tenant, not measured execution guara
     > [!IMPORTANT]
     > Uploading the skill saves the agent. The URL changes from `/agents/new` to the agent's permanent ID, and the **Evaluate** and **Monitor** tabs become available. You can still select **Save** in the toolbar after later changes.
 
+    > [!TIP]
+    > **If the page shows Untitled Agent after saving:** Your work is saved; the page didn't refresh. Open **Agents** and select **RFP Response Agent**. If **Leave without saving?** appears, select **Discard**, not **Save and continue**.
+
 #### Inspect what you uploaded
 
-1. In the **Skills** section of the rail, select the **rfp-response** chip to open the skill.
+1. In the **Skills** section of the rail, select the **rfp-response** chip to open the skill. Wait until the viewer shows **16 files**; the skill isn't ready to test before then.
+
+    > [!TIP]
+    > **If the viewer stays on Loading skill...:** Select the **X** on the **rfp-response** chip under **Skills**, then select **Delete** in **Delete skill?**. Upload the ZIP again and wait until the viewer shows **16 files**.
 
 1. The viewer shows the package in a file tree, with the size of the selected file
     at the top right. `SKILL.md` opens first - its **Name** and **Description** come from the YAML
@@ -305,6 +311,8 @@ These are planning timeboxes for a prepared tenant, not measured execution guara
 
     ![The Preview message box with the RFP attached and the prompt typed](images/uc1-preview-attach.png)
 
+    The reply can take about 3 minutes. While it works, the trace can show **Thinking** with **0 items complete**; wait for the reply.
+
 1. Look for the `rfp-response` card in the activity trace.
 
     ![The orchestrator using the rfp-response skill, with its reasoning about deadline, price and gaps](images/uc1-skill-loading.png)
@@ -318,10 +326,13 @@ These are planning timeboxes for a prepared tenant, not measured execution guara
 
     > [!TIP]
     > If the card doesn't appear, check the skill's description.
+    >
+    > If the agent says the skill is incomplete and won't draft, delete the skill and upload it again as described in [Inspect what you uploaded](#inspect-what-you-uploaded). Then select **New chat**, attach the RFP and send the prompt again.
 
 1. Read the summary for the proposed approach and anything the agent needs from you.
 
-1. Download and open the Markdown proposal, the PDF, and `proposal-checks.csv`. Check that the
+1. Download and open the Markdown proposal, the PDF, and `proposal-checks.csv`. Select a file card
+   under the reply to open it; if a preview opens, select **Download**. Check that the
    proposed fee is the same in the PDF and the Markdown. If the CSV lists a line number, find
    that line in the Markdown.
 
@@ -356,8 +367,8 @@ These are planning timeboxes for a prepared tenant, not measured execution guara
     that code ran is not evidence on its own; if you see no such evidence, record execution as
     **unverified**.
 
-1. The chart appears in the response as an image. Select it to open the preview, then select
-    **Download** to save `westbrook-evaluation-weights.png`. In the **City of Westbrook RFP**
+1. The chart appears in the response as an image. The chat shows a cropped preview, so select it
+    to open it full size, then select **Download** to save `westbrook-evaluation-weights.png`. In the **City of Westbrook RFP**
     document you attached, open **4. Evaluation criteria**. Use that table to check the chart
     and the table in the agent's reply: Technical approach **30**, Relevant municipal experience
     **25**, Cost **20**, Project team **15**, and Timeline **10**. These are evaluation weights,
